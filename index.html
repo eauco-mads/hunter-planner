@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hunter's Life Navigation Planner 2026–2027 · EAUCO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:          #F8F3EA;
+  --card:        #FFFFFF;
+  --card2:       #F1EADB;
+  --sage:        #4F6142;
+  --sage-light:  #8FA678;
+  --sage-bg:     #E7EEDF;
+  --rose:        #C97B65;
+  --rose-light:  #E3AA96;
+  --rose-bg:     #FBEAE2;
+  --rust:        #C4451F;
+  --rust-light:  #E07B4C;
+  --gold:        #C98A2C;
+  --gold-light:  #F0C878;
+  --gold-bg:     #FBF0DC;
+  --indigo:      #3E3A6B;
+  --indigo-light:#6C64A8;
+  --indigo-bg:   #EAE8F4;
+  --pink:        #B5527A;
+  --text:        #2E2A22;
+  --text-dim:    #52503F;
+  --text-light:  #83806C;
+  --border:      #DED2AE;
+  --shadow:      rgba(60,50,30,0.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
+
+.top-header{position:sticky;top:0;z-index:200;background:var(--bg);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.top-header-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--gold);letter-spacing:0.02em;}
+.top-header-name em{font-style:italic;color:var(--pink);}
+.top-header-sub{font-size:0.66rem;color:var(--text-light);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px;font-family:'Inter',sans-serif;font-weight:300;}
+.term{color:var(--gold);border-bottom:1px dashed var(--gold-light);cursor:pointer;text-transform:none;letter-spacing:0.02em;}
+.top-today-btn{background:var(--rust);color:#fff;border:none;border-radius:20px;padding:8px 17px;font-family:'Inter',sans-serif;font-size:0.74rem;cursor:pointer;letter-spacing:0.05em;white-space:nowrap;}
+.top-today-btn:hover{background:#a03a1a;}
+
+.outer{display:flex;min-height:100vh;}
+.sidebar{width:244px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:26px 18px;position:sticky;top:73px;height:calc(100vh - 73px);overflow-y:auto;}
+.main{flex:1;padding:28px 26px 70px;max-width:760px;}
+@media(max-width:760px){
+  .outer{flex-direction:column;}
+  .sidebar{display:none;position:fixed;top:73px;left:0;right:0;bottom:0;width:100%;height:calc(100vh - 73px);z-index:250;overflow-y:auto;border-right:none;}
+  .sidebar.mobile-open{display:block;}
+  .main{padding:18px 16px 60px;}
+  .mobile-nav-btn{display:block!important;}
+  .top-header{padding:11px 16px;}
+  .top-header-name{font-size:1.3rem;}
+}
+.mobile-nav-btn{display:none;width:100%;padding:10px 14px;margin-bottom:14px;background:var(--sage-bg);border:1px solid var(--sage-light);border-radius:10px;color:var(--sage);font-size:0.75rem;letter-spacing:0.05em;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;}
+.mobile-close{display:none;position:absolute;top:14px;right:16px;background:none;border:none;color:var(--text-light);font-size:1.3rem;cursor:pointer;}
+@media(max-width:760px){.mobile-close{display:block;}}
+
+.brand{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:var(--rust);letter-spacing:0.08em;opacity:0.65;margin-bottom:4px;}
+.sb-name{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--text);line-height:1.15;margin-bottom:16px;}
+.sb-nav{display:flex;flex-direction:column;gap:2px;margin-bottom:18px;}
+.sb-nav button{background:none;border:none;text-align:left;padding:9px 12px;border-radius:8px;font-size:0.78rem;color:var(--text-dim);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;width:100%;}
+.sb-nav button:hover,.sb-nav button.active{background:var(--indigo-bg);color:var(--indigo);}
+.sb-divider{border:none;border-top:1px solid var(--border);margin:14px 0;}
+.sb-chart{background:var(--card2);border-radius:10px;padding:12px 13px;font-size:0.68rem;color:var(--text-dim);line-height:1.85;}
+.sb-chart b{color:var(--text);font-weight:500;}
+.sb-flag{color:var(--rust);font-weight:600;}
+.today-btn{display:block;width:100%;background:var(--indigo);color:#fff;border:none;border-radius:20px;padding:9px 14px;font-size:0.75rem;font-weight:500;cursor:pointer;margin-top:14px;letter-spacing:0.03em;}
+.today-btn:hover{background:#2e2b54;}
+.sb-again{display:block;width:100%;background:none;border:1px solid var(--border);color:var(--text-light);border-radius:20px;padding:7px 14px;font-size:0.68rem;cursor:pointer;margin-top:8px;}
+
+.page-section{display:none;}
+.page-section.active{display:block;}
+.section-heading{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;color:var(--text);margin:26px 0 12px;display:flex;align-items:center;gap:9px;}
+.section-heading:first-child{margin-top:0;}
+.heading-glyph{flex-shrink:0;}
+.hint-blurb{font-size:0.7rem;color:var(--text-light);font-style:italic;margin:-4px 0 14px;}
+
+.info-card{background:var(--card);border-radius:12px;padding:19px 21px;margin-bottom:13px;box-shadow:0 1px 8px var(--shadow);}
+.info-card h4{font-family:'Cormorant Garamond',serif;font-size:1.08rem;color:var(--sage);margin-bottom:8px;font-weight:500;}
+.info-card p{font-size:0.83rem;color:var(--text-dim);line-height:1.85;margin-bottom:8px;}
+.info-card p:last-child{margin-bottom:0;}
+
+.stat-chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px;}
+.stat-chip{background:var(--card);border-radius:12px;padding:13px 15px;box-shadow:0 1px 6px var(--shadow);flex:1;min-width:120px;text-align:center;}
+.stat-chip-label{font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-bottom:4px;}
+.stat-chip-value{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--indigo);}
+.stat-chip-sub{font-size:0.62rem;color:var(--text-light);margin-top:2px;}
+
+.scripture-block{background:var(--indigo-bg);border-left:3px solid var(--indigo);border-radius:0 10px 10px 0;padding:14px 17px;margin:12px 0;}
+.scripture-block .ref{font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--indigo);font-weight:600;margin-bottom:5px;}
+.scripture-block .verse{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--text);line-height:1.6;}
+.scripture-block.enoch{background:var(--rose-bg);border-left-color:var(--rust);}
+.scripture-block.enoch .ref{color:var(--rust);}
+.enoch-flag{font-size:0.62rem;color:var(--text-light);margin-top:8px;font-style:italic;}
+
+.welcome-card{background:var(--card);border-radius:16px;padding:24px 26px;margin-bottom:18px;box-shadow:0 2px 14px var(--shadow);border-top:3px solid var(--indigo);}
+.welcome-card h3{font-size:1.4rem;color:var(--text);margin-bottom:10px;font-weight:400;}
+.welcome-card p{font-size:0.87rem;color:var(--text-dim);line-height:1.85;margin-bottom:10px;}
+.welcome-card p:last-child{margin-bottom:0;}
+.welcome-cta{display:inline-block;margin-top:8px;background:var(--indigo);color:#fff;border:none;border-radius:20px;padding:9px 18px;font-size:0.76rem;font-weight:500;cursor:pointer;letter-spacing:0.03em;}
+.welcome-cta:hover{background:#2e2b54;}
+.welcome-cta.ghost{background:none;color:var(--text-light);border:1px solid var(--border);margin-left:8px;}
+
+.cal-wrap{background:var(--card);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 8px var(--shadow);}
+.cal-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--text);margin-bottom:12px;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-dow{text-align:center;font-size:0.56rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);padding:4px 0;}
+.cal-day{background:var(--card2);border-radius:8px;min-height:48px;padding:5px 4px;position:relative;}
+.cal-day.blank{background:transparent;}
+.cal-day .day-num{font-size:0.72rem;color:var(--text-dim);}
+.cal-day.today-cell{background:var(--rust);}
+.cal-day.today-cell .day-num{color:#fff;font-weight:600;}
+.cal-day .day-tag{position:absolute;bottom:4px;left:4px;right:4px;font-size:0.52rem;color:var(--indigo);line-height:1.2;}
+.cal-day.today-cell .day-tag{color:#fce;opacity:0.9;}
+.cal-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:0.68rem;color:var(--text-light);}
+.cal-note{font-size:0.72rem;color:var(--text-light);font-style:italic;margin-top:10px;line-height:1.6;}
+
+.verse-of-day{background:linear-gradient(135deg,var(--indigo-bg),var(--gold-bg));border-radius:16px;padding:22px 24px;margin-top:20px;box-shadow:0 2px 14px var(--shadow);border:1px solid var(--border);}
+.verse-of-day-label{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--indigo);font-weight:600;margin-bottom:8px;}
+.verse-of-day-num{font-size:0.72rem;color:var(--text-dim);margin-bottom:10px;}
+.verse-of-day-verse{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--text);line-height:1.65;margin-bottom:8px;}
+.verse-of-day-ref{font-size:0.7rem;color:var(--text-light);letter-spacing:0.03em;}
+
+.step-card{display:flex;gap:14px;background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:11px;box-shadow:0 1px 8px var(--shadow);align-items:flex-start;}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold);flex-shrink:0;width:30px;}
+.step-body h4{font-size:0.98rem;color:var(--text);margin-bottom:4px;font-weight:500;}
+.step-body p{font-size:0.8rem;color:var(--text-dim);line-height:1.75;}
+
+.pending-note{background:var(--gold-bg);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:11px 14px;font-size:0.76rem;color:var(--text-dim);line-height:1.7;margin-top:4px;}
+.pending-note b{color:#8a5f13;}
+.flag-note{background:var(--rose-bg);border-left:3px solid var(--rust);border-radius:0 8px 8px 0;padding:11px 14px;font-size:0.76rem;color:var(--text-dim);line-height:1.7;margin-top:4px;margin-bottom:12px;}
+.flag-note b{color:var(--rust);}
+
+.index-item{background:var(--card);border-radius:10px;padding:13px 16px;margin-bottom:9px;box-shadow:0 1px 6px var(--shadow);}
+.index-term{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--indigo);margin-bottom:3px;}
+.index-def{font-size:0.78rem;color:var(--text-dim);line-height:1.7;}
+
+.nak-grid{display:grid;grid-template-columns:1fr;gap:8px;}
+.nak-card{background:var(--card);border-radius:10px;padding:13px 15px;box-shadow:0 1px 6px var(--shadow);border-left:3px solid var(--border);}
+.nak-card.yours{border-left-color:var(--rust);background:var(--rose-bg);}
+.nak-name{font-family:'Cormorant Garamond',serif;font-size:0.98rem;color:var(--text);font-weight:500;}
+.nak-meta{font-size:0.62rem;color:var(--text-light);letter-spacing:0.03em;margin:2px 0 5px;}
+.nak-def{font-size:0.75rem;color:var(--text-dim);line-height:1.65;}
+.nak-yours-tag{display:inline-block;background:var(--rust);color:#fff;font-size:0.58rem;letter-spacing:0.05em;text-transform:uppercase;border-radius:8px;padding:2px 8px;margin-bottom:5px;}
+
+.story-block{border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:0 1px 8px var(--shadow);}
+.story-block p{font-size:0.82rem;color:var(--text-dim);line-height:1.85;}
+.story-block-label{font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;margin-bottom:7px;}
+.story-block.story-sage{background:var(--sage-bg);}
+.story-block.story-sage .story-block-label{color:var(--sage);}
+.story-block.story-rose{background:var(--rose-bg);}
+.story-block.story-rose .story-block-label{color:var(--rust);}
+.story-block.story-gold{background:var(--gold-bg);}
+.story-block.story-gold .story-block-label{color:#96690f;}
+.story-block.story-indigo{background:var(--indigo-bg);}
+.story-block.story-indigo .story-block-label{color:var(--indigo);}
+.story-highlight{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--text);margin:14px 0 0;padding:14px 16px;border-left:3px solid var(--indigo);background:var(--indigo-bg);border-radius:0 8px 8px 0;line-height:1.7;}
+
+.num-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+@media(max-width:520px){.num-grid{grid-template-columns:1fr;}}
+.num-card{background:var(--card);border-radius:12px;padding:15px 17px;box-shadow:0 1px 8px var(--shadow);}
+.num-card .n-label{font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-bottom:2px;}
+.num-card .n-val{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--indigo);}
+.num-card .n-body{font-size:0.75rem;color:var(--text-dim);line-height:1.7;margin-top:4px;}
+
+.bodygraph-card{text-align:center;}
+.bodygraph-svg{width:100%;max-width:220px;height:auto;margin:8px auto;display:block;}
+.bg-legend{font-size:0.65rem;color:var(--text-light);margin-top:10px;}
+.bg-legend-dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--card2);border:1.5px solid var(--border);vertical-align:middle;margin-right:3px;}
+.bg-legend-dot.defined{background:var(--rust);border-color:var(--rust);}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(40,35,25,0.42);z-index:300;align-items:center;justify-content:center;padding:16px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--card);border-radius:16px;padding:24px 24px 20px;max-width:480px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:0 8px 40px rgba(40,35,25,0.25);border-top:3px solid var(--indigo);}
+.modal-close{float:right;background:none;border:none;font-size:1.2rem;color:var(--text-light);cursor:pointer;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--text);margin-bottom:10px;}
+.modal-body{font-size:0.82rem;color:var(--text-dim);line-height:1.8;}
+.modal-body p{margin-bottom:10px;}
+.modal-body p:last-child{margin-bottom:0;}
+#welcomeModal .modal{border-top-color:var(--rust);max-width:520px;}
+</style>
+</head>
+<body>
+
+<div class="top-header">
+  <div>
+    <div class="top-header-name"><em>Hunter's</em> <span style="font-size:0.85rem;font-weight:300;color:var(--text-light);letter-spacing:0.04em;">Life Navigation Planner</span></div>
+    <div class="top-header-sub"><span class="term" onclick="openTermModal('vedic')">Jyotish</span> · <span class="term" onclick="openTermModal('numerology')">Numerology</span> · <span class="term" onclick="openTermModal('hdoverview')">Human Design</span> · Sept 2026 – 2027</div>
+  </div>
+  <button class="top-today-btn" onclick="goToday()">✦ Today</button>
+</div>
+
+<div class="outer">
+<aside class="sidebar" id="sidebar">
+  <button class="mobile-close" onclick="toggleSidebar()">✕</button>
+  <div class="brand">✦ EAUCO</div>
+  <div class="sb-name">Hunter<br>Chynoweth</div>
+  <nav class="sb-nav">
+    <button onclick="showPage('today')" class="active" data-page="today">✦ Today + This Month</button>
+    <button onclick="showPage('code')" data-page="code">✧ Your Code</button>
+    <button onclick="showPage('numerology')" data-page="numerology">✱ Numerology</button>
+    <button onclick="showPage('astro')" data-page="astro">✺ Your Chart</button>
+    <button onclick="showPage('nakshatras')" data-page="nakshatras">☾ Nakshatras</button>
+    <button onclick="showPage('hd')" data-page="hd">◈ Human Design</button>
+    <button onclick="showPage('story')" data-page="story">✎ Your Story</button>
+    <button onclick="showPage('guide')" data-page="guide">◎ How It All Clicks</button>
+    <button onclick="showPage('index')" data-page="index">📖 Index</button>
+  </nav>
+  <hr class="sb-divider">
+  <div class="sb-chart">
+    <div><b>Vedic Rising:</b> Leo <span class="sb-flag">*</span></div>
+    <div><b>Vedic Sun:</b> Leo, Magha</div>
+    <div><b>Western Sun:</b> Virgo</div>
+    <div><b>Moon (Vedic):</b> Cancer, Punarvasu</div>
+    <div><b>Current Dasha:</b> Mercury <span style="opacity:0.7">('23–'40)</span></div>
+    <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);"></div>
+    <div><b>HD Type:</b> Manifesting Generator</div>
+    <div><b>HD Authority:</b> Emotional</div>
+    <div><b>HD Profile:</b> 4/6</div>
+    <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);"></div>
+    <div><b>Life Path:</b> 9 &nbsp; <b>Expression:</b> 9</div>
+    <div><b>Soul Urge:</b> 8 &nbsp; <b>Personality:</b> 1</div>
+  </div>
+  <div style="font-size:0.55rem;color:var(--text-light);margin-top:8px;line-height:1.5;"><span class="sb-flag">*</span> Recomputed from your exact birth data — differs from intake, see Your Chart page.</div>
+  <div class="sb-hint" style="font-size:0.55rem;color:var(--text-light);text-align:center;margin-top:8px;letter-spacing:0.05em;opacity:0.75;">Aug 26, 2000 · 6:34 AM (exact) · Las Vegas, NV</div>
+  <button class="today-btn" onclick="goToday()">↑ Jump to Today</button>
+  <button class="sb-again" onclick="openWelcomeModal()">Re-read the welcome note</button>
+</aside>
+
+<main class="main">
+  <button class="mobile-nav-btn" onclick="toggleSidebar()">✦ Menu + Chart ↓</button>
+
+  <!-- TODAY PAGE -->
+  <div class="page-section active" id="page-today">
+    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>This Month</div>
+    <div class="hint-blurb">✧ September 2026 — the two real lunar anchors for the month are marked below</div>
+    <div class="cal-wrap">
+      <div class="cal-title">September 2026</div>
+      <div class="cal-grid">
+        <div class="cal-dow">Sun</div><div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div><div class="cal-dow">Sat</div>
+        <div class="cal-day blank"></div><div class="cal-day blank"></div>
+        <div class="cal-day"><div class="day-num">1</div></div>
+        <div class="cal-day today-cell" id="todayCell"><div class="day-num">2</div><div class="day-tag">Today</div></div>
+        <div class="cal-day"><div class="day-num">3</div></div>
+        <div class="cal-day"><div class="day-num">4</div></div>
+        <div class="cal-day"><div class="day-num">5</div></div>
+        <div class="cal-day"><div class="day-num">6</div></div>
+        <div class="cal-day"><div class="day-num">7</div></div>
+        <div class="cal-day"><div class="day-num">8</div></div>
+        <div class="cal-day"><div class="day-num">9</div></div>
+        <div class="cal-day"><div class="day-num">10</div></div>
+        <div class="cal-day"><div class="day-num">11</div><div class="day-tag">● New Moon</div></div>
+        <div class="cal-day"><div class="day-num">12</div></div>
+        <div class="cal-day"><div class="day-num">13</div></div>
+        <div class="cal-day"><div class="day-num">14</div></div>
+        <div class="cal-day"><div class="day-num">15</div></div>
+        <div class="cal-day"><div class="day-num">16</div></div>
+        <div class="cal-day"><div class="day-num">17</div></div>
+        <div class="cal-day"><div class="day-num">18</div></div>
+        <div class="cal-day"><div class="day-num">19</div></div>
+        <div class="cal-day"><div class="day-num">20</div></div>
+        <div class="cal-day"><div class="day-num">21</div></div>
+        <div class="cal-day"><div class="day-num">22</div></div>
+        <div class="cal-day"><div class="day-num">23</div></div>
+        <div class="cal-day"><div class="day-num">24</div></div>
+        <div class="cal-day"><div class="day-num">25</div></div>
+        <div class="cal-day"><div class="day-num">26</div><div class="day-tag">◯ Full Moon</div></div>
+        <div class="cal-day"><div class="day-num">27</div></div>
+        <div class="cal-day"><div class="day-num">28</div></div>
+        <div class="cal-day"><div class="day-num">29</div></div>
+        <div class="cal-day"><div class="day-num">30</div></div>
+      </div>
+      <div class="cal-legend">
+        <span>● New Moon — Sept 11</span>
+        <span>◯ Full Moon (Harvest Moon) — Sept 26</span>
+      </div>
+      <div class="cal-note">This first version covers the current month. As the year fills out, this becomes a full year-long calendar — including your birthday season next August.</div>
+    </div>
+
+    <div class="verse-of-day">
+      <div class="verse-of-day-label">Today's Verse — Tuned to Your Numbers</div>
+      <div class="verse-of-day-num" id="vod-num">—</div>
+      <div class="verse-of-day-verse" id="vod-verse">—</div>
+      <div class="verse-of-day-ref" id="vod-ref">—</div>
+    </div>
+    <div class="hint-blurb" style="margin-top:8px;">✧ Recalculates daily from your Personal Day Number — see the Numerology page for how it's built.</div>
+  </div>
+
+  <!-- YOUR CODE PAGE -->
+  <div class="page-section" id="page-code">
+    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--indigo)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>Your Code</div>
+    <div class="hint-blurb">✧ Four numbers, pulled from your name and your birth date, each paired with scripture</div>
+
+    <div class="info-card">
+      <p>This page isn't Oraqel — it's my own version of the same idea, built for you specifically. Numerology has its own long, separate tradition (letters and birth digits reduced to a single number, not tribes or archetypes), but it lands in the same place yours does: a birth date holds something real, and scripture speaks directly to what it holds. For the full breakdown of how each number is actually calculated, see the Numerology page.</p>
+    </div>
+
+    <div class="stat-chips">
+      <div class="stat-chip"><div class="stat-chip-label">Life Path</div><div class="stat-chip-value">9</div></div>
+      <div class="stat-chip"><div class="stat-chip-label">Expression</div><div class="stat-chip-value">9</div></div>
+      <div class="stat-chip"><div class="stat-chip-label">Soul Urge</div><div class="stat-chip-value">8</div></div>
+      <div class="stat-chip"><div class="stat-chip-label">Personality</div><div class="stat-chip-value">1</div></div>
+    </div>
+
+    <div class="info-card" style="border-left:3px solid var(--indigo);">
+      <h4>Life Path 9 & Expression 9 — Your Double Nine</h4>
+      <p>Your Life Path (the lesson this lifetime is built around) and your Expression Number (what you're actually here to build) land on the exact same number — rare, since most people's four numbers scatter. Nine is the harvest number, not the planting number: less "start something new," more "finish what's already been placed in your hands, and let it go out to whoever needs it."</p>
+      <div class="scripture-block">
+        <div class="ref">Galatians 5:22–23</div>
+        <div class="verse">"But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control."</div>
+      </div>
+      <p>Nine fruits, one Spirit — the clearest picture in scripture of nine distinct things working as a single, completed whole. Exactly the shape of a double-9: many parts of you, one real assignment.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Soul Urge 8 — What You Actually Want</h4>
+      <p>Read from just the vowels in your name — numerology's read on the quieter, truer want underneath what you present outwardly. Eight is the number of new beginnings and resurrection.</p>
+      <div class="scripture-block">
+        <div class="ref">1 Peter 3:20</div>
+        <div class="verse">"...in the days of Noah while the ark was being built. In it only a few people, eight in all, were saved through water."</div>
+      </div>
+      <p>Underneath the completion-and-harvest energy of your 9s, what you actually want is a fresh start, not a final one — the door opening into what's next.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Personality 1 — How You Show Up First</h4>
+      <p>Read from the consonants — the version of you people meet before they know you. One is the number of singular, undivided source.</p>
+      <div class="scripture-block">
+        <div class="ref">Deuteronomy 6:4</div>
+        <div class="verse">"Hear, O Israel: The LORD our God, the LORD is one."</div>
+      </div>
+      <p>A first impression of quiet singularity — someone who isn't performing multiple versions of himself for different rooms. The whole code: <i>one clear source, moving toward what's next, in order to hand off something whole.</i></p>
+    </div>
+
+    <div class="info-card enoch" style="background:var(--rose-bg);border-left:3px solid var(--rust);">
+      <h4>A Word From Enoch</h4>
+      <p>You asked to bring Enoch into this, and it earns its place here more than anywhere else — 1 Enoch's "Book of the Luminaries" is the oldest surviving Jewish text obsessed with exactly what this page is doing: reading real meaning into cycles, numbers, and calendars.</p>
+      <div class="scripture-block enoch">
+        <div class="ref">1 Enoch 1:9 — quoted directly in Jude 1:14–15</div>
+        <div class="verse">"Behold, the Lord comes with ten thousands of his holy ones, to execute judgment on all, and to convict all the ungodly of all their ungodly deeds..."</div>
+      </div>
+      <div class="enoch-flag">Worth knowing before you use this anywhere public-facing: 1 Enoch isn't in the Protestant or Catholic canon (it is scripture in the Ethiopian Orthodox Church). Its one ironclad NT credential is that Jude quotes it directly by name — which is exactly why it's here rather than treated as equal to the rest of this page.</div>
+    </div>
+
+    <div class="info-card" style="background:var(--indigo-bg);border-left:3px solid var(--indigo);">
+      <h4>Put Together</h4>
+      <p>One steady, singular presence (1), who wants renewal more than repetition (8), whose life's lesson and life's actual work are the same nine-fold, harvest-shaped thing (9 & 9). If Oraqel is about discovering the code already written into someone — this is the same discovery, run through an older, simpler tool, pointing at the same kind of person: someone whose birth date wasn't random.</p>
+    </div>
+  </div>
+
+  <!-- NUMEROLOGY PAGE (deep reference) -->
+  <div class="page-section" id="page-numerology">
+    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--indigo)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>Numerology</div>
+    <div class="hint-blurb">✧ The full math behind Your Code — every number, and exactly how it's built</div>
+
+    <div class="num-grid">
+      <div class="num-card"><div class="n-label">Life Path</div><div class="n-val">9</div><div class="n-body">8 (month) + 8 (26→2+6) + 2 (2000→2+0+0+0) = 18 → 9. The core lesson of the lifetime.</div></div>
+      <div class="num-card"><div class="n-label">Expression / Destiny</div><div class="n-val">9</div><div class="n-body">Every letter of "Hunter Chynoweth" converted to a number (A/J/S=1, B/K/T=2...I/R=9) and summed: 81 → 9. What you're here to build.</div></div>
+      <div class="num-card"><div class="n-label">Soul Urge</div><div class="n-val">8</div><div class="n-body">Only the vowels (U,E,Y,O,E) summed: 26 → 8. The private want underneath.</div></div>
+      <div class="num-card"><div class="n-label">Personality</div><div class="n-val">1</div><div class="n-body">Only the consonants summed: 55 → 1. The first impression.</div></div>
+      <div class="num-card"><div class="n-label">Birthday Number</div><div class="n-val">8</div><div class="n-body">Just the day of birth: 26 → 8. A minor number — a specific talent you were simply born with, no real effort required.</div></div>
+      <div class="num-card"><div class="n-label">Maturity Number</div><div class="n-val">9</div><div class="n-body">Life Path + Expression, reduced: 9+9=18 → 9. Where all of this is heading in the second half of life — more harvest, more handing-off.</div></div>
+    </div>
+
+    <div class="info-card">
+      <h4>Karmic Debt Check</h4>
+      <p>Before final reduction, numerology checks whether any of your core totals land on 13, 14, 16, or 19 — numbers traditionally read as a lesson carried in from a past pattern, not just a fresh gift. Your totals (18, 26, 55, 81) don't hit any of them. Nothing here is a debt to pay down — everything in your code reads as a gift, plain and clear.</p>
+    </div>
+
+    <div class="info-card" style="border-left:3px solid var(--gold);">
+      <h4>Personal Year, Month & Day — the moving numbers</h4>
+      <p>Unlike your four core numbers (fixed for life), this trio recalculates constantly — it's the "weather," not the "climate." <b style="color:var(--text)">Personal Year</b> = your birth month + birth day + the current year, reduced. <b style="color:var(--text)">Personal Month</b> = Personal Year + calendar month. <b style="color:var(--text)">Personal Day</b> = Personal Month + day of month — recalculated fresh every day.</p>
+      <p>Your 2026 Personal Year lands on <b style="color:var(--indigo)">8</b> — the same number as your Soul Urge. A year built for a genuine new chapter, not more of the same. This number drives the Today page's daily verse, live, recalculated for whatever day you're actually looking at this.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Number Meanings, Quick Reference</h4>
+      <p><b style="color:var(--text)">1</b> Source, initiation · <b style="color:var(--text)">2</b> Partnership, patience · <b style="color:var(--text)">3</b> Expression, joy · <b style="color:var(--text)">4</b> Structure, foundation · <b style="color:var(--text)">5</b> Freedom, grace · <b style="color:var(--text)">6</b> Responsibility, care · <b style="color:var(--text)">7</b> Reflection, rest · <b style="color:var(--text)">8</b> Renewal, power · <b style="color:var(--text)">9</b> Completion, release</p>
+    </div>
+  </div>
+
+  <!-- ASTROLOGY PAGE -->
+  <div class="page-section" id="page-astro">
+    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>Your Chart</div>
+    <div class="flag-note"><b>A note on this page:</b> your intake listed Virgo for both Rising and Sun. Running your exact birth time (6:34 AM, Las Vegas) through Swiss Ephemeris, your Western tropical Sun does check out as Virgo — but your Vedic sidereal placements land one sign back, in Leo, for both Sun and Rising. This page uses the computed values.</div>
+
+    <div class="stat-chips">
+      <div class="stat-chip"><div class="stat-chip-label">Vedic Rising</div><div class="stat-chip-value">Leo</div><div class="stat-chip-sub">Purva Phalguni, Pada 1</div></div>
+      <div class="stat-chip"><div class="stat-chip-label">Vedic Sun</div><div class="stat-chip-value">Leo</div><div class="stat-chip-sub">Magha, Pada 3 · 1st House</div></div>
+      <div class="stat-chip"><div class="stat-chip-label">Current Dasha</div><div class="stat-chip-value" style="font-size:1.1rem;">Mercury</div><div class="stat-chip-sub">2023 – 2040</div></div>
+    </div>
+
+    <div class="info-card">
+      <h4>Why Vedic and Western Disagree Here</h4>
+      <p>Western (tropical) astrology and Vedic (sidereal) astrology measure the same sky two different ways — sidereal is shifted back by the "ayanamsha," about 23.9° for your birth year. Your placements happen to sit close to the Leo/Virgo boundary, so the shift is enough to flip the sign entirely. Neither reading is wrong; they're answering slightly different questions. Full explanation on the Guide page.</p>
+    </div>
+
+    <div class="info-card" style="border-left:3px solid var(--rust);">
+      <h4>Vedic: Sun + Mercury in Leo — Your 1st House</h4>
+      <p>Both your Sun and Mercury sit in Leo, in your 1st house of identity and self-presentation — a real stellium right on your Ascendant. This is a loud, central signature: your core identity and how you communicate aren't background details, they're the main event of your chart. Magha ("the mighty one") is a royal, ancestral nakshatra tied to lineage and legacy — power that's inherited or built into your name, not chased. Purva Phalguni, where your Ascendant and Mercury both fall, is a placement of ease, creative pleasure, and romantic warmth in how you come across.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Vedic: Moon + Mars in Cancer — Your 12th House</h4>
+      <p>Your Moon and Mars sit together in Cancer, in the 12th house — the house of the subconscious, solitude, and what happens behind closed doors. This is a private, deeply-felt emotional and drive center that doesn't show on the surface the way your Leo placements do. Punarvasu ("return of the light") carries renewal after struggle — the ability to go home again, emotionally. Ashlesha, where Mars sits, is penetrating and psychologically sharp — insight that sees beneath the surface of things, including your own.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Vedic: Jupiter + Saturn in Taurus — Your 10th House</h4>
+      <p>Expansion and discipline sitting together in your house of career and public role. Jupiter wants to grow the vision quickly; Saturn insists it's built to last. That tension, held in Taurus (patient, material, unhurried), is actually a good pairing for it — Taurus doesn't rush either side. Rohini, where Jupiter sits, is the Moon's most beloved nakshatra: magnetic, growth-oriented, genuinely fertile ground for whatever you're building publicly.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Vedic: Rahu in Gemini (11th) · Ketu in Sagittarius (5th)</h4>
+      <p>Your evolutionary pull (Rahu) is toward community, networks, and ideas in motion — your 11th house of income and shared goals. Punarvasu again here reinforces that what you're growing toward is genuine renewal for a group, not solo achievement. Ketu, your point of past-life mastery you don't have to force, sits in Sagittarius in the 5th house of belief, creativity, and personal expression — Uttara Ashadha, "the later invincible," lasting conviction that's already yours.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Western (Tropical): Sun–Mercury–Venus Stellium in Virgo</h4>
+      <p>Tropically — the system most people mean by "what's your sign" — you carry a three-planet Virgo stellium (Sun, Mercury, Venus), with Moon and Mars both in Leo, and a Virgo Rising. Precise, discerning, service-minded, with real warmth and presence underneath (the Leo Moon/Mars) that the Virgo exterior doesn't always advertise.</p>
+    </div>
+
+    <div class="pending-note"><b>Still to come:</b> exact house cusps beyond whole-sign, and full outer-planet integration (Uranus, Neptune, Pluto — generational placements, less personal but still real) can be added if you want the deepest possible version of this page.</div>
+  </div>
+
+  <!-- NAKSHATRAS PAGE -->
+  <div class="page-section" id="page-nakshatras">
+    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>The 27 Nakshatras</div>
+    <p style="font-size:0.8rem;color:var(--text-dim);line-height:1.8;margin-bottom:14px;">27 "zoom-in" slices of the zodiac — more specific than just knowing your sign. Every one of your planets lands in one; yours are marked below.</p>
+    <div class="nak-grid" id="nakGrid"></div>
+  </div>
+
+  <!-- HUMAN DESIGN PAGE -->
+  <div class="page-section" id="page-hd">
+    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>Human Design</div>
+    <div class="flag-note"><b>New since your intake:</b> Authority and Profile were left blank on your form. Both are now computed directly from your exact birth data (plus your "Design" chart — where the planets sat about 88° of solar arc, roughly 92 days, before you were born). Your Type matching what you already had listed (Manifesting Generator) is a strong sign the math checks out.</div>
+
+    <div class="stat-chips">
+      <div class="stat-chip"><div class="stat-chip-label">Type</div><div class="stat-chip-value" style="font-size:1.1rem;">Manifesting<br>Generator</div></div>
+      <div class="stat-chip"><div class="stat-chip-label">Authority</div><div class="stat-chip-value" style="font-size:1.1rem;">Emotional</div></div>
+      <div class="stat-chip"><div class="stat-chip-label">Profile</div><div class="stat-chip-value">4/6</div></div>
+    </div>
+
+    <div class="info-card bodygraph-card">
+      <h4>Your Bodygraph</h4>
+      <svg viewBox="0 0 240 340" class="bodygraph-svg">
+        <line x1="120" y1="130" x2="120" y2="198" stroke="var(--rust)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="158" y1="159" x2="185" y2="215" stroke="var(--rust)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="150" y1="212" x2="172" y2="220" stroke="var(--rust)" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="120,10 90,52 150,52" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="120" y="41" text-anchor="middle" font-size="7.5" fill="var(--text-light)" font-family="Inter,sans-serif">HEAD</text>
+        <polygon points="120,92 90,56 150,56" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="120" y="73" text-anchor="middle" font-size="7.5" fill="var(--text-light)" font-family="Inter,sans-serif">AJNA</text>
+        <polygon points="120,132 146,158 120,184 94,158" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="120" y="162" text-anchor="middle" font-size="8" fill="var(--text-light)" font-family="Inter,sans-serif">G</text>
+        <polygon points="48,206 80,224 48,242" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="60" y="228" text-anchor="middle" font-size="5.5" fill="var(--text-light)" font-family="Inter,sans-serif">SPLEEN</text>
+        <rect x="96" y="100" width="48" height="30" rx="4" fill="var(--rust)"/>
+        <text x="120" y="119" text-anchor="middle" font-size="7.5" fill="white" font-family="Inter,sans-serif" font-weight="600">THROAT</text>
+        <polygon points="152,140 172,148 164,170 144,162" fill="var(--rust-light)"/>
+        <text x="158" y="159" text-anchor="middle" font-size="6.5" fill="white" font-family="Inter,sans-serif" font-weight="600">♡</text>
+        <rect x="90" y="198" width="60" height="46" rx="4" fill="var(--rust)"/>
+        <text x="120" y="225" text-anchor="middle" font-size="7.5" fill="white" font-family="Inter,sans-serif" font-weight="600">SACRAL</text>
+        <polygon points="197,206 163,224 197,242" fill="var(--rust)"/>
+        <text x="188" y="229" text-anchor="middle" font-size="5.5" fill="white" font-family="Inter,sans-serif" font-weight="600">SX</text>
+        <rect x="92" y="250" width="56" height="32" rx="4" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="120" y="271" text-anchor="middle" font-size="7.5" fill="var(--text-light)" font-family="Inter,sans-serif">ROOT</text>
+      </svg>
+      <div class="bg-legend"><span class="bg-legend-dot defined"></span> Defined: Throat, Sacral, Solar Plexus, Heart &nbsp; <span class="bg-legend-dot"></span> Open: Head, Ajna, G, Spleen, Root</div>
+    </div>
+
+    <div class="info-card">
+      <h4>Manifesting Generator</h4>
+      <p>Sustainable, renewable Sacral energy with a direct line to your Throat (Gate 20–34, Channel of Charisma) — the combination that makes MGs fast and multi-passionate. Strategy: <b>respond</b> — wait for a real "yes" to pull you toward something, then move, informing whoever it affects as you go. Signature (working): satisfaction. Not-self theme (off): frustration, usually from being slowed down or from skipping a step.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Emotional Authority</h4>
+      <p>Because your Solar Plexus is defined, it overrides every other authority — this is the single highest-priority authority in the whole system. There is no "now" for big decisions. Clarity isn't available in the moment; it arrives after your emotional wave moves through, sometimes over days. Sleep on it, more than once if needed. The answer still true a few days later is the real one.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Profile 4/6 — Opportunist | Role Model</h4>
+      <p>Line 4: your foundation is your close network — real influence, for you, moves through genuine relationships, not broad visibility. You need a solid base of people who actually know you before you're effective reaching further out. Line 6: the classic three-phase life — trial and error in the first ~30 years, a "rooftop" period of stepping back to observe, then living as a genuine example once you've integrated what you learned. Put together: your credibility gets built twice — once through who you know now, and once through who you eventually become for everyone watching.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Your Defined Channels</h4>
+      <p><b style="color:var(--text)">20–34, Channel of Charisma</b> (Throat–Sacral): responding and acting instantly, in the moment. People feel your presence as immediate and real.</p>
+      <p><b style="color:var(--text)">37–40, Channel of Community</b> (Heart–Solar Plexus): belonging through mutual agreements — you show up for people, and it's real when it's reciprocal.</p>
+      <p><b style="color:var(--text)">59–6, Channel of Mating</b> (Sacral–Solar Plexus): a pull toward real intimacy and bonding, not surface-level connection — you're built to let people genuinely close.</p>
+    </div>
+
+    <div class="info-card" style="border-left:3px solid var(--rust);">
+      <h4>Where Human Design + Vedic Astrology Agree</h4>
+      <p>Defined Sacral + Throat (MG) sits right alongside your Leo Sun–Mercury stellium in the 1st house: two completely separate systems both saying your identity and your voice are meant to move fast and be seen, not held back. Emotional Authority pairs interestingly with your private, feeling-heavy Moon–Mars in the 12th house — the wave you're waiting on is happening somewhere quiet, even when the rest of you looks decisive.</p>
+    </div>
+  </div>
+
+  <!-- STORY PAGE -->
+  <div class="page-section" id="page-story">
+    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>Your Story</div>
+    <div class="story-block story-sage">
+      <div class="story-block-label">✦ How You Show Up</div>
+      <p>You show up through a Leo Sun and Mercury, right on your Ascendant — identity and voice, front and center, not background details. Magha nakshatra makes that literal: a royal, inherited kind of presence, power that was built into your name rather than chased down.</p>
+    </div>
+    <div class="story-block story-indigo">
+      <div class="story-block-label">✦ What's Actually Underneath</div>
+      <p>Underneath the visible Leo signature is a quieter, deeply-felt Cancer Moon and Mars, tucked into your 12th house — the house of what happens when no one's watching. Whatever you're building publicly is being fed, underneath, by something private and genuinely emotional, not performed. Your Emotional Authority runs on the same clock: the real answer only shows up after the wave has had time to move.</p>
+    </div>
+    <div class="story-block story-gold">
+      <div class="story-block-label">✦ Where You're Building</div>
+      <p>Jupiter and Saturn together in Taurus, in your 10th house of career and public role — expansion and discipline, aimed at something meant to last, not just launch fast. Your Manifesting Generator design agrees with the "fast" half of that (Sacral connected straight to Throat), while your Profile's Line 6 agrees with the "lasting" half — you're not fully credible as a role model until you've actually lived the trial-and-error first.</p>
+    </div>
+    <div class="story-block story-rose">
+      <div class="story-block-label">✦ What You're Growing Toward</div>
+      <p>Rahu in Gemini, 11th house — your evolutionary pull is toward real community and ideas in motion, not solo achievement. Ketu in Sagittarius, 5th house, gives you an earned, past-life ease around belief and personal creative expression — which tracks, given what you've actually built.</p>
+    </div>
+    <div class="story-block story-sage">
+      <div class="story-block-label">✦ Your Code</div>
+      <p>A double-9 (Life Path and Expression matching) means your life's core lesson and your life's actual work are the same nine-fold, harvest-shaped thing. Soul Urge 8 wants renewal, not repetition. Personality 1 shows up first as singular and undivided. None of it carries karmic debt — it reads as gift, not lesson-owed.</p>
+    </div>
+    <div class="story-highlight">Put together: a public, inherited kind of presence (Leo, 1st house) built on top of something private and deeply felt (Cancer, 12th house) — moving fast when it's genuinely ready (MG, Emotional Authority) toward something meant to outlast the launch (Taurus 10th, Profile 6), fed by a code built for renewal and release, not repetition. Nothing about that needs to be rushed. It's already working exactly as it was built to.</div>
+  </div>
+
+  <!-- GUIDE PAGE -->
+  <div class="page-section" id="page-guide">
+    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--rust)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>How It All Clicks</div>
+    <div class="hint-blurb">✧ Five minutes, no prior experience assumed</div>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Three systems, one question</h4>
+        <p>Astrology, Human Design, and numerology are three separate traditions trying to answer the same thing: <i>who are you, actually, underneath the version other people see?</i> Where they agree, pay attention. Where they don't, that's fine too — no single system has to be the whole truth to still be useful.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Vedic vs. Western — same sky, two rulers</h4>
+        <p>Western astrology measures against the fixed calendar seasons. Vedic (Jyotish) measures against the actual visible constellations, which have drifted about 24° away from the seasonal markers over the centuries. That's the entire reason your Western Sun reads Virgo while your Vedic Sun reads Leo — not an error, just two different rulers laid over the same sky.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Human Design is about decision-making, not personality</h4>
+        <p>Where astrology tells you who you are, Human Design tells you <i>how you're built to actually decide things and use your energy</i>. Your Strategy ("respond") is the practical instruction; your Authority (Emotional) is where real clarity actually comes from — never in the moment.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Numerology is the one closest to home for you</h4>
+        <p>Same underlying instinct as Oraqel — a birth date isn't arbitrary — run through an older, simpler tool. Four fixed numbers for life, plus a Personal Year/Month/Day trio that actually moves, which is what feeds your daily verse.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Where it all actually clicks</h4>
+        <p>Look for the repeats. A public, Leo-toned identity built over a private, Cancer-toned interior — and a numerology code (double-9, 8, 1) that's telling a strikingly similar story of a visible front and a quieter engine underneath. Two unrelated systems, same conclusion. That's the whole reason to look at more than one at once.</p>
+      </div>
+    </div>
+
+    <div class="info-card" style="background:var(--sage-bg);border-left:3px solid var(--sage);margin-top:18px;">
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--text);">You don't have to hold all of this at once. Read one page a week if that's easier. Nothing here is a test — it's a mirror, and mirrors don't need to be memorized.</p>
+    </div>
+  </div>
+
+  <!-- INDEX PAGE -->
+  <div class="page-section" id="page-index">
+    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>Index</div>
+    <p style="font-size:0.8rem;color:var(--text-dim);line-height:1.8;margin-bottom:16px;">The terms you'll keep running into, explained plainly.</p>
+
+    <div class="index-item"><div class="index-term">Rising Sign / Ascendant</div><div class="index-def">The zodiac sign on the eastern horizon at your exact birth moment and place. Governs first impressions.</div></div>
+    <div class="index-item"><div class="index-term">Vedic (Jyotish) vs. Western Astrology</div><div class="index-def">Two measuring systems for the same sky. Western uses the tropical zodiac (fixed to the seasons); Vedic uses the sidereal zodiac (fixed to the constellations), shifted about 24° from Western.</div></div>
+    <div class="index-item"><div class="index-term">Nakshatra / Pada</div><div class="index-def">27 finer-grained zodiac divisions Vedic astrology uses on top of the 12 signs. Each nakshatra splits into 4 padas (quarters).</div></div>
+    <div class="index-item"><div class="index-term">Dasha</div><div class="index-def">Vedic astrology's planetary timeline — a sequence of ruling-planet periods (Vimshottari Dasha) that structure your whole life into chapters.</div></div>
+    <div class="index-item"><div class="index-term">Human Design Type / Strategy / Authority</div><div class="index-def">Type describes how your energy is built. Strategy is the practical instruction for acting on it. Authority is your most reliable internal decision-making center.</div></div>
+    <div class="index-item"><div class="index-term">Profile</div><div class="index-def">Two numbers (1–6) from your Personality and Design Sun lines, describing the broader role you're here to play.</div></div>
+    <div class="index-item"><div class="index-term">Life Path / Expression / Soul Urge / Personality Numbers</div><div class="index-def">Numerology's four core numbers — calculated from your birth date and full name — fixed for life. Full breakdown on the Numerology page.</div></div>
+    <div class="index-item"><div class="index-term">Personal Year / Month / Day</div><div class="index-def">Numerology's moving numbers — recalculated from the current date, not fixed. Drives the daily verse on the Today page.</div></div>
+  </div>
+
+</main>
+</div>
+
+<div class="modal-overlay" id="termModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeTermModal()">✕</button>
+    <div class="modal-title" id="term-title">—</div>
+    <div class="modal-body" id="term-body">—</div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="welcomeModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeWelcomeModal()">✕</button>
+    <div class="modal-body">
+      <h3 style="font-size:1.4rem;color:var(--text);margin-bottom:10px;font-weight:400;">Welcome in, Hunter.</h3>
+      <p>You've never had one of these run on you before, so here's the short version: this is a personal reference built from three different systems that all try to answer the same question from different angles — <b>who you actually are, underneath the roles</b>. Vedic and Western astrology (your chart), Human Design (your energy type and how you're built to make decisions), and numerology (the numbers hiding in your name and birth date).</p>
+      <p>Given what you've spent this year building with Oraqel — you already trust that a birth date can hold real signal, not just a horoscope. This is that same instinct, applied to you, in a different language.</p>
+      <p>If this is genuinely your first time looking at any of this, don't start by trying to absorb everything at once. Start with <b>How It All Clicks</b> — a five-minute walkthrough built to orient you before anything else.</p>
+      <button class="welcome-cta" onclick="closeWelcomeModal();showPage('guide')">Start with the Guide →</button>
+      <button class="welcome-cta ghost" onclick="closeWelcomeModal()">I'll explore on my own</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(page){
+  document.querySelectorAll('.page-section').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.sb-nav button').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  if(window.innerWidth<=760) toggleSidebar(false);
+  window.scrollTo(0,0);
+}
+function toggleSidebar(force){
+  const sb=document.getElementById('sidebar');
+  if(force===false){ sb.classList.remove('mobile-open'); return; }
+  sb.classList.toggle('mobile-open');
+}
+function goToday(){ showPage('today'); }
+
+const TERMS = {
+  vedic:{ title:'Jyotish (Vedic Astrology)', body:'The sidereal astrology system used throughout the "Your Chart" page — measured against the actual visible constellations rather than the fixed calendar seasons Western astrology uses.' },
+  numerology:{ title:'Numerology', body:'The practice of reducing letters and birth-date digits to single core numbers, each carrying its own traditional meaning. Full breakdown on the Numerology page.' },
+  hdoverview:{ title:'Human Design', body:'A system combining astrology, the I Ching, Kabbalah, and chakras into a "bodygraph" describing your energy type and your most reliable way of making decisions.' },
+};
+function openTermModal(key){
+  const d=TERMS[key]; if(!d) return;
+  document.getElementById('term-title').textContent=d.title;
+  document.getElementById('term-body').textContent=d.body;
+  document.getElementById('termModal').classList.add('open');
+}
+function closeTermModal(){ document.getElementById('termModal').classList.remove('open'); }
+
+// ── WELCOME POPUP: shows automatically on first 3 visits ──
+function openWelcomeModal(){ document.getElementById('welcomeModal').classList.add('open'); }
+function closeWelcomeModal(){
+  document.getElementById('welcomeModal').classList.remove('open');
+  try{
+    let n = parseInt(localStorage.getItem('hunterplanner_visits')||'0',10);
+    localStorage.setItem('hunterplanner_visits', String(n));
+  }catch(e){}
+}
+function maybeShowWelcome(){
+  try{
+    let n = parseInt(localStorage.getItem('hunterplanner_visits')||'0',10);
+    n += 1;
+    localStorage.setItem('hunterplanner_visits', String(n));
+    if(n<=3) openWelcomeModal();
+  }catch(e){ openWelcomeModal(); }
+}
+
+// ── NAKSHATRA REFERENCE (all 27, his placements highlighted) ──
+const NAKSHATRA_REF=[
+  {name:'Ashwini',range:'Aries 0°–13°20\'',lord:'Ketu',def:'"The Horse-Headed." Swift, pioneering, the divine physicians.'},
+  {name:'Bharani',range:'Aries 13°20\'–26°40\'',lord:'Venus',def:'"The Bearer." Intensity, transformation, carrying something difficult through.'},
+  {name:'Krittika',range:'Aries 26°40\'–Taurus 10°',lord:'Sun',def:'"The Cutter." Sharp, purifying, discerning.'},
+  {name:'Rohini',range:'Taurus 10°–23°20\'',lord:'Moon',def:'"The Red One." Sensual, growth-oriented, magnetic — the Moon\'s most beloved nakshatra.', yours:'Jupiter'},
+  {name:'Mrigashirsha',range:'Taurus 23°20\'–Gemini 6°40\'',lord:'Mars',def:'"The Deer\'s Head." Searching, gentle curiosity.'},
+  {name:'Ardra',range:'Gemini 6°40\'–20°',lord:'Rahu',def:'"The Moist One." Storms, growth through emotional upheaval.'},
+  {name:'Punarvasu',range:'Gemini 20°–Cancer 3°20\'',lord:'Jupiter',def:'"Return of the Light." Renewal, safety after struggle.', yours:'Moon · Rahu'},
+  {name:'Pushya',range:'Cancer 3°20\'–16°40\'',lord:'Saturn',def:'"The Nourisher." One of the most auspicious nakshatras — caring, protective.'},
+  {name:'Ashlesha',range:'Cancer 16°40\'–30°',lord:'Mercury',def:'"The Entwiner." Deep psychological insight, sees beneath the surface.', yours:'Mars'},
+  {name:'Magha',range:'Leo 0°–13°20\'',lord:'Ketu',def:'"The Mighty One." Royal, ancestral — power that\'s inherited, not chased.', yours:'Sun'},
+  {name:'Purva Phalguni',range:'Leo 13°20\'–26°40\'',lord:'Venus',def:'"The Former Reddish One." Pleasure, rest, creative and romantic ease.', yours:'Rising · Mercury'},
+  {name:'Uttara Phalguni',range:'Leo 26°40\'–Virgo 10°',lord:'Sun',def:'"The Latter Reddish One." Generous, sustaining warmth.', yours:'Venus'},
+  {name:'Hasta',range:'Virgo 10°–23°20\'',lord:'Moon',def:'"The Hand." The healing hand, skilled and precise.'},
+  {name:'Chitra',range:'Virgo 23°20\'–Libra 6°40\'',lord:'Mars',def:'"The Brilliant One." A gifted, singular creative spark.'},
+  {name:'Swati',range:'Libra 6°40\'–20°',lord:'Rahu',def:'"The Independent One." The archer, precision aim.'},
+  {name:'Vishakha',range:'Libra 20°–Scorpio 3°20\'',lord:'Jupiter',def:'"The Forked Branch." Patient AND intensely goal-driven.'},
+  {name:'Anuradha',range:'Scorpio 3°20\'–16°40\'',lord:'Saturn',def:'"The Follower of Radha." Devotion, loyalty over real time.'},
+  {name:'Jyeshtha',range:'Scorpio 16°40\'–30°',lord:'Mercury',def:'"The Eldest." Protective seniority, responsibility for others.'},
+  {name:'Mula',range:'Sagittarius 0°–13°20\'',lord:'Ketu',def:'"The Root." Goes to the very bottom of things.'},
+  {name:'Purva Ashadha',range:'Sagittarius 13°20\'–26°40\'',lord:'Venus',def:'"The Invincible." Early, unshakeable conviction.'},
+  {name:'Uttara Ashadha',range:'Sagittarius 26°40\'–Capricorn 10°',lord:'Sun',def:'"The Later Invincible." Universal, lasting achievement.', yours:'Ketu'},
+  {name:'Shravana',range:'Capricorn 10°–23°20\'',lord:'Moon',def:'"The Ear." Deep listening, learning through connection.'},
+  {name:'Dhanishta',range:'Capricorn 23°20\'–Aquarius 6°40\'',lord:'Mars',def:'"The Drum." Rhythm, wealth, generosity, music.'},
+  {name:'Shatabhisha',range:'Aquarius 6°40\'–20°',lord:'Rahu',def:'"The 100 Healers." Unconventional healing, seeing what others miss.'},
+  {name:'Purva Bhadrapada',range:'Aquarius 20°–Pisces 3°20\'',lord:'Jupiter',def:'"The Former Blessed Feet." Intense, fiery spirituality.'},
+  {name:'Uttara Bhadrapada',range:'Pisces 3°20\'–16°40\'',lord:'Saturn',def:'"The Latter Blessed Feet." Deep stillness, patient wisdom.'},
+  {name:'Revati',range:'Pisces 16°40\'–30°',lord:'Mercury',def:'"The Wealthy One." Arrival, completion, nourishing homecoming.'},
+];
+function buildNakshatraRef(){
+  document.getElementById('nakGrid').innerHTML = NAKSHATRA_REF.map(n=>{
+    const isYours = !!n.yours;
+    return `<div class="nak-card ${isYours?'yours':''}">
+      ${isYours?`<div class="nak-yours-tag">Yours — ${n.yours}</div>`:''}
+      <div class="nak-name">${n.name}</div>
+      <div class="nak-meta">${n.range} · ruled by ${n.lord}</div>
+      <div class="nak-def">${n.def}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── DAILY VERSE: driven by live Personal Day Number ──
+const VERSE_POOL = {
+  1:{ref:'Isaiah 44:6', verse:'"I am the first and I am the last; apart from me there is no God."'},
+  2:{ref:'Ecclesiastes 4:9–10', verse:'"Two are better than one... If either of them falls down, one can help the other up."'},
+  3:{ref:'Ecclesiastes 4:12', verse:'"...a cord of three strands is not quickly broken."'},
+  4:{ref:'Isaiah 11:12 (KJV)', verse:'"...and gather together the dispersed of Judah from the four corners of the earth."'},
+  5:{ref:'Ephesians 2:8', verse:'"For it is by grace you have been saved, through faith — and this is not from yourselves, it is the gift of God."'},
+  6:{ref:'Genesis 1:31', verse:'"God saw all that he had made, and it was very good. And there was evening, and there was morning — the sixth day."'},
+  7:{ref:'Genesis 2:2–3', verse:'"By the seventh day God had finished the work he had been doing, so on the seventh day he rested from all his work."'},
+  8:{ref:'Genesis 17:12', verse:'"Every male among you who is eight days old must be circumcised" — the sign of a covenant renewed.'},
+  9:{ref:'Matthew 27:45–46 (KJV)', verse:'"Now from the sixth hour there was darkness over all the land unto the ninth hour... about the ninth hour Jesus cried with a loud voice."'},
+};
+function reduceDigits(n){
+  n = Math.abs(n);
+  while(n>9){ n = String(n).split('').reduce((a,d)=>a+parseInt(d,10),0); }
+  return n;
+}
+function computePersonalDay(date){
+  const birthMonth=8, birthDay=26;
+  const yr = date.getFullYear();
+  const py = reduceDigits(reduceDigits(birthMonth)+reduceDigits(birthDay)+reduceDigits(yr));
+  const pm = reduceDigits(py + (date.getMonth()+1));
+  const pd = reduceDigits(pm + reduceDigits(date.getDate()));
+  return {py,pm,pd};
+}
+function buildVerseOfDay(){
+  const today = new Date();
+  const {py,pm,pd} = computePersonalDay(today);
+  const v = VERSE_POOL[pd] || VERSE_POOL[9];
+  document.getElementById('vod-num').textContent = `Personal Day ${pd} · Personal Year ${py} · Personal Month ${pm}`;
+  document.getElementById('vod-verse').textContent = v.verse;
+  document.getElementById('vod-ref').textContent = v.ref;
+  const cell = document.getElementById('todayCell');
+  if(cell) cell.querySelector('.day-num').textContent = today.getDate();
+}
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  buildNakshatraRef();
+  buildVerseOfDay();
+  maybeShowWelcome();
+});
+</script>
+</body>
+</html>
