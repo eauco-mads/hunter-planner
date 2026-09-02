@@ -68,6 +68,8 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .sb-divider{border:none;border-top:1px solid var(--border);margin:14px 0;}
 .sb-chart{background:var(--card2);border-radius:10px;padding:12px 13px;font-size:0.68rem;color:var(--text-dim);line-height:1.85;}
 .sb-chart b{color:var(--text);font-weight:500;}
+.sb-chart div[data-key]{cursor:pointer;padding:2px 5px;margin:0 -5px;border-radius:6px;transition:background 0.15s;}
+.sb-chart div[data-key]:hover{background:rgba(62,58,107,0.08);}
 .sb-flag{color:var(--rust);font-weight:600;}
 .today-btn{display:block;width:100%;background:var(--indigo);color:#fff;border:none;border-radius:20px;padding:9px 14px;font-size:0.75rem;font-weight:500;cursor:pointer;margin-top:14px;letter-spacing:0.03em;}
 .today-btn:hover{background:#2e2b54;}
@@ -112,6 +114,9 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .cal-dow{text-align:center;font-size:0.56rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);padding:4px 0;}
 .cal-day{background:var(--card2);border-radius:8px;min-height:48px;padding:5px 4px;position:relative;}
 .cal-day.blank{background:transparent;}
+.cal-day:not(.blank){cursor:pointer;transition:background 0.15s;}
+.cal-day:not(.blank):hover{background:var(--rose-bg);}
+.cal-day.today-cell:hover{background:var(--rust);}
 .cal-day .day-num{font-size:0.72rem;color:var(--text-dim);}
 .cal-day.today-cell{background:var(--rust);}
 .cal-day.today-cell .day-num{color:#fff;font-weight:600;}
@@ -213,19 +218,22 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
   </nav>
   <hr class="sb-divider">
   <div class="sb-chart">
-    <div><b>Vedic Rising:</b> Leo <span class="sb-flag">*</span></div>
-    <div><b>Vedic Sun:</b> Leo, Magha</div>
-    <div><b>Western Sun:</b> Virgo</div>
-    <div><b>Moon (Vedic):</b> Cancer, Punarvasu</div>
-    <div><b>Current Dasha:</b> Mercury <span style="opacity:0.7">('23–'40)</span></div>
+    <div data-key="vedicRising" onclick="openTermModal('vedicRising')"><b>Vedic Rising:</b> Leo <span class="sb-flag">*</span></div>
+    <div data-key="vedicSun" onclick="openTermModal('vedicSun')"><b>Vedic Sun:</b> Leo, Magha</div>
+    <div data-key="westernSun" onclick="openTermModal('westernSun')"><b>Western Sun:</b> Virgo</div>
+    <div data-key="moonVedic" onclick="openTermModal('moonVedic')"><b>Moon (Vedic):</b> Cancer, Punarvasu</div>
+    <div data-key="dasha" onclick="openTermModal('dasha')"><b>Current Dasha:</b> Mercury <span style="opacity:0.7">('23–'40)</span></div>
     <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);"></div>
-    <div><b>HD Type:</b> Manifesting Generator</div>
-    <div><b>HD Authority:</b> Emotional</div>
-    <div><b>HD Profile:</b> 4/6</div>
+    <div data-key="hdType" onclick="openTermModal('hdType')"><b>HD Type:</b> Manifesting Generator</div>
+    <div data-key="hdAuthority" onclick="openTermModal('hdAuthority')"><b>HD Authority:</b> Emotional</div>
+    <div data-key="hdProfile" onclick="openTermModal('hdProfile')"><b>HD Profile:</b> 4/6</div>
     <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);"></div>
-    <div><b>Life Path:</b> 9 &nbsp; <b>Expression:</b> 9</div>
-    <div><b>Soul Urge:</b> 8 &nbsp; <b>Personality:</b> 1</div>
+    <div data-key="lifePath" onclick="openTermModal('lifePath')"><b>Life Path:</b> 9</div>
+    <div data-key="expression" onclick="openTermModal('expression')"><b>Expression:</b> 9</div>
+    <div data-key="soulUrge" onclick="openTermModal('soulUrge')"><b>Soul Urge:</b> 8</div>
+    <div data-key="personality" onclick="openTermModal('personality')"><b>Personality:</b> 1</div>
   </div>
+  <div class="sb-hint" style="font-size:0.55rem;color:var(--text-light);text-align:center;margin-top:6px;letter-spacing:0.03em;opacity:0.7;">tap anything above to learn what it means for you</div>
   <div style="font-size:0.55rem;color:var(--text-light);margin-top:8px;line-height:1.5;"><span class="sb-flag">*</span> Recomputed from your exact birth data — differs from intake, see Your Chart page.</div>
   <div class="sb-hint" style="font-size:0.55rem;color:var(--text-light);text-align:center;margin-top:8px;letter-spacing:0.05em;opacity:0.75;">Aug 26, 2000 · 6:34 AM (exact) · Las Vegas, NV</div>
   <button class="today-btn" onclick="goToday()">↑ Jump to Today</button>
@@ -244,36 +252,36 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
       <div class="cal-grid">
         <div class="cal-dow">Sun</div><div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div><div class="cal-dow">Sat</div>
         <div class="cal-day blank"></div><div class="cal-day blank"></div>
-        <div class="cal-day"><div class="day-num">1</div></div>
-        <div class="cal-day today-cell" id="todayCell"><div class="day-num">2</div><div class="day-tag">Today</div></div>
-        <div class="cal-day"><div class="day-num">3</div></div>
-        <div class="cal-day"><div class="day-num">4</div></div>
-        <div class="cal-day"><div class="day-num">5</div></div>
-        <div class="cal-day"><div class="day-num">6</div></div>
-        <div class="cal-day"><div class="day-num">7</div></div>
-        <div class="cal-day"><div class="day-num">8</div></div>
-        <div class="cal-day"><div class="day-num">9</div></div>
-        <div class="cal-day"><div class="day-num">10</div></div>
-        <div class="cal-day"><div class="day-num">11</div><div class="day-tag">● New Moon</div></div>
-        <div class="cal-day"><div class="day-num">12</div></div>
-        <div class="cal-day"><div class="day-num">13</div></div>
-        <div class="cal-day"><div class="day-num">14</div></div>
-        <div class="cal-day"><div class="day-num">15</div></div>
-        <div class="cal-day"><div class="day-num">16</div></div>
-        <div class="cal-day"><div class="day-num">17</div></div>
-        <div class="cal-day"><div class="day-num">18</div></div>
-        <div class="cal-day"><div class="day-num">19</div></div>
-        <div class="cal-day"><div class="day-num">20</div></div>
-        <div class="cal-day"><div class="day-num">21</div></div>
-        <div class="cal-day"><div class="day-num">22</div></div>
-        <div class="cal-day"><div class="day-num">23</div></div>
-        <div class="cal-day"><div class="day-num">24</div></div>
-        <div class="cal-day"><div class="day-num">25</div></div>
-        <div class="cal-day"><div class="day-num">26</div><div class="day-tag">◯ Full Moon</div></div>
-        <div class="cal-day"><div class="day-num">27</div></div>
-        <div class="cal-day"><div class="day-num">28</div></div>
-        <div class="cal-day"><div class="day-num">29</div></div>
-        <div class="cal-day"><div class="day-num">30</div></div>
+        <div class="cal-day" onclick="openDayModal(1)"><div class="day-num">1</div></div>
+        <div class="cal-day today-cell" id="todayCell" onclick="openDayModal(2)"><div class="day-num">2</div><div class="day-tag">Today</div></div>
+        <div class="cal-day" onclick="openDayModal(3)"><div class="day-num">3</div></div>
+        <div class="cal-day" onclick="openDayModal(4)"><div class="day-num">4</div></div>
+        <div class="cal-day" onclick="openDayModal(5)"><div class="day-num">5</div></div>
+        <div class="cal-day" onclick="openDayModal(6)"><div class="day-num">6</div></div>
+        <div class="cal-day" onclick="openDayModal(7)"><div class="day-num">7</div></div>
+        <div class="cal-day" onclick="openDayModal(8)"><div class="day-num">8</div></div>
+        <div class="cal-day" onclick="openDayModal(9)"><div class="day-num">9</div></div>
+        <div class="cal-day" onclick="openDayModal(10)"><div class="day-num">10</div></div>
+        <div class="cal-day" onclick="openDayModal(11)"><div class="day-num">11</div><div class="day-tag">● New Moon</div></div>
+        <div class="cal-day" onclick="openDayModal(12)"><div class="day-num">12</div></div>
+        <div class="cal-day" onclick="openDayModal(13)"><div class="day-num">13</div></div>
+        <div class="cal-day" onclick="openDayModal(14)"><div class="day-num">14</div></div>
+        <div class="cal-day" onclick="openDayModal(15)"><div class="day-num">15</div></div>
+        <div class="cal-day" onclick="openDayModal(16)"><div class="day-num">16</div></div>
+        <div class="cal-day" onclick="openDayModal(17)"><div class="day-num">17</div></div>
+        <div class="cal-day" onclick="openDayModal(18)"><div class="day-num">18</div></div>
+        <div class="cal-day" onclick="openDayModal(19)"><div class="day-num">19</div></div>
+        <div class="cal-day" onclick="openDayModal(20)"><div class="day-num">20</div></div>
+        <div class="cal-day" onclick="openDayModal(21)"><div class="day-num">21</div></div>
+        <div class="cal-day" onclick="openDayModal(22)"><div class="day-num">22</div></div>
+        <div class="cal-day" onclick="openDayModal(23)"><div class="day-num">23</div></div>
+        <div class="cal-day" onclick="openDayModal(24)"><div class="day-num">24</div></div>
+        <div class="cal-day" onclick="openDayModal(25)"><div class="day-num">25</div></div>
+        <div class="cal-day" onclick="openDayModal(26)"><div class="day-num">26</div><div class="day-tag">◯ Full Moon</div></div>
+        <div class="cal-day" onclick="openDayModal(27)"><div class="day-num">27</div></div>
+        <div class="cal-day" onclick="openDayModal(28)"><div class="day-num">28</div></div>
+        <div class="cal-day" onclick="openDayModal(29)"><div class="day-num">29</div></div>
+        <div class="cal-day" onclick="openDayModal(30)"><div class="day-num">30</div></div>
       </div>
       <div class="cal-legend">
         <span>● New Moon — Sept 11</span>
@@ -633,7 +641,32 @@ const TERMS = {
   vedic:{ title:'Jyotish (Vedic Astrology)', body:'The sidereal astrology system used throughout the "Your Chart" page — measured against the actual visible constellations rather than the fixed calendar seasons Western astrology uses.' },
   numerology:{ title:'Numerology', body:'The practice of reducing letters and birth-date digits to single core numbers, each carrying its own traditional meaning. Full breakdown on the Numerology page.' },
   hdoverview:{ title:'Human Design', body:'A system combining astrology, the I Ching, Kabbalah, and chakras into a "bodygraph" describing your energy type and your most reliable way of making decisions.' },
+  vedicRising:{ title:'Vedic Rising · Leo, Purva Phalguni Pada 1', body:'Your sidereal Ascendant — the sign rising on the eastern horizon at your exact birth moment. This is your outward presentation, and it lands in the same sign as your Vedic Sun, right in the middle of your Leo stellium. Purva Phalguni is a placement of ease, creative pleasure, and warmth in how you come across — people meet a version of you that\'s genuinely relaxed in its own presence, not performing confidence.' },
+  vedicSun:{ title:'Vedic Sun · Leo, Magha Pada 3 — 1st House', body:'Your sidereal Sun, sitting in your 1st house of identity alongside Mercury — a real stellium right on your Ascendant. Magha ("the mighty one") is a royal, ancestral nakshatra: power and presence that feel inherited or built into your name, not chased. Your core identity isn\'t a background detail in this chart — it\'s the main event.' },
+  westernSun:{ title:'Western Sun · Virgo (Tropical)', body:'The sign most people mean when they ask "what\'s your sign?" Tropically, you\'re part of a three-planet Virgo stellium (Sun, Mercury, Venus). Precise, discerning, service-minded — the more exacting, detail-oriented side of you that runs underneath the bigger, more public Leo signature your Vedic chart shows.' },
+  moonVedic:{ title:'Moon (Vedic) · Cancer, Punarvasu Pada 4 — 12th House', body:'Your Moon sits with Mars in Cancer, in your 12th house — the house of the subconscious and what happens behind closed doors. This is deeply felt and private, the opposite register from your public Leo placements. Punarvasu, "return of the light," carries renewal after struggle — your emotional world knows how to come back from hard seasons. This is also the placement behind your Emotional Authority: the real answer always arrives after the wave passes, not in the moment.' },
+  dasha:{ title:'Current Dasha · Mercury (2023 – 2040)', body:'Vimshottari Dasha is Vedic astrology\'s planetary timeline — each dasha is a real chapter of life ruled by a specific planet. You\'re currently 3 years into a 17-year Mercury period. Mercury governs communication, discernment, and detail — a strong match for the Virgo emphasis in your Western chart. This period runs until 2040, which is a long, coherent chapter to build something real in.' },
+  hdType:{ title:'Manifesting Generator', body:'Sustainable Sacral energy with a direct line to your Throat (Gate 20–34) — the combination that makes MGs fast and multi-passionate. Your Strategy: respond. Wait for something real to pull a "yes" out of you, then move, informing whoever it affects as you go, rather than starting from pure willpower.' },
+  hdAuthority:{ title:'Emotional Authority', body:'Because your Solar Plexus center is defined, it overrides every other decision-making authority you have — this is the highest-priority authority in the whole system. There is no "now" for big decisions. Clarity isn\'t available in the moment; it arrives after your emotional wave moves through, sometimes over days. Sleep on it more than once if you need to. The answer that\'s still true a few days later is the real one.' },
+  hdProfile:{ title:'Profile 4/6 — Opportunist | Role Model', body:'Line 4: your foundation is your close network — real influence moves through genuine relationships for you, not broad visibility. Line 6: the classic three-phase life — trial and error in your first ~30 years, a "rooftop" period of stepping back to observe, then living as a genuine example once you\'ve integrated what you learned. Your credibility gets built twice: once through who actually knows you now, and once through who you become for everyone watching later.' },
+  lifePath:{ title:'Life Path 9', body:'Calculated from your full birth date (8 + 8 + 2 → 18 → 9). The core lesson of this lifetime. Nine is the harvest number — completion, not initiation. Matches your Expression Number exactly, which is rare: what you\'re here to learn and what you\'re here to build are the same thing.' },
+  expression:{ title:'Expression (Destiny) Number 9', body:'Calculated from every letter in "Hunter Chynoweth" (81 → 9). What you\'re actually here to build and put into the world. Landing on the same number as your Life Path means your life\'s lesson and your life\'s work aren\'t two separate assignments — they\'re one.' },
+  soulUrge:{ title:'Soul Urge Number 8', body:'Calculated from just the vowels in your name (26 → 8). Your quieter, more private want, underneath what you present outwardly. Eight is the number of new beginnings and resurrection — underneath your harvest-shaped 9s, what you actually want is a genuine fresh start, not more of the same.' },
+  personality:{ title:'Personality Number 1', body:'Calculated from just the consonants in your name (55 → 1). The version of you people register first, before they know you. One is the number of singular, undivided source — a first impression of quiet consistency, not someone performing different versions of himself for different rooms.' },
 };
+
+function openDayModal(day){
+  const date = new Date(2026, 8, day); // September 2026
+  const {py,pm,pd} = computePersonalDay(date);
+  const dow = date.toLocaleDateString('en-US', {weekday:'long'});
+  let special = '';
+  if(day===2) special = ' This is today.';
+  if(day===11) special = ' This is the New Moon (Harvest cycle begins) — a fresh-start day astronomically, which pairs well with your Personal Day energy.';
+  if(day===26) special = ' This is the Full Moon (Harvest Moon) — a culmination day astronomically.';
+  document.getElementById('term-title').textContent = `${dow}, September ${day}, 2026`;
+  document.getElementById('term-body').textContent = `Personal Day ${pd} (Personal Month ${pm}, Personal Year ${py}).${special} See the Today page for what your current Personal Day number means, or the Numerology page for the full formula.`;
+  document.getElementById('termModal').classList.add('open');
+}
 function openTermModal(key){
   const d=TERMS[key]; if(!d) return;
   document.getElementById('term-title').textContent=d.title;
