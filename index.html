@@ -7,29 +7,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:          #F8F3EA;
+  --bg:          #FAF8F3;
   --card:        #FFFFFF;
-  --card2:       #F1EADB;
-  --sage:        #4F6142;
-  --sage-light:  #8FA678;
-  --sage-bg:     #E7EEDF;
-  --rose:        #C97B65;
-  --rose-light:  #E3AA96;
-  --rose-bg:     #FBEAE2;
-  --rust:        #C4451F;
-  --rust-light:  #E07B4C;
-  --gold:        #C98A2C;
-  --gold-light:  #F0C878;
-  --gold-bg:     #FBF0DC;
-  --indigo:      #3E3A6B;
-  --indigo-light:#6C64A8;
-  --indigo-bg:   #EAE8F4;
-  --pink:        #B5527A;
-  --text:        #2E2A22;
-  --text-dim:    #52503F;
-  --text-light:  #83806C;
-  --border:      #DED2AE;
-  --shadow:      rgba(60,50,30,0.10);
+  --card2:       #F1EDE3;
+  --sage:        #6B7F5C;
+  --sage-light:  #93A883;
+  --sage-bg:     #EAEEE4;
+  --rose:        #B5694F;
+  --rose-light:  #D69A82;
+  --rose-bg:     #F5E7E0;
+  --rust:        #B54A2A;
+  --rust-light:  #D97C55;
+  --gold:        #B6842E;
+  --gold-light:  #DDB463;
+  --gold-bg:     #F5EAD3;
+  --indigo:      #24476B;
+  --indigo-light:#4C6D8F;
+  --indigo-bg:   #E6ECF1;
+  --pink:        #A85272;
+  --text:        #2A2620;
+  --text-dim:    #55503F;
+  --text-light:  #8A8370;
+  --border:      #E2DDD0;
+  --shadow:      rgba(40,35,25,0.08);
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
@@ -38,11 +38,11 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 
 .top-header{position:sticky;top:0;z-index:200;background:var(--bg);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
 .top-header-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--gold);letter-spacing:0.02em;}
-.top-header-name em{font-style:italic;color:var(--pink);}
+.top-header-name em{font-style:italic;color:var(--indigo);}
 .top-header-sub{font-size:0.66rem;color:var(--text-light);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px;font-family:'Inter',sans-serif;font-weight:300;}
 .term{color:var(--gold);border-bottom:1px dashed var(--gold-light);cursor:pointer;text-transform:none;letter-spacing:0.02em;}
-.top-today-btn{background:var(--rust);color:#fff;border:none;border-radius:20px;padding:8px 17px;font-family:'Inter',sans-serif;font-size:0.74rem;cursor:pointer;letter-spacing:0.05em;white-space:nowrap;}
-.top-today-btn:hover{background:#a03a1a;}
+.top-today-btn{background:var(--indigo);color:#fff;border:none;border-radius:20px;padding:8px 17px;font-family:'Inter',sans-serif;font-size:0.74rem;cursor:pointer;letter-spacing:0.05em;white-space:nowrap;}
+.top-today-btn:hover{background:#1a3350;}
 
 .outer{display:flex;min-height:100vh;}
 .sidebar{width:244px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:26px 18px;position:sticky;top:73px;height:calc(100vh - 73px);overflow-y:auto;}
@@ -60,7 +60,7 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .mobile-close{display:none;position:absolute;top:14px;right:16px;background:none;border:none;color:var(--text-light);font-size:1.3rem;cursor:pointer;}
 @media(max-width:760px){.mobile-close{display:block;}}
 
-.brand{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:var(--rust);letter-spacing:0.08em;opacity:0.65;margin-bottom:4px;}
+.brand{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:var(--gold);letter-spacing:0.08em;opacity:0.65;margin-bottom:4px;}
 .sb-name{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--text);line-height:1.15;margin-bottom:16px;}
 .sb-nav{display:flex;flex-direction:column;gap:2px;margin-bottom:18px;}
 .sb-nav button{background:none;border:none;text-align:left;padding:9px 12px;border-radius:8px;font-size:0.78rem;color:var(--text-dim);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;width:100%;}
@@ -69,10 +69,10 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .sb-chart{background:var(--card2);border-radius:10px;padding:12px 13px;font-size:0.68rem;color:var(--text-dim);line-height:1.85;}
 .sb-chart b{color:var(--text);font-weight:500;}
 .sb-chart div[data-key]{cursor:pointer;padding:2px 5px;margin:0 -5px;border-radius:6px;transition:background 0.15s;}
-.sb-chart div[data-key]:hover{background:rgba(62,58,107,0.08);}
-.sb-flag{color:var(--rust);font-weight:600;}
-.today-btn{display:block;width:100%;background:var(--gold);color:#fff;border:none;border-radius:20px;padding:9px 14px;font-size:0.75rem;font-weight:500;cursor:pointer;margin-top:14px;letter-spacing:0.03em;}
-.today-btn:hover{background:#a3701f;}
+.sb-chart div[data-key]:hover{background:rgba(74,124,147,0.08);}
+.sb-flag{color:var(--gold);font-weight:600;}
+.today-btn{display:block;width:100%;background:var(--indigo);color:#fff;border:none;border-radius:20px;padding:9px 14px;font-size:0.75rem;font-weight:500;cursor:pointer;margin-top:14px;letter-spacing:0.03em;}
+.today-btn:hover{background:#1a3350;}
 .sb-again{display:block;width:100%;background:none;border:1px solid var(--border);color:var(--text-light);border-radius:20px;padding:7px 14px;font-size:0.68rem;cursor:pointer;margin-top:8px;}
 
 .page-section{display:none;}
@@ -96,8 +96,8 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .scripture-block{background:var(--indigo-bg);border-left:3px solid var(--indigo);border-radius:0 10px 10px 0;padding:14px 17px;margin:12px 0;}
 .scripture-block .ref{font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--indigo);font-weight:600;margin-bottom:5px;}
 .scripture-block .verse{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--text);line-height:1.6;}
-.scripture-block.enoch{background:var(--rose-bg);border-left-color:var(--rust);}
-.scripture-block.enoch .ref{color:var(--rust);}
+.scripture-block.enoch{background:var(--gold-bg);border-left-color:var(--gold);}
+.scripture-block.enoch .ref{color:var(--gold);}
 .enoch-flag{font-size:0.62rem;color:var(--text-light);margin-top:8px;font-style:italic;}
 
 .welcome-card{background:var(--card);border-radius:16px;padding:24px 26px;margin-bottom:18px;box-shadow:0 2px 14px var(--shadow);border-top:3px solid var(--gold);}
@@ -115,13 +115,13 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .cal-day{background:var(--card2);border-radius:8px;min-height:48px;padding:5px 4px;position:relative;}
 .cal-day.blank{background:transparent;}
 .cal-day:not(.blank){cursor:pointer;transition:background 0.15s;}
-.cal-day:not(.blank):hover{background:var(--rose-bg);}
-.cal-day.today-cell:hover{background:var(--rust);}
+.cal-day:not(.blank):hover{background:var(--gold-bg);}
+.cal-day.today-cell:hover{background:var(--gold);}
 .cal-day .day-num{font-size:0.72rem;color:var(--text-dim);}
-.cal-day.today-cell{background:var(--rust);}
+.cal-day.today-cell{background:var(--gold);}
 .cal-day.today-cell .day-num{color:#fff;font-weight:600;}
 .cal-day .day-tag{position:absolute;bottom:4px;left:4px;right:4px;font-size:0.52rem;color:var(--indigo);line-height:1.2;}
-.cal-day.today-cell .day-tag{color:#fce;opacity:0.9;}
+.cal-day.today-cell .day-tag{color:#fff;opacity:0.9;}
 .cal-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:0.68rem;color:var(--text-light);}
 .cal-note{font-size:0.72rem;color:var(--text-light);font-style:italic;margin-top:10px;line-height:1.6;}
 
@@ -149,26 +149,26 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .today-todos li input{margin-top:3px;accent-color:var(--sage);}
 .today-todos li.done label{text-decoration:line-through;color:var(--text-light);}
 .streak-card{background:var(--card);border-radius:12px;padding:12px 16px;margin-bottom:16px;box-shadow:0 1px 8px var(--shadow);display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-.streak-badge{background:var(--rose-bg);border:1px solid var(--rose-light);border-radius:16px;padding:5px 11px;font-size:0.68rem;color:var(--rust);white-space:nowrap;font-weight:500;}
+.streak-badge{background:var(--indigo-bg);border:1px solid var(--indigo-light);border-radius:16px;padding:5px 11px;font-size:0.68rem;color:var(--indigo);white-space:nowrap;font-weight:500;}
 .streak-done-btn{margin-left:auto;background:var(--sage);color:#fff;border:none;border-radius:16px;padding:7px 14px;font-size:0.72rem;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;}
 .streak-done-btn:hover{background:#3f4d35;}
 .streak-done-btn.done{background:var(--card2);color:var(--text-light);cursor:default;}
 .streak-strip{display:flex;gap:3px;flex-wrap:wrap;}
 .streak-day{width:9px;height:9px;border-radius:2px;background:var(--card2);}
-.streak-day.filled{background:var(--rust);}
+.streak-day.filled{background:var(--indigo);}
 
 .dayModal .modal{max-width:480px;}
-.modal-kd{background:var(--rose-bg);border-left:3px solid var(--rust);border-radius:8px;padding:11px 13px;margin-bottom:12px;}
-.modal-kd b{display:block;font-family:'Cormorant Garamond',serif;font-size:0.95rem;color:var(--rust);margin-bottom:3px;font-weight:500;}
+.modal-kd{background:var(--gold-bg);border-left:3px solid var(--gold);border-radius:8px;padding:11px 13px;margin-bottom:12px;}
+.modal-kd b{display:block;font-family:'Cormorant Garamond',serif;font-size:0.95rem;color:var(--gold);margin-bottom:3px;font-weight:500;}
 .modal-kd div{font-size:0.78rem;color:var(--text-dim);line-height:1.65;}
 .md-dosdonts-card{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
 @media(max-width:420px){.md-dosdonts-card{grid-template-columns:1fr;}}
 .md-dd-do,.md-dd-dont{border-radius:10px;padding:11px 12px;}
 .md-dd-do{background:var(--sage-bg);}
-.md-dd-dont{background:var(--rose-bg);}
+.md-dd-dont{background:var(--indigo-bg);}
 .md-dd-label{font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;margin-bottom:4px;}
 .md-dd-do .md-dd-label{color:var(--sage);}
-.md-dd-dont .md-dd-label{color:var(--rust);}
+.md-dd-dont .md-dd-label{color:var(--indigo);}
 .md-dd-body{font-size:0.75rem;color:var(--text-dim);line-height:1.6;}
 .md-dd-authority{grid-column:1/-1;background:var(--indigo-bg);border-radius:10px;padding:11px 12px;font-size:0.75rem;color:var(--text-dim);line-height:1.6;}
 .md-dd-authority b{color:var(--indigo);}
@@ -198,8 +198,8 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 
 .pending-note{background:var(--gold-bg);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:11px 14px;font-size:0.76rem;color:var(--text-dim);line-height:1.7;margin-top:4px;}
 .pending-note b{color:#8a5f13;}
-.flag-note{background:var(--rose-bg);border-left:3px solid var(--rust);border-radius:0 8px 8px 0;padding:11px 14px;font-size:0.76rem;color:var(--text-dim);line-height:1.7;margin-top:4px;margin-bottom:12px;}
-.flag-note b{color:var(--rust);}
+.flag-note{background:var(--gold-bg);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:11px 14px;font-size:0.76rem;color:var(--text-dim);line-height:1.7;margin-top:4px;margin-bottom:12px;}
+.flag-note b{color:var(--gold);}
 
 .index-item{background:var(--card);border-radius:10px;padding:13px 16px;margin-bottom:9px;box-shadow:0 1px 6px var(--shadow);}
 .index-term{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);margin-bottom:3px;}
@@ -207,19 +207,19 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 
 .nak-grid{display:grid;grid-template-columns:1fr;gap:8px;}
 .nak-card{background:var(--card);border-radius:10px;padding:13px 15px;box-shadow:0 1px 6px var(--shadow);border-left:3px solid var(--border);}
-.nak-card.yours{border-left-color:var(--rust);background:var(--rose-bg);}
+.nak-card.yours{border-left-color:var(--gold);background:var(--gold-bg);}
 .nak-name{font-family:'Cormorant Garamond',serif;font-size:0.98rem;color:var(--text);font-weight:500;}
 .nak-meta{font-size:0.62rem;color:var(--text-light);letter-spacing:0.03em;margin:2px 0 5px;}
 .nak-def{font-size:0.75rem;color:var(--text-dim);line-height:1.65;}
-.nak-yours-tag{display:inline-block;background:var(--rust);color:#fff;font-size:0.58rem;letter-spacing:0.05em;text-transform:uppercase;border-radius:8px;padding:2px 8px;margin-bottom:5px;}
+.nak-yours-tag{display:inline-block;background:var(--gold);color:#fff;font-size:0.58rem;letter-spacing:0.05em;text-transform:uppercase;border-radius:8px;padding:2px 8px;margin-bottom:5px;}
 
 .story-block{border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:0 1px 8px var(--shadow);}
 .story-block p{font-size:0.82rem;color:var(--text-dim);line-height:1.85;}
 .story-block-label{font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;margin-bottom:7px;}
 .story-block.story-sage{background:var(--sage-bg);}
 .story-block.story-sage .story-block-label{color:var(--sage);}
-.story-block.story-rose{background:var(--rose-bg);}
-.story-block.story-rose .story-block-label{color:var(--rust);}
+.story-block.story-rose{background:var(--gold-bg);}
+.story-block.story-rose .story-block-label{color:var(--gold);}
 .story-block.story-gold{background:var(--gold-bg);}
 .story-block.story-gold .story-block-label{color:#96690f;}
 .story-block.story-indigo{background:var(--indigo-bg);}
@@ -237,7 +237,7 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .bodygraph-svg{width:100%;max-width:220px;height:auto;margin:8px auto;display:block;}
 .bg-legend{font-size:0.65rem;color:var(--text-light);margin-top:10px;}
 .bg-legend-dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--card2);border:1.5px solid var(--border);vertical-align:middle;margin-right:3px;}
-.bg-legend-dot.defined{background:var(--rust);border-color:var(--rust);}
+.bg-legend-dot.defined{background:var(--gold);border-color:var(--gold);}
 
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(40,35,25,0.42);z-index:300;align-items:center;justify-content:center;padding:16px;}
 .modal-overlay.open{display:flex;}
@@ -248,7 +248,7 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .modal-body{font-size:0.82rem;color:var(--text-dim);line-height:1.8;}
 .modal-body p{margin-bottom:10px;}
 .modal-body p:last-child{margin-bottom:0;}
-#welcomeModal .modal{border-top-color:var(--rust);max-width:520px;}
+#welcomeModal .modal{border-top-color:var(--gold);max-width:520px;}
 </style>
 </head>
 <body>
@@ -391,7 +391,7 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
       <p>A first impression of quiet singularity — someone who isn't performing multiple versions of himself for different rooms. The whole code: <i>one clear source, moving toward what's next, in order to hand off something whole.</i></p>
     </div>
 
-    <div class="info-card enoch" style="background:var(--rose-bg);border-left:3px solid var(--rust);">
+    <div class="info-card enoch" style="background:var(--gold-bg);border-left:3px solid var(--gold);">
       <h4>A Word From Enoch</h4>
       <p>You asked to bring Enoch into this, and it earns its place here more than anywhere else — 1 Enoch's "Book of the Luminaries" is the oldest surviving Jewish text obsessed with exactly what this page is doing: reading real meaning into cycles, numbers, and calendars.</p>
       <div class="scripture-block enoch">
@@ -454,7 +454,7 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
       <p>Western (tropical) astrology and Vedic (sidereal) astrology measure the same sky two different ways — sidereal is shifted back by the "ayanamsha," about 23.9° for your birth year. Your placements happen to sit close to the Leo/Virgo boundary, so the shift is enough to flip the sign entirely. Neither reading is wrong; they're answering slightly different questions. Full explanation on the Guide page.</p>
     </div>
 
-    <div class="info-card" style="border-left:3px solid var(--rust);">
+    <div class="info-card" style="border-left:3px solid var(--gold);">
       <h4>Vedic: Sun + Mercury in Leo — Your 1st House</h4>
       <p>Both your Sun and Mercury sit in Leo, in your 1st house of identity and self-presentation — a real stellium right on your Ascendant. This is a loud, central signature: your core identity and how you communicate aren't background details, they're the main event of your chart. Magha ("the mighty one") is a royal, ancestral nakshatra tied to lineage and legacy — power that's inherited or built into your name, not chased. Purva Phalguni, where your Ascendant and Mercury both fall, is a placement of ease, creative pleasure, and romantic warmth in how you come across.</p>
     </div>
@@ -511,9 +511,9 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
     <div class="info-card bodygraph-card">
       <h4>Your Bodygraph</h4>
       <svg viewBox="0 0 240 340" class="bodygraph-svg">
-        <line x1="120" y1="130" x2="120" y2="198" stroke="var(--rust)" stroke-width="5" stroke-linecap="round"/>
-        <line x1="158" y1="159" x2="185" y2="215" stroke="var(--rust)" stroke-width="5" stroke-linecap="round"/>
-        <line x1="150" y1="212" x2="172" y2="220" stroke="var(--rust)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="120" y1="130" x2="120" y2="198" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="158" y1="159" x2="185" y2="215" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="150" y1="212" x2="172" y2="220" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>
         <polygon points="120,10 90,52 150,52" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5"/>
         <text x="120" y="41" text-anchor="middle" font-size="7.5" fill="var(--text-light)" font-family="Inter,sans-serif">HEAD</text>
         <polygon points="120,92 90,56 150,56" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5"/>
@@ -522,13 +522,13 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
         <text x="120" y="162" text-anchor="middle" font-size="8" fill="var(--text-light)" font-family="Inter,sans-serif">G</text>
         <polygon points="48,206 80,224 48,242" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5"/>
         <text x="60" y="228" text-anchor="middle" font-size="5.5" fill="var(--text-light)" font-family="Inter,sans-serif">SPLEEN</text>
-        <rect x="96" y="100" width="48" height="30" rx="4" fill="var(--rust)"/>
+        <rect x="96" y="100" width="48" height="30" rx="4" fill="var(--gold)"/>
         <text x="120" y="119" text-anchor="middle" font-size="7.5" fill="white" font-family="Inter,sans-serif" font-weight="600">THROAT</text>
-        <polygon points="152,140 172,148 164,170 144,162" fill="var(--rust-light)"/>
+        <polygon points="152,140 172,148 164,170 144,162" fill="var(--gold-light)"/>
         <text x="158" y="159" text-anchor="middle" font-size="6.5" fill="white" font-family="Inter,sans-serif" font-weight="600">♡</text>
-        <rect x="90" y="198" width="60" height="46" rx="4" fill="var(--rust)"/>
+        <rect x="90" y="198" width="60" height="46" rx="4" fill="var(--gold)"/>
         <text x="120" y="225" text-anchor="middle" font-size="7.5" fill="white" font-family="Inter,sans-serif" font-weight="600">SACRAL</text>
-        <polygon points="197,206 163,224 197,242" fill="var(--rust)"/>
+        <polygon points="197,206 163,224 197,242" fill="var(--gold)"/>
         <text x="188" y="229" text-anchor="middle" font-size="5.5" fill="white" font-family="Inter,sans-serif" font-weight="600">SX</text>
         <rect x="92" y="250" width="56" height="32" rx="4" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5"/>
         <text x="120" y="271" text-anchor="middle" font-size="7.5" fill="var(--text-light)" font-family="Inter,sans-serif">ROOT</text>
@@ -558,7 +558,7 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
       <p><b style="color:var(--text)">59–6, Channel of Mating</b> (Sacral–Solar Plexus): a pull toward real intimacy and bonding, not surface-level connection — you're built to let people genuinely close.</p>
     </div>
 
-    <div class="info-card" style="border-left:3px solid var(--rust);">
+    <div class="info-card" style="border-left:3px solid var(--gold);">
       <h4>Where Human Design + Vedic Astrology Agree</h4>
       <p>Defined Sacral + Throat (MG) sits right alongside your Leo Sun–Mercury stellium in the 1st house: two completely separate systems both saying your identity and your voice are meant to move fast and be seen, not held back. Emotional Authority pairs interestingly with your private, feeling-heavy Moon–Mars in the 12th house — the wave you're waiting on is happening somewhere quiet, even when the rest of you looks decisive.</p>
     </div>
@@ -592,7 +592,7 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 
   <!-- GUIDE PAGE -->
   <div class="page-section" id="page-guide">
-    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--rust)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>How It All Clicks</div>
+    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>How It All Clicks</div>
     <div class="hint-blurb">✧ Five minutes, no prior experience assumed</div>
 
     <div class="step-card">
@@ -633,7 +633,7 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 
     <div class="info-card">
       <h4>Why These Colors</h4>
-      <p>Nothing here is a random theme. <b style="color:var(--gold)">Gold</b> leads because it does in your chart — your Sun and Mercury both sit in Leo, right on your Ascendant, the loudest and most public signature you have, so it's the color used for buttons, headers, and anything you're meant to act on. <b style="color:var(--indigo)">Deep indigo</b> is reserved specifically for Your Code, Numerology, and the daily sky reading — the more private, "celestial" register, tied to your Cancer Moon in the 12th house and the Emotional Authority that actually runs your decisions underneath the Leo surface. <b style="color:var(--rust)">Warm rust and terracotta</b> carry the grounded, built-to-last energy of your Jupiter–Saturn Taurus stellium in your career house. Even the palette is trying to tell you something true.</p>
+      <p>Nothing here is a borrowed theme — no branding, just your own chart, restrained to the two placements that actually run the show. <b style="color:var(--gold)">Gold</b> is Leo — your Sun, Mercury, and Rising all sit there, gold and amber having belonged to Leo since ancient astrology. It's the color for buttons, headers, anything you're meant to act on: your loud, public signature. <b style="color:var(--indigo)">Deep navy</b> is Cancer — your actual Moon, in the 12th house, the seat of your real Emotional Authority. Night to Leo's day, water to Leo's fire, reserved for Your Code, Numerology, and the daily sky reading: the quiet register running underneath. Everything else in the palette — the small green and rust touches — stays deliberately minor, so the two placements that actually define you don't have to compete with anything.</p>
     </div>
 
     <div class="info-card" style="background:var(--sage-bg);border-left:3px solid var(--sage);margin-top:18px;">
