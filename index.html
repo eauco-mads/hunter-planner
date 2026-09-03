@@ -64,15 +64,15 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .sb-name{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--text);line-height:1.15;margin-bottom:16px;}
 .sb-nav{display:flex;flex-direction:column;gap:2px;margin-bottom:18px;}
 .sb-nav button{background:none;border:none;text-align:left;padding:9px 12px;border-radius:8px;font-size:0.78rem;color:var(--text-dim);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;width:100%;}
-.sb-nav button:hover,.sb-nav button.active{background:var(--indigo-bg);color:var(--indigo);}
+.sb-nav button:hover,.sb-nav button.active{background:var(--gold-bg);color:var(--gold);}
 .sb-divider{border:none;border-top:1px solid var(--border);margin:14px 0;}
 .sb-chart{background:var(--card2);border-radius:10px;padding:12px 13px;font-size:0.68rem;color:var(--text-dim);line-height:1.85;}
 .sb-chart b{color:var(--text);font-weight:500;}
 .sb-chart div[data-key]{cursor:pointer;padding:2px 5px;margin:0 -5px;border-radius:6px;transition:background 0.15s;}
 .sb-chart div[data-key]:hover{background:rgba(62,58,107,0.08);}
 .sb-flag{color:var(--rust);font-weight:600;}
-.today-btn{display:block;width:100%;background:var(--indigo);color:#fff;border:none;border-radius:20px;padding:9px 14px;font-size:0.75rem;font-weight:500;cursor:pointer;margin-top:14px;letter-spacing:0.03em;}
-.today-btn:hover{background:#2e2b54;}
+.today-btn{display:block;width:100%;background:var(--gold);color:#fff;border:none;border-radius:20px;padding:9px 14px;font-size:0.75rem;font-weight:500;cursor:pointer;margin-top:14px;letter-spacing:0.03em;}
+.today-btn:hover{background:#a3701f;}
 .sb-again{display:block;width:100%;background:none;border:1px solid var(--border);color:var(--text-light);border-radius:20px;padding:7px 14px;font-size:0.68rem;cursor:pointer;margin-top:8px;}
 
 .page-section{display:none;}
@@ -90,7 +90,7 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .stat-chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px;}
 .stat-chip{background:var(--card);border-radius:12px;padding:13px 15px;box-shadow:0 1px 6px var(--shadow);flex:1;min-width:120px;text-align:center;}
 .stat-chip-label{font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-bottom:4px;}
-.stat-chip-value{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--indigo);}
+.stat-chip-value{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);}
 .stat-chip-sub{font-size:0.62rem;color:var(--text-light);margin-top:2px;}
 
 .scripture-block{background:var(--indigo-bg);border-left:3px solid var(--indigo);border-radius:0 10px 10px 0;padding:14px 17px;margin:12px 0;}
@@ -100,12 +100,12 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .scripture-block.enoch .ref{color:var(--rust);}
 .enoch-flag{font-size:0.62rem;color:var(--text-light);margin-top:8px;font-style:italic;}
 
-.welcome-card{background:var(--card);border-radius:16px;padding:24px 26px;margin-bottom:18px;box-shadow:0 2px 14px var(--shadow);border-top:3px solid var(--indigo);}
+.welcome-card{background:var(--card);border-radius:16px;padding:24px 26px;margin-bottom:18px;box-shadow:0 2px 14px var(--shadow);border-top:3px solid var(--gold);}
 .welcome-card h3{font-size:1.4rem;color:var(--text);margin-bottom:10px;font-weight:400;}
 .welcome-card p{font-size:0.87rem;color:var(--text-dim);line-height:1.85;margin-bottom:10px;}
 .welcome-card p:last-child{margin-bottom:0;}
-.welcome-cta{display:inline-block;margin-top:8px;background:var(--indigo);color:#fff;border:none;border-radius:20px;padding:9px 18px;font-size:0.76rem;font-weight:500;cursor:pointer;letter-spacing:0.03em;}
-.welcome-cta:hover{background:#2e2b54;}
+.welcome-cta{display:inline-block;margin-top:8px;background:var(--gold);color:#fff;border:none;border-radius:20px;padding:9px 18px;font-size:0.76rem;font-weight:500;cursor:pointer;letter-spacing:0.03em;}
+.welcome-cta:hover{background:#a3701f;}
 .welcome-cta.ghost{background:none;color:var(--text-light);border:1px solid var(--border);margin-left:8px;}
 
 .cal-wrap{background:var(--card);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 8px var(--shadow);}
@@ -125,6 +125,66 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .cal-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:0.68rem;color:var(--text-light);}
 .cal-note{font-size:0.72rem;color:var(--text-light);font-style:italic;margin-top:10px;line-height:1.6;}
 
+.today-card{background:var(--card);border-radius:16px;padding:20px 22px;margin-bottom:16px;box-shadow:0 2px 14px var(--shadow);border-top:3px solid var(--gold);}
+.tc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.tc-date{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--text);line-height:1.1;}
+.tc-moon{font-size:0.68rem;color:var(--text-light);margin-top:2px;}
+.tc-num-badge{background:var(--indigo-bg);border:1px solid var(--indigo-light);border-radius:16px;padding:5px 12px;font-size:0.66rem;color:var(--indigo);white-space:nowrap;font-weight:500;}
+.tc-blurb{font-size:0.88rem;color:var(--text-dim);line-height:1.8;margin-bottom:12px;}
+.tc-blurb b{color:var(--sage);font-weight:600;}
+.go-deeper-toggle{font-size:0.68rem;letter-spacing:0.04em;color:var(--sage);cursor:pointer;user-select:none;margin-bottom:4px;}
+.go-deeper-toggle .arrow{display:inline-block;transition:transform 0.2s;}
+.go-deeper-toggle.open .arrow{transform:rotate(90deg);}
+.go-deeper-body{display:none;margin-top:8px;padding-top:10px;border-top:1px solid var(--border);}
+.go-deeper-body.open{display:block;}
+.deeper-item{margin-bottom:10px;}
+.deeper-item:last-child{margin-bottom:0;}
+.deeper-item-label{font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);margin-bottom:3px;}
+.deeper-item-body{font-size:0.76rem;color:var(--text-dim);line-height:1.7;}
+.today-prompt{background:var(--sage-bg);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:0.8rem;color:var(--text-dim);line-height:1.6;border-left:3px solid var(--sage);}
+.today-prompt b{display:block;font-family:'Cormorant Garamond',serif;font-size:0.92rem;color:var(--sage);margin-bottom:3px;font-weight:500;}
+.today-todos{margin-top:12px;}
+.today-todos ul{list-style:none;}
+.today-todos li{display:flex;align-items:flex-start;gap:8px;padding:5px 2px;font-size:0.78rem;color:var(--text-dim);cursor:pointer;}
+.today-todos li input{margin-top:3px;accent-color:var(--sage);}
+.today-todos li.done label{text-decoration:line-through;color:var(--text-light);}
+.streak-card{background:var(--card);border-radius:12px;padding:12px 16px;margin-bottom:16px;box-shadow:0 1px 8px var(--shadow);display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.streak-badge{background:var(--rose-bg);border:1px solid var(--rose-light);border-radius:16px;padding:5px 11px;font-size:0.68rem;color:var(--rust);white-space:nowrap;font-weight:500;}
+.streak-done-btn{margin-left:auto;background:var(--sage);color:#fff;border:none;border-radius:16px;padding:7px 14px;font-size:0.72rem;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;}
+.streak-done-btn:hover{background:#3f4d35;}
+.streak-done-btn.done{background:var(--card2);color:var(--text-light);cursor:default;}
+.streak-strip{display:flex;gap:3px;flex-wrap:wrap;}
+.streak-day{width:9px;height:9px;border-radius:2px;background:var(--card2);}
+.streak-day.filled{background:var(--rust);}
+
+.dayModal .modal{max-width:480px;}
+.modal-kd{background:var(--rose-bg);border-left:3px solid var(--rust);border-radius:8px;padding:11px 13px;margin-bottom:12px;}
+.modal-kd b{display:block;font-family:'Cormorant Garamond',serif;font-size:0.95rem;color:var(--rust);margin-bottom:3px;font-weight:500;}
+.modal-kd div{font-size:0.78rem;color:var(--text-dim);line-height:1.65;}
+.md-dosdonts-card{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+@media(max-width:420px){.md-dosdonts-card{grid-template-columns:1fr;}}
+.md-dd-do,.md-dd-dont{border-radius:10px;padding:11px 12px;}
+.md-dd-do{background:var(--sage-bg);}
+.md-dd-dont{background:var(--rose-bg);}
+.md-dd-label{font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;margin-bottom:4px;}
+.md-dd-do .md-dd-label{color:var(--sage);}
+.md-dd-dont .md-dd-label{color:var(--rust);}
+.md-dd-body{font-size:0.75rem;color:var(--text-dim);line-height:1.6;}
+.md-dd-authority{grid-column:1/-1;background:var(--indigo-bg);border-radius:10px;padding:11px 12px;font-size:0.75rem;color:var(--text-dim);line-height:1.6;}
+.md-dd-authority b{color:var(--indigo);}
+.fullsky-list{display:flex;flex-direction:column;gap:7px;margin-top:6px;}
+.fullsky-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.75rem;}
+.fullsky-row:last-child{border-bottom:none;}
+.fullsky-planet{color:var(--text);font-weight:500;flex-shrink:0;}
+.fullsky-detail{color:var(--text-dim);text-align:right;}
+.modal-section{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+.modal-section-label{font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-bottom:8px;}
+.modal-notes{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:'Inter',sans-serif;font-size:0.78rem;color:var(--text);min-height:60px;resize:vertical;outline:none;margin-top:6px;}
+.modal-save{background:var(--sage);color:#fff;border:none;border-radius:20px;padding:8px 20px;font-size:0.75rem;font-weight:500;cursor:pointer;margin-top:10px;}
+.mood-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.mood-btn{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:5px 11px;font-size:0.9rem;cursor:pointer;}
+.mood-btn.active{border-color:var(--sage);background:var(--sage-bg);}
+
 .verse-of-day{background:linear-gradient(135deg,var(--indigo-bg),var(--gold-bg));border-radius:16px;padding:22px 24px;margin-top:20px;box-shadow:0 2px 14px var(--shadow);border:1px solid var(--border);}
 .verse-of-day-label{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--indigo);font-weight:600;margin-bottom:8px;}
 .verse-of-day-num{font-size:0.72rem;color:var(--text-dim);margin-bottom:10px;}
@@ -142,7 +202,7 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 .flag-note b{color:var(--rust);}
 
 .index-item{background:var(--card);border-radius:10px;padding:13px 16px;margin-bottom:9px;box-shadow:0 1px 6px var(--shadow);}
-.index-term{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--indigo);margin-bottom:3px;}
+.index-term{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);margin-bottom:3px;}
 .index-def{font-size:0.78rem;color:var(--text-dim);line-height:1.7;}
 
 .nak-grid{display:grid;grid-template-columns:1fr;gap:8px;}
@@ -181,7 +241,8 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(40,35,25,0.42);z-index:300;align-items:center;justify-content:center;padding:16px;}
 .modal-overlay.open{display:flex;}
-.modal{background:var(--card);border-radius:16px;padding:24px 24px 20px;max-width:480px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:0 8px 40px rgba(40,35,25,0.25);border-top:3px solid var(--indigo);}
+.modal{background:var(--card);border-radius:16px;padding:24px 24px 20px;max-width:480px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:0 8px 40px rgba(40,35,25,0.25);border-top:3px solid var(--gold);}
+.dayModal .modal{border-top-color:var(--indigo);}
 .modal-close{float:right;background:none;border:none;font-size:1.2rem;color:var(--text-light);cursor:pointer;}
 .modal-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--text);margin-bottom:10px;}
 .modal-body{font-size:0.82rem;color:var(--text-dim);line-height:1.8;}
@@ -245,50 +306,35 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
 
   <!-- TODAY PAGE -->
   <div class="page-section active" id="page-today">
-    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>This Month</div>
-    <div class="hint-blurb">✧ September 2026 — the two real lunar anchors for the month are marked below</div>
-    <div class="cal-wrap">
-      <div class="cal-title">September 2026</div>
-      <div class="cal-grid">
-        <div class="cal-dow">Sun</div><div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div><div class="cal-dow">Sat</div>
-        <div class="cal-day blank"></div><div class="cal-day blank"></div>
-        <div class="cal-day" onclick="openDayModal(1)"><div class="day-num">1</div></div>
-        <div class="cal-day today-cell" id="todayCell" onclick="openDayModal(2)"><div class="day-num">2</div><div class="day-tag">Today</div></div>
-        <div class="cal-day" onclick="openDayModal(3)"><div class="day-num">3</div></div>
-        <div class="cal-day" onclick="openDayModal(4)"><div class="day-num">4</div></div>
-        <div class="cal-day" onclick="openDayModal(5)"><div class="day-num">5</div></div>
-        <div class="cal-day" onclick="openDayModal(6)"><div class="day-num">6</div></div>
-        <div class="cal-day" onclick="openDayModal(7)"><div class="day-num">7</div></div>
-        <div class="cal-day" onclick="openDayModal(8)"><div class="day-num">8</div></div>
-        <div class="cal-day" onclick="openDayModal(9)"><div class="day-num">9</div></div>
-        <div class="cal-day" onclick="openDayModal(10)"><div class="day-num">10</div></div>
-        <div class="cal-day" onclick="openDayModal(11)"><div class="day-num">11</div><div class="day-tag">● New Moon</div></div>
-        <div class="cal-day" onclick="openDayModal(12)"><div class="day-num">12</div></div>
-        <div class="cal-day" onclick="openDayModal(13)"><div class="day-num">13</div></div>
-        <div class="cal-day" onclick="openDayModal(14)"><div class="day-num">14</div></div>
-        <div class="cal-day" onclick="openDayModal(15)"><div class="day-num">15</div></div>
-        <div class="cal-day" onclick="openDayModal(16)"><div class="day-num">16</div></div>
-        <div class="cal-day" onclick="openDayModal(17)"><div class="day-num">17</div></div>
-        <div class="cal-day" onclick="openDayModal(18)"><div class="day-num">18</div></div>
-        <div class="cal-day" onclick="openDayModal(19)"><div class="day-num">19</div></div>
-        <div class="cal-day" onclick="openDayModal(20)"><div class="day-num">20</div></div>
-        <div class="cal-day" onclick="openDayModal(21)"><div class="day-num">21</div></div>
-        <div class="cal-day" onclick="openDayModal(22)"><div class="day-num">22</div></div>
-        <div class="cal-day" onclick="openDayModal(23)"><div class="day-num">23</div></div>
-        <div class="cal-day" onclick="openDayModal(24)"><div class="day-num">24</div></div>
-        <div class="cal-day" onclick="openDayModal(25)"><div class="day-num">25</div></div>
-        <div class="cal-day" onclick="openDayModal(26)"><div class="day-num">26</div><div class="day-tag">◯ Full Moon</div></div>
-        <div class="cal-day" onclick="openDayModal(27)"><div class="day-num">27</div></div>
-        <div class="cal-day" onclick="openDayModal(28)"><div class="day-num">28</div></div>
-        <div class="cal-day" onclick="openDayModal(29)"><div class="day-num">29</div></div>
-        <div class="cal-day" onclick="openDayModal(30)"><div class="day-num">30</div></div>
+    <div class="today-card">
+      <div class="tc-top">
+        <div>
+          <div class="tc-date" id="tc-date">—</div>
+          <div class="tc-moon" id="tc-moon"></div>
+        </div>
+        <div class="tc-num-badge" id="tc-num-badge">—</div>
       </div>
-      <div class="cal-legend">
-        <span>● New Moon — Sept 11</span>
-        <span>◯ Full Moon (Harvest Moon) — Sept 26</span>
+      <div class="tc-blurb" id="tc-blurb">—</div>
+      <div class="go-deeper-toggle" id="tc-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span> A bit more, if you're curious</div>
+      <div class="go-deeper-body" id="tc-deeper-body"></div>
+      <div class="today-prompt" id="tc-prompt-wrap">
+        <b>Today's Prompt</b>
+        <span id="tc-prompt-text"></span>
       </div>
-      <div class="cal-note">This first version covers the current month. As the year fills out, this becomes a full year-long calendar — including your birthday season next August.</div>
+      <div class="today-todos">
+        <ul id="tc-todos"></ul>
+      </div>
     </div>
+
+    <div class="streak-card">
+      <div class="streak-badge" id="streak-badge">🔥 0 day streak</div>
+      <div class="streak-strip" id="streakStrip"></div>
+      <button class="streak-done-btn" id="streak-done-btn" onclick="markTodayDone()">Mark today done</button>
+    </div>
+
+    <div class="section-heading"><svg class="heading-glyph" width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>This Month</div>
+    <div class="hint-blurb">✧ September 2026, real transiting positions for every day — tap any day for the full picture</div>
+    <div id="calMount" class="cal-wrap"></div>
 
     <div class="verse-of-day">
       <div class="verse-of-day-label">Today's Verse — Tuned to Your Numbers</div>
@@ -433,7 +479,15 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
       <p>Tropically — the system most people mean by "what's your sign" — you carry a three-planet Virgo stellium (Sun, Mercury, Venus), with Moon and Mars both in Leo, and a Virgo Rising. Precise, discerning, service-minded, with real warmth and presence underneath (the Leo Moon/Mars) that the Virgo exterior doesn't always advertise.</p>
     </div>
 
-    <div class="pending-note"><b>Still to come:</b> exact house cusps beyond whole-sign, and full outer-planet integration (Uranus, Neptune, Pluto — generational placements, less personal but still real) can be added if you want the deepest possible version of this page.</div>
+    <div class="info-card">
+      <h4>Uranus + Neptune in Capricorn — Your 6th House</h4>
+      <p><b style="color:var(--text)">A note on these three placements first:</b> Vedic/Jyotish astrology traditionally leaves Uranus, Neptune, and Pluto out of the core system entirely — the classical Navagraha ("nine grahas") is Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, and Ketu. Western astrology does use all three, but because they move so slowly — Uranus takes about 7 years to change sign, Neptune 14, Pluto 12–20 — everyone born within a few years of you shares the same sign placement. They say less about your individual personality than the faster-moving planets do, and more about the generational moment you're part of. Where they matter for you specifically is the <i>house</i> they fall in — that's personal, even when the sign isn't.</p>
+      <p>Both Uranus and Neptune sit in your 6th house — daily work, routine, and service. For your generation broadly, that's the house where disruption (Uranus) and dissolving old structures (Neptune) are playing out through work and health rather than through, say, relationships or money. For you specifically, it adds a layer to your habits theme: the 6th house is where routine either serves you or quietly erodes, and having two slow-moving, structure-questioning planets there is one more reason your habit systems are worth building deliberately rather than by default.</p>
+    </div>
+    <div class="info-card">
+      <h4>Pluto in Scorpio — Your 4th House</h4>
+      <p>Pluto sits in your 4th house of home, family, and emotional foundation. Same generational caveat applies — most people your age carry Pluto in Scorpio's home-and-roots house or its neighbors. What's worth noting is how it echoes your already-personal Cancer Moon–Mars 12th house placement: two separate signatures (one generational, one deeply personal) both pointing at the same theme — that your real foundation is built somewhere private, not somewhere visible.</p>
+    </div>
   </div>
 
   <!-- NAKSHATRAS PAGE -->
@@ -577,6 +631,11 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
       </div>
     </div>
 
+    <div class="info-card">
+      <h4>Why These Colors</h4>
+      <p>Nothing here is a random theme. <b style="color:var(--gold)">Gold</b> leads because it does in your chart — your Sun and Mercury both sit in Leo, right on your Ascendant, the loudest and most public signature you have, so it's the color used for buttons, headers, and anything you're meant to act on. <b style="color:var(--indigo)">Deep indigo</b> is reserved specifically for Your Code, Numerology, and the daily sky reading — the more private, "celestial" register, tied to your Cancer Moon in the 12th house and the Emotional Authority that actually runs your decisions underneath the Leo surface. <b style="color:var(--rust)">Warm rust and terracotta</b> carry the grounded, built-to-last energy of your Jupiter–Saturn Taurus stellium in your career house. Even the palette is trying to tell you something true.</p>
+    </div>
+
     <div class="info-card" style="background:var(--sage-bg);border-left:3px solid var(--sage);margin-top:18px;">
       <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--text);">You don't have to hold all of this at once. Read one page a week if that's easier. Nothing here is a test — it's a mirror, and mirrors don't need to be memorized.</p>
     </div>
@@ -605,6 +664,38 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
     <button class="modal-close" onclick="closeTermModal()">✕</button>
     <div class="modal-title" id="term-title">—</div>
     <div class="modal-body" id="term-body">—</div>
+  </div>
+</div>
+
+<div class="modal-overlay dayModal" id="dayModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeDayModal()">✕</button>
+    <div class="modal-date" id="md-date" style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--text);margin-bottom:2px;">—</div>
+    <div class="modal-dow" id="md-dow" style="font-size:0.68rem;color:var(--text-light);margin-bottom:14px;">—</div>
+    <div id="md-kd"></div>
+    <div style="font-size:0.86rem;color:var(--text-dim);line-height:1.8;" id="md-recap"></div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">✧ Do / Don't — Tuned to This Day's Number</div>
+      <div class="md-dosdonts-card" id="md-dosdonts"></div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">✧ Reflection Prompt</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.98rem;color:var(--text);line-height:1.6;" id="md-prompt">—</div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">✧ The Sky That Day (Vedic / Sidereal)</div>
+      <div class="fullsky-list" id="md-fullsky"></div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">✧ How'd It Land?</div>
+      <div class="mood-row" id="md-moods"></div>
+      <textarea class="modal-notes" id="md-notes" placeholder="Jot anything down here — it's saved just for you, on this device."></textarea>
+      <button class="modal-save" onclick="saveDay()">Save</button>
+    </div>
   </div>
 </div>
 
@@ -655,18 +746,6 @@ const TERMS = {
   personality:{ title:'Personality Number 1', body:'Calculated from just the consonants in your name (55 → 1). The version of you people register first, before they know you. One is the number of singular, undivided source — a first impression of quiet consistency, not someone performing different versions of himself for different rooms.' },
 };
 
-function openDayModal(day){
-  const date = new Date(2026, 8, day); // September 2026
-  const {py,pm,pd} = computePersonalDay(date);
-  const dow = date.toLocaleDateString('en-US', {weekday:'long'});
-  let special = '';
-  if(day===2) special = ' This is today.';
-  if(day===11) special = ' This is the New Moon (Harvest cycle begins) — a fresh-start day astronomically, which pairs well with your Personal Day energy.';
-  if(day===26) special = ' This is the Full Moon (Harvest Moon) — a culmination day astronomically.';
-  document.getElementById('term-title').textContent = `${dow}, September ${day}, 2026`;
-  document.getElementById('term-body').textContent = `Personal Day ${pd} (Personal Month ${pm}, Personal Year ${py}).${special} See the Today page for what your current Personal Day number means, or the Numerology page for the full formula.`;
-  document.getElementById('termModal').classList.add('open');
-}
 function openTermModal(key){
   const d=TERMS[key]; if(!d) return;
   document.getElementById('term-title').textContent=d.title;
@@ -767,13 +846,191 @@ function buildVerseOfDay(){
   document.getElementById('vod-num').textContent = `Personal Day ${pd} · Personal Year ${py} · Personal Month ${pm}`;
   document.getElementById('vod-verse').textContent = v.verse;
   document.getElementById('vod-ref').textContent = v.ref;
-  const cell = document.getElementById('todayCell');
-  if(cell) cell.querySelector('.day-num').textContent = today.getDate();
+}
+
+// ── REAL SEPTEMBER 2026 TRANSITS — computed via Swiss Ephemeris (sidereal/Lahiri), not fabricated ──
+const TRANSITS = {"2026-09-01":{"Sun":{"sign":"Leo","deg":15.1},"Moon":{"sign":"Aries","deg":12.1,"nak":"Ashwini"},"Mercury":{"sign":"Leo","deg":20.0},"Venus":{"sign":"Virgo","deg":29.6},"Mars":{"sign":"Gemini","deg":19.7},"Jupiter":{"sign":"Cancer","deg":19.6},"Saturn":{"sign":"Pisces","deg":19.4},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":9.4},"Pluto":{"sign":"Capricorn","deg":9.3},"Rahu":{"sign":"Aquarius","deg":5.0},"Ketu":{"sign":"Leo","deg":5.0},"moon_phase":"Waning Gibbous","moon_illum":77,"moon_emoji":"🌖"},"2026-09-02":{"Sun":{"sign":"Leo","deg":16.1},"Moon":{"sign":"Aries","deg":26.0,"nak":"Bharani"},"Mercury":{"sign":"Leo","deg":21.8},"Venus":{"sign":"Libra","deg":0.4},"Mars":{"sign":"Gemini","deg":20.3},"Jupiter":{"sign":"Cancer","deg":19.8},"Saturn":{"sign":"Pisces","deg":19.3},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":9.4},"Pluto":{"sign":"Capricorn","deg":9.2},"Rahu":{"sign":"Aquarius","deg":5.0},"Ketu":{"sign":"Leo","deg":5.0},"moon_phase":"Waning Gibbous","moon_illum":67,"moon_emoji":"🌖"},"2026-09-03":{"Sun":{"sign":"Leo","deg":17.1},"Moon":{"sign":"Taurus","deg":10.0,"nak":"Rohini"},"Mercury":{"sign":"Leo","deg":23.7},"Venus":{"sign":"Libra","deg":1.1},"Mars":{"sign":"Gemini","deg":20.9},"Jupiter":{"sign":"Cancer","deg":20.1},"Saturn":{"sign":"Pisces","deg":19.3},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":9.4},"Pluto":{"sign":"Capricorn","deg":9.2},"Rahu":{"sign":"Aquarius","deg":4.9},"Ketu":{"sign":"Leo","deg":4.9},"moon_phase":"Last Quarter","moon_illum":56,"moon_emoji":"🌗"},"2026-09-04":{"Sun":{"sign":"Leo","deg":18.0},"Moon":{"sign":"Taurus","deg":24.2,"nak":"Mrigashirsha"},"Mercury":{"sign":"Leo","deg":25.5},"Venus":{"sign":"Libra","deg":1.9},"Mars":{"sign":"Gemini","deg":21.6},"Jupiter":{"sign":"Cancer","deg":20.3},"Saturn":{"sign":"Pisces","deg":19.2},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.3},"Pluto":{"sign":"Capricorn","deg":9.2},"Rahu":{"sign":"Aquarius","deg":4.9},"Ketu":{"sign":"Leo","deg":4.9},"moon_phase":"Last Quarter","moon_illum":45,"moon_emoji":"🌗"},"2026-09-05":{"Sun":{"sign":"Leo","deg":19.0},"Moon":{"sign":"Gemini","deg":8.4,"nak":"Ardra"},"Mercury":{"sign":"Leo","deg":27.3},"Venus":{"sign":"Libra","deg":2.6},"Mars":{"sign":"Gemini","deg":22.2},"Jupiter":{"sign":"Cancer","deg":20.5},"Saturn":{"sign":"Pisces","deg":19.2},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.3},"Pluto":{"sign":"Capricorn","deg":9.2},"Rahu":{"sign":"Aquarius","deg":4.8},"Ketu":{"sign":"Leo","deg":4.8},"moon_phase":"Waning Crescent","moon_illum":33,"moon_emoji":"🌘"},"2026-09-06":{"Sun":{"sign":"Leo","deg":20.0},"Moon":{"sign":"Gemini","deg":22.8,"nak":"Punarvasu"},"Mercury":{"sign":"Leo","deg":29.0},"Venus":{"sign":"Libra","deg":3.3},"Mars":{"sign":"Gemini","deg":22.8},"Jupiter":{"sign":"Cancer","deg":20.7},"Saturn":{"sign":"Pisces","deg":19.1},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.3},"Pluto":{"sign":"Capricorn","deg":9.2},"Rahu":{"sign":"Aquarius","deg":4.8},"Ketu":{"sign":"Leo","deg":4.8},"moon_phase":"Waning Crescent","moon_illum":23,"moon_emoji":"🌘"},"2026-09-07":{"Sun":{"sign":"Leo","deg":20.9},"Moon":{"sign":"Cancer","deg":7.1,"nak":"Pushya"},"Mercury":{"sign":"Virgo","deg":0.8},"Venus":{"sign":"Libra","deg":4.0},"Mars":{"sign":"Gemini","deg":23.4},"Jupiter":{"sign":"Cancer","deg":20.9},"Saturn":{"sign":"Pisces","deg":19.0},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.3},"Pluto":{"sign":"Capricorn","deg":9.2},"Rahu":{"sign":"Aquarius","deg":4.7},"Ketu":{"sign":"Leo","deg":4.7},"moon_phase":"Waning Crescent","moon_illum":14,"moon_emoji":"🌘"},"2026-09-08":{"Sun":{"sign":"Leo","deg":21.9},"Moon":{"sign":"Cancer","deg":21.3,"nak":"Ashlesha"},"Mercury":{"sign":"Virgo","deg":2.5},"Venus":{"sign":"Libra","deg":4.7},"Mars":{"sign":"Gemini","deg":24.1},"Jupiter":{"sign":"Cancer","deg":21.1},"Saturn":{"sign":"Pisces","deg":19.0},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.2},"Pluto":{"sign":"Capricorn","deg":9.1},"Rahu":{"sign":"Aquarius","deg":4.7},"Ketu":{"sign":"Leo","deg":4.7},"moon_phase":"Waning Crescent","moon_illum":7,"moon_emoji":"🌘"},"2026-09-09":{"Sun":{"sign":"Leo","deg":22.9},"Moon":{"sign":"Leo","deg":5.4,"nak":"Magha"},"Mercury":{"sign":"Virgo","deg":4.3},"Venus":{"sign":"Libra","deg":5.4},"Mars":{"sign":"Gemini","deg":24.7},"Jupiter":{"sign":"Cancer","deg":21.3},"Saturn":{"sign":"Pisces","deg":18.9},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.2},"Pluto":{"sign":"Capricorn","deg":9.1},"Rahu":{"sign":"Aquarius","deg":4.6},"Ketu":{"sign":"Leo","deg":4.6},"moon_phase":"Waning Crescent","moon_illum":2,"moon_emoji":"🌘"},"2026-09-10":{"Sun":{"sign":"Leo","deg":23.9},"Moon":{"sign":"Leo","deg":19.4,"nak":"Purva Phalguni"},"Mercury":{"sign":"Virgo","deg":6.0},"Venus":{"sign":"Libra","deg":6.1},"Mars":{"sign":"Gemini","deg":25.3},"Jupiter":{"sign":"Cancer","deg":21.5},"Saturn":{"sign":"Pisces","deg":18.8},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.2},"Pluto":{"sign":"Capricorn","deg":9.1},"Rahu":{"sign":"Aquarius","deg":4.6},"Ketu":{"sign":"Leo","deg":4.6},"moon_phase":"New Moon","moon_illum":0,"moon_emoji":"●"},"2026-09-11":{"Sun":{"sign":"Leo","deg":24.8},"Moon":{"sign":"Virgo","deg":3.0,"nak":"Uttara Phalguni"},"Mercury":{"sign":"Virgo","deg":7.6},"Venus":{"sign":"Libra","deg":6.7},"Mars":{"sign":"Gemini","deg":25.9},"Jupiter":{"sign":"Cancer","deg":21.7},"Saturn":{"sign":"Pisces","deg":18.8},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.2},"Pluto":{"sign":"Capricorn","deg":9.1},"Rahu":{"sign":"Aquarius","deg":4.5},"Ketu":{"sign":"Leo","deg":4.5},"moon_phase":"New Moon","moon_illum":1,"moon_emoji":"●"},"2026-09-12":{"Sun":{"sign":"Leo","deg":25.8},"Moon":{"sign":"Virgo","deg":16.4,"nak":"Hasta"},"Mercury":{"sign":"Virgo","deg":9.3},"Venus":{"sign":"Libra","deg":7.3},"Mars":{"sign":"Gemini","deg":26.5},"Jupiter":{"sign":"Cancer","deg":21.9},"Saturn":{"sign":"Pisces","deg":18.7},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.1},"Pluto":{"sign":"Capricorn","deg":9.1},"Rahu":{"sign":"Aquarius","deg":4.4},"Ketu":{"sign":"Leo","deg":4.4},"moon_phase":"Waxing Crescent","moon_illum":3,"moon_emoji":"🌒"},"2026-09-13":{"Sun":{"sign":"Leo","deg":26.8},"Moon":{"sign":"Virgo","deg":29.5,"nak":"Chitra"},"Mercury":{"sign":"Virgo","deg":10.9},"Venus":{"sign":"Libra","deg":7.9},"Mars":{"sign":"Gemini","deg":27.2},"Jupiter":{"sign":"Cancer","deg":22.1},"Saturn":{"sign":"Pisces","deg":18.6},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.1},"Pluto":{"sign":"Capricorn","deg":9.1},"Rahu":{"sign":"Aquarius","deg":4.4},"Ketu":{"sign":"Leo","deg":4.4},"moon_phase":"Waxing Crescent","moon_illum":8,"moon_emoji":"🌒"},"2026-09-14":{"Sun":{"sign":"Leo","deg":27.8},"Moon":{"sign":"Libra","deg":12.3,"nak":"Swati"},"Mercury":{"sign":"Virgo","deg":12.6},"Venus":{"sign":"Libra","deg":8.5},"Mars":{"sign":"Gemini","deg":27.8},"Jupiter":{"sign":"Cancer","deg":22.3},"Saturn":{"sign":"Pisces","deg":18.6},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.1},"Pluto":{"sign":"Capricorn","deg":9.1},"Rahu":{"sign":"Aquarius","deg":4.3},"Ketu":{"sign":"Leo","deg":4.3},"moon_phase":"Waxing Crescent","moon_illum":14,"moon_emoji":"🌒"},"2026-09-15":{"Sun":{"sign":"Leo","deg":28.7},"Moon":{"sign":"Libra","deg":24.7,"nak":"Vishakha"},"Mercury":{"sign":"Virgo","deg":14.2},"Venus":{"sign":"Libra","deg":9.1},"Mars":{"sign":"Gemini","deg":28.4},"Jupiter":{"sign":"Cancer","deg":22.5},"Saturn":{"sign":"Pisces","deg":18.5},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.1},"Pluto":{"sign":"Capricorn","deg":9.0},"Rahu":{"sign":"Aquarius","deg":4.3},"Ketu":{"sign":"Leo","deg":4.3},"moon_phase":"Waxing Crescent","moon_illum":22,"moon_emoji":"🌒"},"2026-09-16":{"Sun":{"sign":"Leo","deg":29.7},"Moon":{"sign":"Scorpio","deg":6.9,"nak":"Anuradha"},"Mercury":{"sign":"Virgo","deg":15.8},"Venus":{"sign":"Libra","deg":9.6},"Mars":{"sign":"Gemini","deg":29.0},"Jupiter":{"sign":"Cancer","deg":22.7},"Saturn":{"sign":"Pisces","deg":18.4},"Uranus":{"sign":"Taurus","deg":11.5},"Neptune":{"sign":"Pisces","deg":9.0},"Pluto":{"sign":"Capricorn","deg":9.0},"Rahu":{"sign":"Aquarius","deg":4.2},"Ketu":{"sign":"Leo","deg":4.2},"moon_phase":"Waxing Crescent","moon_illum":31,"moon_emoji":"🌒"},"2026-09-17":{"Sun":{"sign":"Virgo","deg":0.7},"Moon":{"sign":"Scorpio","deg":19.0,"nak":"Jyeshtha"},"Mercury":{"sign":"Virgo","deg":17.3},"Venus":{"sign":"Libra","deg":10.1},"Mars":{"sign":"Gemini","deg":29.6},"Jupiter":{"sign":"Cancer","deg":22.9},"Saturn":{"sign":"Pisces","deg":18.4},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":9.0},"Pluto":{"sign":"Capricorn","deg":9.0},"Rahu":{"sign":"Aquarius","deg":4.2},"Ketu":{"sign":"Leo","deg":4.2},"moon_phase":"Waxing Crescent","moon_illum":40,"moon_emoji":"🌒"},"2026-09-18":{"Sun":{"sign":"Virgo","deg":1.7},"Moon":{"sign":"Sagittarius","deg":0.9,"nak":"Mula"},"Mercury":{"sign":"Virgo","deg":18.9},"Venus":{"sign":"Libra","deg":10.6},"Mars":{"sign":"Cancer","deg":0.2},"Jupiter":{"sign":"Cancer","deg":23.1},"Saturn":{"sign":"Pisces","deg":18.3},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":9.0},"Pluto":{"sign":"Capricorn","deg":9.0},"Rahu":{"sign":"Aquarius","deg":4.1},"Ketu":{"sign":"Leo","deg":4.1},"moon_phase":"First Quarter","moon_illum":49,"moon_emoji":"🌓"},"2026-09-19":{"Sun":{"sign":"Virgo","deg":2.6},"Moon":{"sign":"Sagittarius","deg":12.7,"nak":"Mula"},"Mercury":{"sign":"Virgo","deg":20.4},"Venus":{"sign":"Libra","deg":11.0},"Mars":{"sign":"Cancer","deg":0.8},"Jupiter":{"sign":"Cancer","deg":23.3},"Saturn":{"sign":"Pisces","deg":18.2},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":8.9},"Pluto":{"sign":"Capricorn","deg":9.0},"Rahu":{"sign":"Aquarius","deg":4.1},"Ketu":{"sign":"Leo","deg":4.1},"moon_phase":"Waxing Gibbous","moon_illum":59,"moon_emoji":"🌔"},"2026-09-20":{"Sun":{"sign":"Virgo","deg":3.6},"Moon":{"sign":"Sagittarius","deg":24.6,"nak":"Purva Ashadha"},"Mercury":{"sign":"Virgo","deg":21.9},"Venus":{"sign":"Libra","deg":11.5},"Mars":{"sign":"Cancer","deg":1.4},"Jupiter":{"sign":"Cancer","deg":23.5},"Saturn":{"sign":"Pisces","deg":18.1},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":8.9},"Pluto":{"sign":"Capricorn","deg":9.0},"Rahu":{"sign":"Aquarius","deg":4.0},"Ketu":{"sign":"Leo","deg":4.0},"moon_phase":"Waxing Gibbous","moon_illum":68,"moon_emoji":"🌔"},"2026-09-21":{"Sun":{"sign":"Virgo","deg":4.6},"Moon":{"sign":"Capricorn","deg":6.7,"nak":"Uttara Ashadha"},"Mercury":{"sign":"Virgo","deg":23.4},"Venus":{"sign":"Libra","deg":11.9},"Mars":{"sign":"Cancer","deg":2.0},"Jupiter":{"sign":"Cancer","deg":23.7},"Saturn":{"sign":"Pisces","deg":18.1},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":8.9},"Pluto":{"sign":"Capricorn","deg":9.0},"Rahu":{"sign":"Aquarius","deg":4.0},"Ketu":{"sign":"Leo","deg":4.0},"moon_phase":"Waxing Gibbous","moon_illum":77,"moon_emoji":"🌔"},"2026-09-22":{"Sun":{"sign":"Virgo","deg":5.6},"Moon":{"sign":"Capricorn","deg":18.9,"nak":"Shravana"},"Mercury":{"sign":"Virgo","deg":24.9},"Venus":{"sign":"Libra","deg":12.3},"Mars":{"sign":"Cancer","deg":2.6},"Jupiter":{"sign":"Cancer","deg":23.8},"Saturn":{"sign":"Pisces","deg":18.0},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":8.9},"Pluto":{"sign":"Capricorn","deg":9.0},"Rahu":{"sign":"Aquarius","deg":3.9},"Ketu":{"sign":"Leo","deg":3.9},"moon_phase":"Waxing Gibbous","moon_illum":84,"moon_emoji":"🌔"},"2026-09-23":{"Sun":{"sign":"Virgo","deg":6.5},"Moon":{"sign":"Aquarius","deg":1.3,"nak":"Dhanishta"},"Mercury":{"sign":"Virgo","deg":26.4},"Venus":{"sign":"Libra","deg":12.6},"Mars":{"sign":"Cancer","deg":3.2},"Jupiter":{"sign":"Cancer","deg":24.0},"Saturn":{"sign":"Pisces","deg":17.9},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":8.8},"Pluto":{"sign":"Capricorn","deg":9.0},"Rahu":{"sign":"Aquarius","deg":3.9},"Ketu":{"sign":"Leo","deg":3.9},"moon_phase":"Waxing Gibbous","moon_illum":91,"moon_emoji":"🌔"},"2026-09-24":{"Sun":{"sign":"Virgo","deg":7.5},"Moon":{"sign":"Aquarius","deg":14.1,"nak":"Shatabhisha"},"Mercury":{"sign":"Virgo","deg":27.9},"Venus":{"sign":"Libra","deg":12.9},"Mars":{"sign":"Cancer","deg":3.8},"Jupiter":{"sign":"Cancer","deg":24.2},"Saturn":{"sign":"Pisces","deg":17.8},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":8.8},"Pluto":{"sign":"Capricorn","deg":8.9},"Rahu":{"sign":"Aquarius","deg":3.8},"Ketu":{"sign":"Leo","deg":3.8},"moon_phase":"Waxing Gibbous","moon_illum":96,"moon_emoji":"🌔"},"2026-09-25":{"Sun":{"sign":"Virgo","deg":8.5},"Moon":{"sign":"Aquarius","deg":27.2,"nak":"Purva Bhadrapada"},"Mercury":{"sign":"Virgo","deg":29.3},"Venus":{"sign":"Libra","deg":13.2},"Mars":{"sign":"Cancer","deg":4.4},"Jupiter":{"sign":"Cancer","deg":24.4},"Saturn":{"sign":"Pisces","deg":17.8},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":8.8},"Pluto":{"sign":"Capricorn","deg":8.9},"Rahu":{"sign":"Aquarius","deg":3.8},"Ketu":{"sign":"Leo","deg":3.8},"moon_phase":"Waxing Gibbous","moon_illum":99,"moon_emoji":"🌔"},"2026-09-26":{"Sun":{"sign":"Virgo","deg":9.5},"Moon":{"sign":"Pisces","deg":10.6,"nak":"Uttara Bhadrapada"},"Mercury":{"sign":"Libra","deg":0.7},"Venus":{"sign":"Libra","deg":13.5},"Mars":{"sign":"Cancer","deg":5.0},"Jupiter":{"sign":"Cancer","deg":24.6},"Saturn":{"sign":"Pisces","deg":17.7},"Uranus":{"sign":"Taurus","deg":11.4},"Neptune":{"sign":"Pisces","deg":8.7},"Pluto":{"sign":"Capricorn","deg":8.9},"Rahu":{"sign":"Aquarius","deg":3.7},"Ketu":{"sign":"Leo","deg":3.7},"moon_phase":"Full Moon","moon_illum":100,"moon_emoji":"◯"},"2026-09-27":{"Sun":{"sign":"Virgo","deg":10.5},"Moon":{"sign":"Pisces","deg":24.3,"nak":"Revati"},"Mercury":{"sign":"Libra","deg":2.1},"Venus":{"sign":"Libra","deg":13.7},"Mars":{"sign":"Cancer","deg":5.6},"Jupiter":{"sign":"Cancer","deg":24.8},"Saturn":{"sign":"Pisces","deg":17.6},"Uranus":{"sign":"Taurus","deg":11.3},"Neptune":{"sign":"Pisces","deg":8.7},"Pluto":{"sign":"Capricorn","deg":8.9},"Rahu":{"sign":"Aquarius","deg":3.7},"Ketu":{"sign":"Leo","deg":3.7},"moon_phase":"Waning Gibbous","moon_illum":99,"moon_emoji":"🌖"},"2026-09-28":{"Sun":{"sign":"Virgo","deg":11.4},"Moon":{"sign":"Aries","deg":8.3,"nak":"Ashwini"},"Mercury":{"sign":"Libra","deg":3.5},"Venus":{"sign":"Libra","deg":13.9},"Mars":{"sign":"Cancer","deg":6.2},"Jupiter":{"sign":"Cancer","deg":25.0},"Saturn":{"sign":"Pisces","deg":17.5},"Uranus":{"sign":"Taurus","deg":11.3},"Neptune":{"sign":"Pisces","deg":8.7},"Pluto":{"sign":"Capricorn","deg":8.9},"Rahu":{"sign":"Aquarius","deg":3.6},"Ketu":{"sign":"Leo","deg":3.6},"moon_phase":"Waning Gibbous","moon_illum":95,"moon_emoji":"🌖"},"2026-09-29":{"Sun":{"sign":"Virgo","deg":12.4},"Moon":{"sign":"Aries","deg":22.5,"nak":"Bharani"},"Mercury":{"sign":"Libra","deg":4.8},"Venus":{"sign":"Libra","deg":14.0},"Mars":{"sign":"Cancer","deg":6.8},"Jupiter":{"sign":"Cancer","deg":25.1},"Saturn":{"sign":"Pisces","deg":17.4},"Uranus":{"sign":"Taurus","deg":11.3},"Neptune":{"sign":"Pisces","deg":8.7},"Pluto":{"sign":"Capricorn","deg":8.9},"Rahu":{"sign":"Aquarius","deg":3.5},"Ketu":{"sign":"Leo","deg":3.5},"moon_phase":"Waning Gibbous","moon_illum":88,"moon_emoji":"🌖"},"2026-09-30":{"Sun":{"sign":"Virgo","deg":13.4},"Moon":{"sign":"Taurus","deg":6.7,"nak":"Krittika"},"Mercury":{"sign":"Libra","deg":6.2},"Venus":{"sign":"Libra","deg":14.1},"Mars":{"sign":"Cancer","deg":7.3},"Jupiter":{"sign":"Cancer","deg":25.3},"Saturn":{"sign":"Pisces","deg":17.4},"Uranus":{"sign":"Taurus","deg":11.3},"Neptune":{"sign":"Pisces","deg":8.6},"Pluto":{"sign":"Capricorn","deg":8.9},"Rahu":{"sign":"Aquarius","deg":3.5},"Ketu":{"sign":"Leo","deg":3.5},"moon_phase":"Waning Gibbous","moon_illum":80,"moon_emoji":"🌖"}};
+
+const DAILY_READINGS = {"2026-09-01":{"headline":"Transiting <b>Venus</b> is creating real friction with <b>your Moon — the private, Cancer-toned seat of your Emotional Authority</b> (Square, 0.59° orb) — what you're drawn to and who you're valuing today. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"Because Solar Plexus is your actual Authority, anything touching your Moon is worth sitting with rather than reacting to right away."},{"label":"Numerology","body":"Numerology: Personal Day 9 is the harvest day — completion, release, handing off. What you're drawn to and who you're valuing today, layered with a pull toward finishing and handing off, not starting fresh — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Square natal Moon, 0.59° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":9,"transit":"Venus","aspect":"Square","natal":"Moon"},"2026-09-02":{"headline":"Transiting <b>Venus</b> is creating real friction with <b>your Moon — the private, Cancer-toned seat of your Emotional Authority</b> (Square, 0.19° orb) — what you're drawn to and who you're valuing today. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"Because Solar Plexus is your actual Authority, anything touching your Moon is worth sitting with rather than reacting to right away."},{"label":"Numerology","body":"Numerology: Personal Day 1 carries the most \"go\" energy in the 9-day cycle. What you're drawn to and who you're valuing today, layered with a pull toward starting, but only once something's actually ready to be started — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Square natal Moon, 0.19° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":1,"transit":"Venus","aspect":"Square","natal":"Moon"},"2026-09-03":{"headline":"Transiting <b>Moon</b> is creating real friction with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Square, 0.27° orb) — your emotional weather for the day — quick to shift, worth noticing rather than managing. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 2 favors real partnership over solo effort. Your emotional weather for the day — quick to shift, worth noticing rather than managing, layered with a pull toward partnership over solo effort — two separate systems, same day."},{"label":"Technical","body":"Transiting Moon Square natal Sun, 0.27° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":2,"transit":"Moon","aspect":"Square","natal":"Sun"},"2026-09-04":{"headline":"Transiting <b>Venus</b> is creating real friction with <b>your Moon — the private, Cancer-toned seat of your Emotional Authority</b> (Square, 1.71° orb) — what you're drawn to and who you're valuing today. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"Because Solar Plexus is your actual Authority, anything touching your Moon is worth sitting with rather than reacting to right away."},{"label":"Numerology","body":"Numerology: Personal Day 3 is the most naturally expressive day in the cycle. What you're drawn to and who you're valuing today, layered with a pull toward saying the thing out loud — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Square natal Moon, 1.71° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":3,"transit":"Venus","aspect":"Square","natal":"Moon"},"2026-09-05":{"headline":"Transiting <b>Moon</b> is quietly opening a door with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Sextile, 1.3° orb) — your emotional weather for the day — quick to shift, worth noticing rather than managing. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 4 is for groundwork that pays off later, not now. Your emotional weather for the day — quick to shift, worth noticing rather than managing, layered with a pull toward unglamorous groundwork — two separate systems, same day."},{"label":"Technical","body":"Transiting Moon Sextile natal Sun, 1.3° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":4,"transit":"Moon","aspect":"Sextile","natal":"Sun"},"2026-09-06":{"headline":"Transiting <b>Mercury</b> is quietly opening a door with <b>your Moon — the private, Cancer-toned seat of your Emotional Authority</b> (Sextile, 1.12° orb) — how your mind and communication are moving today. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"Because Solar Plexus is your actual Authority, anything touching your Moon is worth sitting with rather than reacting to right away."},{"label":"Numerology","body":"Numerology: Personal Day 5 is the most restless, change-oriented day in the cycle. How your mind and communication are moving today, layered with a pull toward staying loose about the plan — two separate systems, same day."},{"label":"Technical","body":"Transiting Mercury Sextile natal Moon, 1.12° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":5,"transit":"Mercury","aspect":"Sextile","natal":"Moon"},"2026-09-07":{"headline":"Transiting <b>Mercury</b> is quietly opening a door with <b>your Moon — the private, Cancer-toned seat of your Emotional Authority</b> (Sextile, 0.64° orb) — how your mind and communication are moving today. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"Because Solar Plexus is your actual Authority, anything touching your Moon is worth sitting with rather than reacting to right away."},{"label":"Numerology","body":"Numerology: Personal Day 6 is about care and mutual commitments. How your mind and communication are moving today, layered with a pull toward showing up for one specific person — two separate systems, same day."},{"label":"Technical","body":"Transiting Mercury Sextile natal Moon, 0.64° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":6,"transit":"Mercury","aspect":"Sextile","natal":"Moon"},"2026-09-08":{"headline":"Transiting <b>Uranus</b> is creating real friction with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Square, 1.72° orb) — a jolt of disruption or sudden clarity. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 7 is the cycle's built-in pause for reflection. A jolt of disruption or sudden clarity, layered with a pull toward letting a decision sit longer than feels comfortable — two separate systems, same day."},{"label":"Technical","body":"Transiting Uranus Square natal Sun, 1.72° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":7,"transit":"Uranus","aspect":"Square","natal":"Sun"},"2026-09-09":{"headline":"Transiting <b>Uranus</b> is creating real friction with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Square, 1.73° orb) — a jolt of disruption or sudden clarity. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 8 is about renewal — clearing space, not filling it. A jolt of disruption or sudden clarity, layered with a pull toward releasing something before adding anything new — two separate systems, same day."},{"label":"Technical","body":"Transiting Uranus Square natal Sun, 1.73° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":8,"transit":"Uranus","aspect":"Square","natal":"Sun"},"2026-09-10":{"headline":"Transiting <b>Uranus</b> is creating real friction with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Square, 1.73° orb) — a jolt of disruption or sudden clarity. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 9 is the harvest day — completion, release, handing off. A jolt of disruption or sudden clarity, layered with a pull toward finishing and handing off, not starting fresh — two separate systems, same day."},{"label":"Technical","body":"Transiting Uranus Square natal Sun, 1.73° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":9,"transit":"Uranus","aspect":"Square","natal":"Sun"},"2026-09-11":{"headline":"Transiting <b>Uranus</b> is creating real friction with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Square, 1.72° orb) — a jolt of disruption or sudden clarity. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 1 carries the most \"go\" energy in the 9-day cycle. A jolt of disruption or sudden clarity, layered with a pull toward starting, but only once something's actually ready to be started — two separate systems, same day."},{"label":"Technical","body":"Transiting Uranus Square natal Sun, 1.72° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":1,"transit":"Uranus","aspect":"Square","natal":"Sun"},"2026-09-12":{"headline":"Transiting <b>Uranus</b> is creating real friction with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Square, 1.72° orb) — a jolt of disruption or sudden clarity. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 2 favors real partnership over solo effort. A jolt of disruption or sudden clarity, layered with a pull toward partnership over solo effort — two separate systems, same day."},{"label":"Technical","body":"Transiting Uranus Square natal Sun, 1.72° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":2,"transit":"Uranus","aspect":"Square","natal":"Sun"},"2026-09-13":{"headline":"Transiting <b>Moon</b> is creating real friction with <b>your Moon — the private, Cancer-toned seat of your Emotional Authority</b> (Square, 0.67° orb) — your emotional weather for the day — quick to shift, worth noticing rather than managing. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"Because Solar Plexus is your actual Authority, anything touching your Moon is worth sitting with rather than reacting to right away."},{"label":"Numerology","body":"Numerology: Personal Day 3 is the most naturally expressive day in the cycle. Your emotional weather for the day — quick to shift, worth noticing rather than managing, layered with a pull toward saying the thing out loud — two separate systems, same day."},{"label":"Technical","body":"Transiting Moon Square natal Moon, 0.67° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":3,"transit":"Moon","aspect":"Square","natal":"Moon"},"2026-09-14":{"headline":"Transiting <b>Venus</b> is quietly opening a door with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Sextile, 1.24° orb) — what you're drawn to and who you're valuing today. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 4 is for groundwork that pays off later, not now. What you're drawn to and who you're valuing today, layered with a pull toward unglamorous groundwork — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Sextile natal Sun, 1.24° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":4,"transit":"Venus","aspect":"Sextile","natal":"Sun"},"2026-09-15":{"headline":"Transiting <b>Venus</b> is quietly opening a door with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Sextile, 0.68° orb) — what you're drawn to and who you're valuing today. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 5 is the most restless, change-oriented day in the cycle. What you're drawn to and who you're valuing today, layered with a pull toward staying loose about the plan — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Sextile natal Sun, 0.68° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":5,"transit":"Venus","aspect":"Sextile","natal":"Sun"},"2026-09-16":{"headline":"Transiting <b>Venus</b> is quietly opening a door with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Sextile, 0.15° orb) — what you're drawn to and who you're valuing today. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 6 is about care and mutual commitments. What you're drawn to and who you're valuing today, layered with a pull toward showing up for one specific person — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Sextile natal Sun, 0.15° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":6,"transit":"Venus","aspect":"Sextile","natal":"Sun"},"2026-09-17":{"headline":"Transiting <b>Venus</b> is quietly opening a door with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Sextile, 0.36° orb) — what you're drawn to and who you're valuing today. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 7 is the cycle's built-in pause for reflection. What you're drawn to and who you're valuing today, layered with a pull toward letting a decision sit longer than feels comfortable — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Sextile natal Sun, 0.36° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":7,"transit":"Venus","aspect":"Sextile","natal":"Sun"},"2026-09-18":{"headline":"Transiting <b>Mars</b> is landing right on <b>your Moon — the private, Cancer-toned seat of your Emotional Authority</b> (Conjunction, 0.04° orb) — where your drive and follow-through are aimed today. It's front and center — hard to miss today.","deeper":[{"label":"Human Design","body":"Because Solar Plexus is your actual Authority, anything touching your Moon is worth sitting with rather than reacting to right away."},{"label":"Numerology","body":"Numerology: Personal Day 8 is about renewal — clearing space, not filling it. Where your drive and follow-through are aimed today, layered with a pull toward releasing something before adding anything new — two separate systems, same day."},{"label":"Technical","body":"Transiting Mars Conjunction natal Moon, 0.04° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":8,"transit":"Mars","aspect":"Conjunction","natal":"Moon"},"2026-09-19":{"headline":"Transiting <b>Mars</b> is landing right on <b>your Moon — the private, Cancer-toned seat of your Emotional Authority</b> (Conjunction, 0.64° orb) — where your drive and follow-through are aimed today. It's front and center — hard to miss today.","deeper":[{"label":"Human Design","body":"Because Solar Plexus is your actual Authority, anything touching your Moon is worth sitting with rather than reacting to right away."},{"label":"Numerology","body":"Numerology: Personal Day 9 is the harvest day — completion, release, handing off. Where your drive and follow-through are aimed today, layered with a pull toward finishing and handing off, not starting fresh — two separate systems, same day."},{"label":"Technical","body":"Transiting Mars Conjunction natal Moon, 0.64° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":9,"transit":"Mars","aspect":"Conjunction","natal":"Moon"},"2026-09-20":{"headline":"Transiting <b>Mars</b> is landing right on <b>your Moon — the private, Cancer-toned seat of your Emotional Authority</b> (Conjunction, 1.25° orb) — where your drive and follow-through are aimed today. It's front and center — hard to miss today.","deeper":[{"label":"Human Design","body":"Because Solar Plexus is your actual Authority, anything touching your Moon is worth sitting with rather than reacting to right away."},{"label":"Numerology","body":"Numerology: Personal Day 1 carries the most \"go\" energy in the 9-day cycle. Where your drive and follow-through are aimed today, layered with a pull toward starting, but only once something's actually ready to be started — two separate systems, same day."},{"label":"Technical","body":"Transiting Mars Conjunction natal Moon, 1.25° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":1,"transit":"Mars","aspect":"Conjunction","natal":"Moon"},"2026-09-21":{"headline":"Transiting <b>Uranus</b> is creating real friction with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Square, 1.67° orb) — a jolt of disruption or sudden clarity. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 2 favors real partnership over solo effort. A jolt of disruption or sudden clarity, layered with a pull toward partnership over solo effort — two separate systems, same day."},{"label":"Technical","body":"Transiting Uranus Square natal Sun, 1.67° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":2,"transit":"Uranus","aspect":"Square","natal":"Sun"},"2026-09-22":{"headline":"Transiting <b>Uranus</b> is creating real friction with <b>your Sun — the Leo core of your identity, sitting right on your Ascendant</b> (Square, 1.66° orb) — a jolt of disruption or sudden clarity. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"This touches your public-facing signature, the same placement that makes your defined Throat feel natural to use."},{"label":"Numerology","body":"Numerology: Personal Day 3 is the most naturally expressive day in the cycle. A jolt of disruption or sudden clarity, layered with a pull toward saying the thing out loud — two separate systems, same day."},{"label":"Technical","body":"Transiting Uranus Square natal Sun, 1.66° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":3,"transit":"Uranus","aspect":"Square","natal":"Sun"},"2026-09-23":{"headline":"Transiting <b>Venus</b> is quietly opening a door with <b>your Ascendant — the Leo presence you lead with</b> (Sextile, 1.63° orb) — what you're drawn to and who you're valuing today. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"This is about how you're showing up, not just what you're feeling underneath it."},{"label":"Numerology","body":"Numerology: Personal Day 4 is for groundwork that pays off later, not now. What you're drawn to and who you're valuing today, layered with a pull toward unglamorous groundwork — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Sextile natal Ascendant, 1.63° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":4,"transit":"Venus","aspect":"Sextile","natal":"Ascendant"},"2026-09-24":{"headline":"Transiting <b>Moon</b> is pulling directly against <b>your Ascendant — the Leo presence you lead with</b> (Opposition, 0.13° orb) — your emotional weather for the day — quick to shift, worth noticing rather than managing. It's a real pull between two things, asking for balance rather than a pick.","deeper":[{"label":"Human Design","body":"This is about how you're showing up, not just what you're feeling underneath it."},{"label":"Numerology","body":"Numerology: Personal Day 5 is the most restless, change-oriented day in the cycle. Your emotional weather for the day — quick to shift, worth noticing rather than managing, layered with a pull toward staying loose about the plan — two separate systems, same day."},{"label":"Technical","body":"Transiting Moon Opposition natal Ascendant, 0.13° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":5,"transit":"Moon","aspect":"Opposition","natal":"Ascendant"},"2026-09-25":{"headline":"Transiting <b>Mercury</b> is creating real friction with <b>your Moon — the private, Cancer-toned seat of your Emotional Authority</b> (Square, 0.88° orb) — how your mind and communication are moving today. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"Because Solar Plexus is your actual Authority, anything touching your Moon is worth sitting with rather than reacting to right away."},{"label":"Numerology","body":"Numerology: Personal Day 6 is about care and mutual commitments. How your mind and communication are moving today, layered with a pull toward showing up for one specific person — two separate systems, same day."},{"label":"Technical","body":"Transiting Mercury Square natal Moon, 0.88° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":6,"transit":"Mercury","aspect":"Square","natal":"Moon"},"2026-09-26":{"headline":"Transiting <b>Mercury</b> is creating real friction with <b>your Moon — the private, Cancer-toned seat of your Emotional Authority</b> (Square, 0.54° orb) — how your mind and communication are moving today. It's friction, and the useful kind — this is where growth is actually happening.","deeper":[{"label":"Human Design","body":"Because Solar Plexus is your actual Authority, anything touching your Moon is worth sitting with rather than reacting to right away."},{"label":"Numerology","body":"Numerology: Personal Day 7 is the cycle's built-in pause for reflection. How your mind and communication are moving today, layered with a pull toward letting a decision sit longer than feels comfortable — two separate systems, same day."},{"label":"Technical","body":"Transiting Mercury Square natal Moon, 0.54° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":7,"transit":"Mercury","aspect":"Square","natal":"Moon"},"2026-09-27":{"headline":"Transiting <b>Venus</b> is quietly opening a door with <b>your Ascendant — the Leo presence you lead with</b> (Sextile, 0.55° orb) — what you're drawn to and who you're valuing today. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"This is about how you're showing up, not just what you're feeling underneath it."},{"label":"Numerology","body":"Numerology: Personal Day 8 is about renewal — clearing space, not filling it. What you're drawn to and who you're valuing today, layered with a pull toward releasing something before adding anything new — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Sextile natal Ascendant, 0.55° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":8,"transit":"Venus","aspect":"Sextile","natal":"Ascendant"},"2026-09-28":{"headline":"Transiting <b>Venus</b> is quietly opening a door with <b>your Ascendant — the Leo presence you lead with</b> (Sextile, 0.36° orb) — what you're drawn to and who you're valuing today. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"This is about how you're showing up, not just what you're feeling underneath it."},{"label":"Numerology","body":"Numerology: Personal Day 9 is the harvest day — completion, release, handing off. What you're drawn to and who you're valuing today, layered with a pull toward finishing and handing off, not starting fresh — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Sextile natal Ascendant, 0.36° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":9,"transit":"Venus","aspect":"Sextile","natal":"Ascendant"},"2026-09-29":{"headline":"Transiting <b>Venus</b> is quietly opening a door with <b>your Ascendant — the Leo presence you lead with</b> (Sextile, 0.21° orb) — what you're drawn to and who you're valuing today. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"This is about how you're showing up, not just what you're feeling underneath it."},{"label":"Numerology","body":"Numerology: Personal Day 1 carries the most \"go\" energy in the 9-day cycle. What you're drawn to and who you're valuing today, layered with a pull toward starting, but only once something's actually ready to be started — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Sextile natal Ascendant, 0.21° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":1,"transit":"Venus","aspect":"Sextile","natal":"Ascendant"},"2026-09-30":{"headline":"Transiting <b>Venus</b> is quietly opening a door with <b>your Ascendant — the Leo presence you lead with</b> (Sextile, 0.1° orb) — what you're drawn to and who you're valuing today. It's a quiet opening, easy to miss if you're not looking for it.","deeper":[{"label":"Human Design","body":"This is about how you're showing up, not just what you're feeling underneath it."},{"label":"Numerology","body":"Numerology: Personal Day 2 favors real partnership over solo effort. What you're drawn to and who you're valuing today, layered with a pull toward partnership over solo effort — two separate systems, same day."},{"label":"Technical","body":"Transiting Venus Sextile natal Ascendant, 0.1° orb — sidereal/Lahiri, computed via Swiss Ephemeris."}],"pd":2,"transit":"Venus","aspect":"Sextile","natal":"Ascendant"}};
+
+const KEY_DATES = {
+  '2026-09-10':{title:'New Moon', short:'New Moon', emoji:'●', body:'A real astronomical fresh-start point — new cycles technically begin here, for everyone, not just you.'},
+  '2026-09-11':{title:'New Moon', short:'New Moon', emoji:'●', body:'A real astronomical fresh-start point — new cycles technically begin here, for everyone, not just you.'},
+  '2026-09-26':{title:'Full Moon — Harvest Moon', short:'Full Moon', emoji:'◯', body:'The Harvest Moon — the full moon nearest the fall equinox. A culmination point; whatever\'s been building tends to come to a head around full moons.'},
+};
+
+
+// ── DO / DON'T + REFLECTION PROMPTS — keyed to the same Personal Day cycle ──
+const DO_DONT = {
+  1:{dos:'Say yes to whatever\'s ready and already right in front of you.', donts:'Manufacture urgency just to feel like you\'re moving.'},
+  2:{dos:'Go deep with one person.', donts:'Spread yourself across five shallow conversations.'},
+  3:{dos:'Say the real thing, out loud.', donts:'Sit on something that\'s ready to be said.'},
+  4:{dos:'Do the boring, structural task you\'ve been avoiding.', donts:'Chase a quick win instead of the durable one.'},
+  5:{dos:'Change the plan if your gut changes.', donts:'Force today\'s schedule out of guilt.'},
+  6:{dos:'Show up for one specific person.', donts:'Overcommit to everyone at once.'},
+  7:{dos:'Let a decision sit another day.', donts:'Decide anything big while the wave is still moving.'},
+  8:{dos:'Clear something out — a task, a commitment, a draft.', donts:'Add one more thing to an already full plate.'},
+  9:{dos:'Finish something and hand it off.', donts:'Start a brand new project today.'},
+  authorityLine:'Your Emotional Authority means none of this is urgent right now — if a decision doesn\'t sit right, give it a few more days before you act on it.',
+};
+const REFLECTION_PROMPTS = {
+  1:'What would you start today if you weren\'t worried about doing it "right"?',
+  2:'Who\'s one person you could actually go deeper with this week, instead of staying at the surface with everyone?',
+  3:'What have you been meaning to say, and to whom?',
+  4:'What\'s one unglamorous habit that, if you kept it for a year, would change everything?',
+  5:'Where are you forcing a plan that your gut already wants to change?',
+  6:'Who are you showing up for right now — and is it actually mutual?',
+  7:'What decision have you been trying to make quickly that actually needs a few more days?',
+  8:'What\'s one thing you\'re ready to let go of, to make room for what\'s next?',
+  9:'What\'s already finished that you just haven\'t let yourself hand off yet?',
+};
+const DOW_TODOS={
+  0:['Rest without treating it as unproductive','Notice one thing your body is asking for, and give it that'],
+  1:['Protect your Emotional wave — no big decisions today','Check in: where am I on the wave right now?'],
+  2:['Move on the one thing that\'s genuinely pulling a yes out of you','Respond instead of plan'],
+  3:['Say the real thing, not the careful version','Spend 5 minutes on your Code or Numerology page'],
+  4:['Take one action that actually expands something, not just maintains it','Ask for something you\'ve been afraid to ask for'],
+  5:['Do something with no productivity justification needed','Tend one relationship that genuinely matters'],
+  6:['Do the one habit you\'ve been letting slide','Review: what actually worked this week, what didn\'t'],
+};
+
+// ── STATE + STREAK (all localStorage, private to this device) ──
+function getState(){ try{ return JSON.parse(localStorage.getItem('hunter-planner-state-v1'))||{}; }catch(e){ return {}; } }
+function saveState(s){ localStorage.setItem('hunter-planner-state-v1', JSON.stringify(s)); }
+function getTodayStr(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function getStreakState(){ try{ return JSON.parse(localStorage.getItem('hunter-streak-v1'))||{lastDate:null,count:0,history:[]}; }catch(e){ return {lastDate:null,count:0,history:[]}; } }
+function saveStreakState(s){ localStorage.setItem('hunter-streak-v1', JSON.stringify(s)); }
+function touchStreak(){
+  const s=getStreakState(); const today=getTodayStr();
+  if(s.lastDate===today) return s;
+  const yest=new Date(); yest.setDate(yest.getDate()-1);
+  const yestStr=`${yest.getFullYear()}-${String(yest.getMonth()+1).padStart(2,'0')}-${String(yest.getDate()).padStart(2,'0')}`;
+  s.count = (s.lastDate===yestStr) ? s.count+1 : 1;
+  s.lastDate=today;
+  s.history=(s.history||[]).filter(d=>d!==today); s.history.push(today);
+  s.history=s.history.slice(-30);
+  saveStreakState(s);
+  return s;
+}
+function renderStreakDisplay(){
+  const s=getStreakState();
+  document.getElementById('streak-badge').textContent = `🔥 ${s.count} day streak`;
+  const strip=document.getElementById('streakStrip'); strip.innerHTML='';
+  const days=[]; const d=new Date();
+  for(let i=13;i>=0;i--){ const dd=new Date(d); dd.setDate(dd.getDate()-i);
+    days.push(`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,'0')}-${String(dd.getDate()).padStart(2,'0')}`);
+  }
+  days.forEach(ds=>{ const el=document.createElement('div'); el.className='streak-day'+((s.history||[]).includes(ds)?' filled':''); strip.appendChild(el); });
+  const btn=document.getElementById('streak-done-btn');
+  const doneToday=(s.history||[]).includes(getTodayStr());
+  btn.textContent = doneToday ? 'Done for today ✓' : 'Mark today done';
+  btn.classList.toggle('done', doneToday);
+}
+function markTodayDone(){ touchStreak(); renderStreakDisplay(); }
+
+function toggleDeeper(el){ el.classList.toggle('open'); const body=el.nextElementSibling; if(body) body.classList.toggle('open'); }
+
+// ── TODAY CARD — weaves numerology + Human Design + chart together, live ──
+function buildToday(){
+  const ds=getTodayStr(); const d=new Date(); const dow=d.getDay();
+  document.getElementById('tc-date').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const {pd}=computePersonalDay(d);
+  document.getElementById('tc-num-badge').textContent=`Personal Day ${pd}`;
+  const t=TRANSITS[ds];
+  if(t) document.getElementById('tc-moon').textContent=`${t.moon_emoji} ${t.moon_phase} · Moon in ${t.Moon.sign}`;
+  const reading=DAILY_READINGS[ds]||{headline:'Reading unavailable for this date.',deeper:[]};
+  document.getElementById('tc-blurb').innerHTML=reading.headline;
+  document.getElementById('tc-deeper-body').innerHTML=reading.deeper.map(x=>`<div class="deeper-item"><div class="deeper-item-label">${x.label}</div><div class="deeper-item-body">${x.body}</div></div>`).join('');
+  document.getElementById('tc-prompt-text').textContent=REFLECTION_PROMPTS[pd]||REFLECTION_PROMPTS[9];
+  const todos=DOW_TODOS[dow]||[]; const state=getState();
+  document.getElementById('tc-todos').innerHTML=todos.map((tItem,i)=>{
+    const checked=state['todo-'+ds+'-'+i];
+    return `<li class="${checked?'done':''}" onclick="toggleTodo('${ds}',${i},this)"><input type="checkbox" ${checked?'checked':''}><label>${tItem}</label></li>`;
+  }).join('');
+  renderStreakDisplay();
+}
+function toggleTodo(ds,idx,li){
+  const cb=li.querySelector('input'); cb.checked=!cb.checked; li.classList.toggle('done');
+  const state=getState(); state['todo-'+ds+'-'+idx]=cb.checked; saveState(state);
+  if(cb.checked && ds===getTodayStr()){ touchStreak(); renderStreakDisplay(); }
+}
+
+// ── CALENDAR — built live from real transit data ──
+function buildCal(){
+  const wrap=document.getElementById('calMount');
+  const days=Object.keys(TRANSITS).sort();
+  const tds=getTodayStr();
+  const first=new Date(2026,8,1).getDay();
+  let h=`<div class="cal-title">September 2026</div><div class="cal-grid">`;
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(dw=>h+=`<div class="cal-dow">${dw}</div>`);
+  for(let i=0;i<first;i++) h+=`<div class="cal-day blank"></div>`;
+  days.forEach(ds=>{
+    const dnum=parseInt(ds.slice(-2),10);
+    let cls='cal-day'; if(ds===tds) cls+=' today-cell';
+    const kd=KEY_DATES[ds];
+    let tag='';
+    if(ds===tds) tag=`<div class="day-tag">Today</div>`;
+    else if(kd) tag=`<div class="day-tag">${kd.emoji} ${kd.short}</div>`;
+    h+=`<div class="${cls}" onclick="openDay('${ds}')"><div class="day-num">${dnum}</div>${tag}</div>`;
+  });
+  h+='</div>';
+  h+=`<div class="cal-legend"><span>● New Moon — Sept 10–11</span><span>◯ Full Moon (Harvest Moon) — Sept 26</span></div>`;
+  h+=`<div class="cal-note">Built from real transiting planetary positions for the month. As the year fills out, this becomes a full year-long calendar — including your birthday season next August.</div>`;
+  wrap.innerHTML=h;
+}
+
+// ── DAY MODAL — date, moon, weave reading, do's/don'ts, prompt, full sky, mood + notes ──
+let currentDay='';
+function openDay(ds){
+  currentDay=ds;
+  const d=new Date(ds+'T12:00:00');
+  const dows=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  document.getElementById('md-date').textContent=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('md-dow').textContent=dows[d.getDay()];
+  const kd=KEY_DATES[ds];
+  document.getElementById('md-kd').innerHTML=kd?`<div class="modal-kd"><b>${kd.emoji} ${kd.title}</b><div>${kd.body}</div></div>`:'';
+  const {pd}=computePersonalDay(d);
+  const reading=DAILY_READINGS[ds]||{headline:'Reading unavailable for this date.',deeper:[]};
+  document.getElementById('md-recap').innerHTML=`<div style="font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--indigo);margin-bottom:8px;font-weight:600;">Personal Day ${pd}</div>${reading.headline}`;
+  const dd=DO_DONT[pd]||DO_DONT[9];
+  document.getElementById('md-dosdonts').innerHTML=`
+    <div class="md-dd-do"><div class="md-dd-label">✧ Do</div><div class="md-dd-body">${dd.dos}</div></div>
+    <div class="md-dd-dont"><div class="md-dd-label">✧ Don't</div><div class="md-dd-body">${dd.donts}</div></div>
+    <div class="md-dd-authority"><b>Your Authority:</b> ${DO_DONT.authorityLine}</div>`;
+  document.getElementById('md-prompt').textContent=REFLECTION_PROMPTS[pd]||REFLECTION_PROMPTS[9];
+  const t=TRANSITS[ds];
+  document.getElementById('md-fullsky').innerHTML=t?renderFullSkyHTML(t):'<div style="font-size:0.75rem;color:var(--text-light);">No transit data for this date yet.</div>';
+  const state=getState();
+  document.getElementById('md-moods').innerHTML=['😊','😌','😔','😤','😴'].map(m=>`<button class="mood-btn ${state['mood-'+ds]===m?'active':''}" onclick="setMood('${m}',this)">${m}</button>`).join('');
+  document.getElementById('md-notes').value=state['note-'+ds]||'';
+  document.getElementById('dayModal').classList.add('open');
+}
+function renderFullSkyHTML(t){
+  const order=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Rahu','Ketu','Uranus','Neptune','Pluto'];
+  let rows=order.map(p=>{
+    const v=t[p]; if(!v) return '';
+    const extra=p==='Moon'?` · ${v.nak}`:'';
+    return `<div class="fullsky-row"><div class="fullsky-planet">${p}</div><div class="fullsky-detail">${v.sign} ${v.deg}°${extra}</div></div>`;
+  }).join('');
+  rows+=`<div class="fullsky-row"><div class="fullsky-planet">Moon Phase</div><div class="fullsky-detail">${t.moon_emoji} ${t.moon_phase} (${t.moon_illum}%)</div></div>`;
+  return rows;
+}
+function closeDayModal(){ document.getElementById('dayModal').classList.remove('open'); }
+function setMood(m,btn){
+  document.querySelectorAll('#md-moods .mood-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const state=getState(); state['mood-'+currentDay]=m; saveState(state);
+}
+function saveDay(){
+  const state=getState(); state['note-'+currentDay]=document.getElementById('md-notes').value; saveState(state);
+  closeDayModal();
 }
 
 window.addEventListener('DOMContentLoaded', ()=>{
   buildNakshatraRef();
   buildVerseOfDay();
+  buildToday();
+  buildCal();
   maybeShowWelcome();
 });
 </script>
