@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hunter's Life Navigation Planner · EAUCO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hunter's palette: gold for Leo (Sun, Mercury, Rising), deep navy for his Cancer Moon. */
+:root {
+  --bg:#FAF8F3; --card:#FFFFFF; --card2:#F1EDE3;
+  --sea:#24476B; --sea-light:#8AA3BC; --sea-bg:#E6ECF1;
+  --ember:#946616; --ember-light:#DDB463; --ember-bg:#F8F0DD;
+  --sand:#5D7050; --sand-bg:#EAEEE4;
+  --text:#22303A; --text-dim:#46525B; --text-light:#6F6A5C;
+  --border:#DCD4C6; --shadow:rgba(34,48,58,0.09);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.top-header{position:sticky;top:0;z-index:200;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;}
+.top-header-name{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;color:var(--text);letter-spacing:0.02em;}
+.top-header-name em{font-style:italic;color:var(--ember);}
+.top-header-sub{font-size:0.6rem;color:var(--text-light);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;}
+.top-today-btn{background:var(--ember);color:#fff;border:none;border-radius:20px;padding:7px 16px;font-family:'Inter',sans-serif;font-size:0.72rem;cursor:pointer;letter-spacing:0.05em;white-space:nowrap;}
+.top-today-btn:hover{background:#7a530f;}
+.month-nav-bar{position:sticky;top:53px;z-index:199;background:var(--sea-bg);border-bottom:1px solid var(--border);overflow-x:auto;white-space:nowrap;padding:0 14px;scrollbar-width:none;}
+.month-nav-bar::-webkit-scrollbar{display:none;}
+.month-nav-bar button{background:none;border:none;color:var(--text-dim);font-family:'Inter',sans-serif;font-size:0.72rem;padding:10px 13px;cursor:pointer;border-bottom:2px solid transparent;letter-spacing:0.04em;white-space:nowrap;}
+.month-nav-bar button:hover{color:var(--ember);}
+.month-nav-bar button.active{color:var(--ember);border-bottom-color:var(--ember);font-weight:500;}
+.outer{display:flex;min-height:100vh;}
+.sidebar{width:262px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:26px 18px;position:sticky;top:90px;height:calc(100vh - 90px);overflow-y:auto;}
+.main{flex:1;padding:26px 22px 60px;max-width:720px;min-width:0;}
+@media(max-width:760px){
+  .outer{flex-direction:column;}
+  .sidebar{display:none;position:fixed;top:90px;left:0;right:0;bottom:0;width:100%;height:calc(100vh - 90px);z-index:250;border-right:none;}
+  .sidebar.mobile-open{display:block;}
+  .main{padding:18px 16px 60px;}
+  .mobile-nav-btn{display:block!important;}
+  .top-header{padding:10px 16px;}
+  .top-header-name{font-size:1.35rem;}
+  .top-header-sub{font-size:0.52rem;}
+  .today-card{padding:16px 18px;}
+  .month-nav-bar{top:66px;}
+}
+.mobile-nav-btn{display:none;width:100%;padding:10px 14px;margin-bottom:14px;background:var(--sea-bg);border:1px solid var(--sea-light);border-radius:10px;color:var(--sea);font-size:0.75rem;letter-spacing:0.05em;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;}
+.mobile-close{display:none;position:absolute;top:14px;right:16px;background:none;border:none;color:var(--text-light);font-size:1.3rem;cursor:pointer;}
+@media(max-width:760px){.mobile-close{display:block;}}
+.brand{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:var(--ember);letter-spacing:0.08em;opacity:0.7;margin-bottom:4px;}
+.sb-name{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--text);line-height:1.15;margin-bottom:16px;}
+.sb-nav{display:flex;flex-direction:column;gap:2px;margin-bottom:18px;}
+.sb-nav button{background:none;border:none;text-align:left;padding:9px 12px;border-radius:8px;font-size:0.78rem;color:var(--text-dim);cursor:pointer;font-family:'Inter',sans-serif;}
+.sb-nav button:hover,.sb-nav button.active{background:var(--sea-bg);color:var(--sea);}
+.sb-divider{border:none;border-top:1px solid var(--border);margin:14px 0;}
+.sb-label{font-size:0.56rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-light);margin:0 0 6px 2px;}
+.sb-chart{background:var(--card2);border-radius:10px;padding:10px 12px;font-size:0.7rem;color:var(--text-dim);line-height:1.75;margin-bottom:10px;}
+.sb-chart b{color:var(--text);font-weight:500;}
+.sb-tap{cursor:pointer;border-radius:5px;padding:1px 3px;margin:0 -3px;}
+.sb-tap:hover{background:rgba(0,0,0,0.05);}
+.sb-hint{font-size:0.55rem;color:var(--text-light);text-align:center;margin-top:2px;letter-spacing:0.05em;}
+.today-btn{display:block;width:100%;background:var(--ember);color:#fff;border:none;border-radius:20px;padding:9px 14px;font-size:0.75rem;font-weight:500;cursor:pointer;margin-top:14px;}
+
+/* ── TODAY ── */
+.today-card{background:var(--card);border-radius:16px;padding:20px 22px;margin-bottom:16px;box-shadow:0 2px 14px var(--shadow);border-top:3px solid var(--ember);}
+.tc-date{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--text);line-height:1.1;}
+.tc-moon{font-size:0.7rem;color:var(--text-light);margin:3px 0 12px;}
+.tc-blurb{font-size:0.88rem;color:var(--text-dim);line-height:1.75;margin-bottom:10px;}
+.tc-blurb b{color:var(--sea);font-weight:600;}
+.go-deeper-toggle{font-size:0.7rem;letter-spacing:0.03em;color:var(--sea);cursor:pointer;user-select:none;padding:4px 0;}
+.go-deeper-toggle .arrow{display:inline-block;transition:transform 0.2s;margin-right:3px;}
+.go-deeper-toggle.open .arrow{transform:rotate(90deg);}
+.go-deeper-body{display:none;margin-top:8px;padding-top:10px;border-top:1px solid var(--border);}
+.go-deeper-body.open{display:block;}
+.deeper-item{margin-bottom:10px;}
+.deeper-item-label{font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);margin-bottom:3px;}
+.deeper-item-body{font-size:0.78rem;color:var(--text-dim);line-height:1.7;}
+.tc-label{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-light);margin:18px 0 8px;display:flex;justify-content:space-between;align-items:baseline;}
+.tc-label span{letter-spacing:0.02em;text-transform:none;}
+.prog{height:4px;background:var(--card2);border-radius:2px;overflow:hidden;margin-bottom:8px;}
+.prog div{height:100%;background:linear-gradient(90deg,var(--sea),var(--ember));transition:width 0.3s;}
+.practice{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;background:var(--card2);border-radius:9px;margin-bottom:6px;cursor:pointer;font-size:0.8rem;color:var(--text-dim);line-height:1.5;border:1px solid transparent;}
+.practice:hover{border-color:var(--sea-light);}
+.practice .box{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--sea-light);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:#fff;}
+.practice.done{opacity:0.6;}
+.practice.done .box{background:var(--sea);border-color:var(--sea);}
+.practice.done .txt{text-decoration:line-through;}
+.practice .tag{display:block;font-size:0.56rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-bottom:1px;}
+.journal-card{background:var(--sea-bg);border-radius:12px;padding:14px 16px;border-left:3px solid var(--sea);}
+.journal-q{font-family:'Cormorant Garamond',serif;font-size:1.08rem;color:var(--text);line-height:1.45;margin-bottom:8px;}
+.journal-ta{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:'Inter',sans-serif;font-size:0.8rem;color:var(--text);min-height:76px;resize:vertical;outline:none;}
+.journal-ta:focus{border-color:var(--sea-light);}
+.btn{background:var(--sea);color:#fff;border:none;border-radius:18px;padding:7px 16px;font-size:0.72rem;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;}
+.btn.ghost{background:none;color:var(--sea);padding:7px 4px;}
+.saved-note{font-size:0.66rem;color:var(--sea);margin-left:8px;opacity:0;transition:opacity 0.3s;}
+.saved-note.show{opacity:1;}
+.past-entry{font-size:0.74rem;color:var(--text-dim);line-height:1.6;padding:8px 0;border-bottom:1px solid var(--border);}
+.past-entry b{display:block;font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);font-weight:500;}
+.streak-card{background:var(--card);border-radius:12px;padding:12px 16px;margin-bottom:16px;box-shadow:0 1px 8px var(--shadow);display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.streak-badge{background:var(--ember-bg);border:1px solid var(--ember-light);border-radius:16px;padding:5px 11px;font-size:0.68rem;color:var(--ember);white-space:nowrap;font-weight:500;}
+.streak-strip{display:flex;gap:3px;flex-wrap:wrap;}
+.streak-day{width:9px;height:9px;border-radius:2px;background:var(--card2);}
+.streak-day.filled{background:var(--ember);}
+.streak-done-btn{margin-left:auto;background:var(--sea);color:#fff;border:none;border-radius:16px;padding:7px 14px;font-size:0.72rem;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;}
+.streak-done-btn.done{background:var(--card2);color:var(--text-light);cursor:default;}
+
+/* ── WEEK + MONTH ── */
+.section-heading{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;color:var(--text);margin:28px 0 10px;display:flex;align-items:center;gap:8px;}
+.hint-blurb{font-size:0.7rem;color:var(--text-light);font-style:italic;margin:-4px 0 12px;}
+.panel{background:var(--card);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 8px var(--shadow);}
+.panel-sum{font-size:0.84rem;color:var(--text-dim);line-height:1.75;margin-bottom:10px;}
+.ev{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--border);cursor:pointer;}
+.ev:first-of-type{border-top:none;}
+.ev-date{flex-shrink:0;width:44px;text-align:center;background:var(--ember-bg);border-radius:8px;padding:4px 0;}
+.ev-date b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--ember);line-height:1;}
+.ev-date span{font-size:0.52rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);}
+.ev-title{font-size:0.8rem;color:var(--text);font-weight:500;line-height:1.4;}
+.ev-sub{font-size:0.72rem;color:var(--text-dim);line-height:1.55;margin-top:2px;}
+.ev.past{opacity:0.5;}
+.moonpath{font-size:0.74rem;color:var(--text-dim);line-height:1.55;}
+.moonpath div{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed var(--border);}
+.moonpath div:last-child{border-bottom:none;}
+.moonpath b{width:38px;flex-shrink:0;color:var(--text);font-weight:500;}
+.moonpath .now{color:var(--ember);}
+.how-to{background:var(--sand-bg);border-radius:9px;padding:6px 12px;margin-bottom:12px;}
+.how-to p{font-size:0.78rem;color:var(--text-dim);line-height:1.65;margin-bottom:6px;}
+.how-to .go-deeper-body{border-top-color:var(--border);}
+.flow-head{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-light);margin:14px 0 6px;}
+.flow{display:flex;gap:12px;padding:10px 12px;border-radius:10px;margin-bottom:6px;background:var(--card2);}
+.flow.now{background:var(--sea-bg);box-shadow:inset 3px 0 0 var(--sea);}
+.flow-when{width:62px;flex-shrink:0;font-size:0.74rem;font-weight:600;color:var(--text);}
+.flow-when span{display:block;margin-top:4px;width:max-content;background:var(--sea);color:#fff;font-size:0.54rem;letter-spacing:0.08em;text-transform:uppercase;border-radius:8px;padding:1px 7px;font-weight:500;}
+.flow-label{font-family:'Cormorant Garamond',serif;font-size:1.08rem;color:var(--text);line-height:1.2;}
+.flow-tip{font-size:0.77rem;color:var(--text-dim);line-height:1.55;margin-top:2px;}
+.flow-tech{font-size:0.62rem;color:var(--text-light);margin-top:3px;}
+.empty{font-size:0.76rem;color:var(--text-light);font-style:italic;padding:4px 0;}
+.cal-wrap{background:var(--card);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 8px var(--shadow);}
+.cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.cal-nav button{background:none;border:none;color:var(--sea);font-size:0.95rem;cursor:pointer;padding:4px 10px;}
+.cal-nav button:disabled{opacity:0.25;cursor:default;}
+.cal-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--text);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-dow{text-align:center;font-size:0.56rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);padding:4px 0;}
+.cal-day{background:var(--card2);border-radius:8px;min-height:46px;padding:5px 4px;cursor:pointer;position:relative;}
+.cal-day:hover{background:var(--sea-bg);}
+.cal-day.other-month{opacity:0.28;cursor:default;}
+.cal-day .day-num{font-size:0.72rem;color:var(--text-dim);}
+.cal-day.today-cell{background:var(--ember);}
+.cal-day.today-cell .day-num{color:#fff;font-weight:600;}
+.cal-day .day-moon{position:absolute;top:4px;right:4px;font-size:0.68rem;}
+.cal-day.key-date{border:1.5px solid var(--sea);}
+.cal-day .edot{position:absolute;bottom:4px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--ember);}
+.cal-legend{font-size:0.62rem;color:var(--text-light);margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;}
+.cal-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:4px;}
+
+/* ── MODALS ── */
+.modal-overlay,.pex-overlay{display:none;position:fixed;inset:0;background:rgba(34,48,58,0.42);z-index:300;align-items:center;justify-content:center;padding:16px;}
+.modal-overlay.open,.pex-overlay.open{display:flex;}
+#glossModal{z-index:400;}
+.modal,.pex-card{background:var(--card);border-radius:16px;padding:22px 22px 18px;max-width:460px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:0 8px 40px rgba(20,30,40,0.25);}
+.pex-card{border-top:3px solid var(--sea);}
+.modal-close,.pex-close{float:right;background:none;border:none;color:var(--text-light);font-size:1.2rem;cursor:pointer;margin-left:8px;}
+.pex-title,.modal-date{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--text);margin-bottom:3px;}
+.pex-coords,.modal-dow{font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ember);margin-bottom:12px;}
+.pex-body{font-size:0.82rem;color:var(--text-dim);line-height:1.8;}
+.pex-body p{margin-bottom:8px;}
+.foryou{background:var(--ember-bg);border-radius:9px;padding:10px 12px;margin-top:10px;font-size:0.78rem;color:var(--text-dim);line-height:1.6;}
+.foryou b{display:block;font-size:0.56rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ember);margin-bottom:2px;}
+.modal-kd{background:var(--ember-bg);border-left:3px solid var(--ember);border-radius:8px;padding:11px 13px;margin-bottom:12px;}
+.modal-kd b{display:block;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--ember);margin-bottom:3px;font-weight:500;}
+.modal-kd div{font-size:0.78rem;color:var(--text-dim);line-height:1.65;}
+.md-recap{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--text-dim);line-height:1.6;}
+.dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+@media(max-width:420px){.dd-grid{grid-template-columns:1fr;}}
+.dd{border-radius:10px;padding:11px 12px;font-size:0.76rem;color:var(--text-dim);line-height:1.6;}
+.dd b{display:block;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px;}
+.dd.do{background:var(--sea-bg);} .dd.do b{color:var(--sea);}
+.dd.dont{background:var(--ember-bg);} .dd.dont b{color:var(--ember);}
+.dd.auth{grid-column:1/-1;background:var(--sand-bg);} .dd.auth b{color:var(--sand);}
+.modal-section{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.modal-toggle{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:0.78rem;color:var(--sea);font-weight:500;}
+.modal-toggle .arrow{transition:transform 0.2s;}
+.modal-toggle.open .arrow{transform:rotate(90deg);}
+.modal-toggle-body{display:none;margin-top:9px;font-size:0.78rem;color:var(--text-dim);line-height:1.7;}
+.modal-toggle-body.open{display:block;}
+.sky-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.75rem;}
+.sky-row:last-child{border-bottom:none;}
+.sky-row b{color:var(--text);font-weight:500;flex-shrink:0;}
+.sky-row span{text-align:right;}
+.mood-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px;}
+.mood-btn{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:5px 11px;font-size:0.8rem;cursor:pointer;}
+.mood-btn.active{border-color:var(--sea);background:var(--sea-bg);}
+
+/* ── PAGES ── */
+.page-section{display:none;}
+.page-section.active{display:block;}
+.page-intro{font-size:0.82rem;color:var(--text-dim);line-height:1.75;margin-bottom:14px;}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.jump button{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:6px 12px;font-size:0.7rem;color:var(--text-dim);cursor:pointer;font-family:'Inter',sans-serif;}
+.jump button:hover,.jump button.active{border-color:var(--sea);color:var(--sea);background:var(--sea-bg);}
+.stat-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px;}
+.stat-chip{background:var(--card);border-radius:12px;padding:12px 14px;box-shadow:0 1px 6px var(--shadow);cursor:pointer;}
+.stat-chip:hover{box-shadow:0 2px 12px var(--shadow);}
+.stat-chip-label{font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-bottom:3px;}
+.stat-chip-value{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--text);}
+.info-card{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:0 1px 8px var(--shadow);scroll-margin-top:110px;}
+.info-card h4{font-family:'Cormorant Garamond',serif;font-size:1.12rem;color:var(--sea);margin-bottom:6px;font-weight:500;}
+.info-card p{font-size:0.82rem;color:var(--text-dim);line-height:1.75;margin-bottom:6px;}
+.info-card .kicker{font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ember);margin-bottom:2px;}
+.pl-table{width:100%;border-collapse:collapse;}
+.pl-table tr{cursor:pointer;}
+.pl-table tr:hover td{background:var(--sea-bg);}
+.pl-table td{padding:8px 6px;font-size:0.78rem;border-bottom:1px solid var(--border);color:var(--text-dim);}
+.pl-table td:first-child{color:var(--text);font-weight:500;width:34%;}
+.pl-table td:last-child{text-align:right;color:var(--text-light);font-size:0.7rem;}
+.story-block{border-radius:12px;padding:16px 18px;margin-bottom:10px;scroll-margin-top:110px;}
+.story-block p{font-size:0.84rem;color:var(--text-dim);line-height:1.8;}
+.story-block-label{font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;margin-bottom:6px;}
+.story-sea{background:var(--sea-bg);} .story-sea .story-block-label{color:var(--sea);}
+.story-ember{background:var(--ember-bg);} .story-ember .story-block-label{color:var(--ember);}
+.story-sand{background:var(--sand-bg);} .story-sand .story-block-label{color:var(--sand);}
+.highlight{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;color:var(--text);margin:14px 0 0;padding:14px 16px;border-left:3px solid var(--ember);background:var(--ember-bg);border-radius:0 8px 8px 0;line-height:1.65;}
+.reflect-label{font-size:0.66rem;letter-spacing:0.06em;color:var(--text-light);margin:16px 0 6px;text-transform:uppercase;}
+.reflect-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.reflect-chip{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:6px 13px;font-size:0.72rem;color:var(--text-dim);cursor:pointer;font-family:'Inter',sans-serif;}
+.reflect-chip.active{background:var(--sea);border-color:var(--sea);color:#fff;}
+.idx-card{background:var(--card);border-radius:10px;padding:12px 15px;margin-bottom:7px;box-shadow:0 1px 5px var(--shadow);cursor:pointer;border-left:3px solid var(--border);}
+.idx-card.open{border-left-color:var(--sea);}
+.idx-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.idx-term{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--text);}
+.idx-cat{font-size:0.56rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);flex-shrink:0;}
+.idx-short{font-size:0.77rem;color:var(--text-dim);margin-top:3px;line-height:1.55;}
+.idx-body{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:0.78rem;color:var(--text-dim);line-height:1.7;}
+.idx-card.open .idx-body{display:block;}
+.idx-search{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-family:'Inter',sans-serif;font-size:0.8rem;margin-bottom:10px;background:var(--card);outline:none;}
+.idx-search:focus{border-color:var(--sea-light);}
+.term{border-bottom:1px dotted var(--sea-light);cursor:pointer;}
+.term:hover{color:var(--sea);border-bottom-style:solid;}
+.bodygraph-svg{width:100%;max-width:230px;height:auto;margin:6px auto;display:block;}
+.bg-shape{cursor:pointer;}
+.bg-shape:hover{opacity:0.8;}
+.bg-legend{font-size:0.66rem;color:var(--text-light);margin-top:8px;text-align:center;}
+.bg-dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--card2);border:1.5px solid var(--border);vertical-align:middle;margin-right:3px;}
+.bg-dot.on{background:var(--ember);border-color:var(--ember);}
+
+/* energy + guidance */
+.energy{display:inline-flex;align-items:center;gap:7px;font-size:0.72rem;color:var(--text-dim);background:var(--card2);border-radius:14px;padding:5px 12px;margin-bottom:10px;}
+.energy i{width:16px;height:6px;border-radius:3px;background:var(--border);display:inline-block;} .energy i.on{background:var(--ember);}
+.tc-head{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:500;color:var(--ember);line-height:1.15;margin-bottom:8px;}
+.verse{background:var(--sea-bg);border-left:3px solid var(--sea);border-radius:0 12px 12px 0;padding:14px 16px;margin:4px 0;}
+.verse .ref{font-size:0.66rem;letter-spacing:0.06em;color:var(--sea);font-weight:600;margin-top:7px;}
+.verse .v{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--text);line-height:1.5;}
+.verse .tk{font-size:0.8rem;color:var(--text-dim);line-height:1.6;margin-top:7px;}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;}
+.num{background:var(--card2);border-radius:10px;padding:9px 6px;text-align:center;}
+.num span{display:block;font-size:0.6rem;color:var(--text-light);letter-spacing:0.04em;} .num b{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;color:var(--sea);}
+.numline{font-size:0.82rem;color:var(--text-dim);line-height:1.65;} .numline b{color:var(--text);}
+/* chart tables, laid out like Maddie's */
+.ct{width:100%;border-collapse:collapse;} .ct tr{cursor:pointer;} .ct tr:hover td{background:var(--sea-bg);}
+.ct td{padding:6px 3px;font-size:0.72rem;line-height:1.4;color:var(--text-dim);border-bottom:1px solid var(--border);vertical-align:top;}
+.ct td:first-child{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:var(--text);white-space:nowrap;padding-right:8px;width:1%;}
+.ct em{font-style:normal;color:var(--ember);} .ct tr:last-child td{border-bottom:none;}
+.info-card .ct td{font-size:0.8rem;padding:8px 4px;} .info-card .ct td:first-child{font-size:1.02rem;}
+.sb-t{font-family:'Cormorant Garamond',serif;font-size:0.9rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ember);margin-bottom:2px;}
+.sb-s{font-size:0.62rem;color:var(--text-light);margin-bottom:8px;}
+.dash{background:var(--ember-bg);border:1px solid var(--ember-light);border-radius:10px;padding:11px 13px;cursor:pointer;} .dash.b{background:var(--sea-bg);border-color:var(--sea-light);}
+.dash div{margin-bottom:8px;cursor:pointer;} .dash div:last-child{margin-bottom:0;}
+.dash span{display:block;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ember);} .dash.b span{color:var(--sea);}
+.dash b{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:500;color:var(--text);} .dash small{display:block;font-size:0.66rem;color:var(--text-light);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;} @media(max-width:640px){.two{grid-template-columns:1fr;}}
+.xl{font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--sea);font-weight:600;margin:12px 0 3px;}
+.num-card{background:var(--card);border-radius:12px;padding:15px 17px;box-shadow:0 1px 8px var(--shadow);} .num-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;} @media(max-width:520px){.num-grid{grid-template-columns:1fr;}}
+.n-label{font-size:0.64rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);} .n-val{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--sea);} .n-body{font-size:0.78rem;color:var(--text-dim);line-height:1.65;}
+.scripture-block{background:var(--sea-bg);border-left:3px solid var(--sea);border-radius:0 10px 10px 0;padding:14px 17px;margin:12px 0;} .scripture-block .ref{font-size:0.66rem;letter-spacing:0.06em;color:var(--sea);font-weight:600;margin-bottom:5px;} .scripture-block .verse{all:unset;display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.08rem;line-height:1.55;}
+.enoch-flag{font-size:0.76rem;color:var(--text-dim);line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="top-header">
+  <div>
+    <div class="top-header-name"><em>Hunter's</em> <span style="font-size:0.85rem;font-weight:300;color:var(--text-light);letter-spacing:0.04em;">Life Navigation Planner</span></div>
+    <div class="top-header-sub">Astrology · Human Design · Numbers + Scripture</div>
+  </div>
+  <button class="top-today-btn" onclick="goToday()">✦ Today</button>
+</div>
+<div class="month-nav-bar" id="topMonthNav"></div>
+<div class="outer">
+<aside class="sidebar" id="sidebar">
+  <button class="mobile-close" onclick="toggleSidebar()">✕</button>
+  <div class="brand">✦ EAUCO</div>
+  <div class="sb-name">Hunter<br>Chynoweth</div>
+  <nav class="sb-nav">
+    <button onclick="showPage('today')" class="active" data-page="today">✦ Today + Calendar</button>
+    <button onclick="showPage('story')" data-page="story">✎ Your Story</button>
+    <button onclick="showPage('astro')" data-page="astro">✺ Your Chart</button>
+    <button onclick="showPage('hd')" data-page="hd">◈ Human Design</button>
+    <button onclick="showPage('numbers')" data-page="numbers">✱ Your Numbers + Verses</button>
+    <button onclick="showPage('index')" data-page="index">📖 Index</button>
+  </nav>
+  <hr class="sb-divider">
+%%SIDE%%
+  <button class="today-btn" onclick="goToday()">↑ Jump to Today</button>
+</aside>
+
+<main class="main">
+  <button class="mobile-nav-btn" onclick="toggleSidebar()">✦ Menu + Hunter's Chart ↓</button>
+
+  <!-- TODAY -->
+  <div class="page-section active" id="page-today">
+    <div class="today-card">
+      <div class="tc-date" id="tc-date">—</div>
+      <div class="tc-moon" id="tc-moon"></div>
+      <div id="tc-energy"></div>
+      <div class="tc-head" id="tc-head"></div>
+      <div class="tc-blurb" id="tc-blurb">—</div>
+      <div class="dd-grid" id="tc-dd"></div>
+      <div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>Why today feels this way</div>
+      <div class="go-deeper-body" id="tc-deeper"></div>
+
+      <div class="tc-label">Today's verse</div>
+      <div class="verse no-link" id="tc-verse"></div>
+      <div class="tc-label">Your numbers today</div>
+      <div id="tc-nums"></div>
+
+      <div class="tc-label">Three small things to try <span id="prac-count"></span></div>
+      <div class="prog"><div id="prac-bar" style="width:0%"></div></div>
+      <div id="tc-practices"></div>
+
+      <div class="tc-label">Today's journal prompt</div>
+      <div class="journal-card">
+        <div class="journal-q" id="tc-journal-q"></div>
+        <textarea class="journal-ta" id="tc-journal" placeholder="Write as much or as little as you want… it saves privately on this device."></textarea>
+        <div style="margin-top:8px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+          <button class="btn" onclick="saveJournal()">Save</button><span class="saved-note" id="j-saved">Saved ✓</span>
+          <button class="btn ghost" style="margin-left:auto" onclick="toggleDeeper(this)"><span class="arrow">▸</span> Past entries</button>
+          <div class="go-deeper-body" id="past-entries" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="streak-card">
+      <div class="streak-badge" id="streak-badge">🔥 0 day streak</div>
+      <div class="streak-strip" id="streakStrip"></div>
+      <button class="streak-done-btn" id="streak-done-btn" onclick="markTodayDone()">Mark today done</button>
+    </div>
+
+    <div class="panel"><div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>New to this? Read this first</div><div class="go-deeper-body"><p class="numline">This planner reads where the planets are each day and compares it to the sky when you were born. You do not need to know any astrology to use it.</p><p class="numline" style="margin-top:8px"><b>Each morning:</b> read the top card, then pick one thing from "Lean into." That is enough.<br><b>Each Sunday:</b> look over This Week below.<br><b>If you get curious:</b> tap any underlined word and it will explain itself.</p><p class="numline" style="margin-top:8px">It is a mirror and not a rulebook. Pray about it, use what helps and leave the rest.</p></div></div>
+
+    <div class="section-heading">✦ This Week</div>
+    <div class="panel" id="weekPanel"></div>
+
+    <div class="section-heading">✦ This Month</div>
+    <div class="hint-blurb">tap any day for your full reading, your verse, and notes</div>
+    <div class="panel" id="monthPanel"></div>
+    <div id="calMount" class="cal-wrap"></div>
+  </div>
+
+  <!-- STORY -->
+  <div class="page-section" id="page-story">
+    <div class="section-heading">✎ Your Story</div>
+    <p class="page-intro">Who you are, in plain words. Tap a chapter to jump to it.</p>
+    <div class="jump" id="storyJump"></div>
+    %%STORY%%
+  </div>
+
+  <!-- CHART -->
+  <div class="page-section" id="page-astro">
+    <div class="section-heading">✺ Your Chart</div>
+    <p class="page-intro">Your Vedic and Western charts, side by side. Tap any planet to read what it means for you and what it is doing right now.</p>
+    %%CHART%%
+  </div>
+
+  <!-- HUMAN DESIGN -->
+  <div class="page-section" id="page-hd">
+    <div class="section-heading">◈ Human Design</div>
+    <p class="page-intro">How your energy works and how you're built to decide. Tap any center on the bodygraph.</p>
+    <div class="stat-chips">
+      <div class="stat-chip" onclick="openExplainer('hdtype')"><div class="stat-chip-label">Type</div><div class="stat-chip-value">Manifesting Generator</div></div>
+      <div class="stat-chip" onclick="openExplainer('authority')"><div class="stat-chip-label">Authority</div><div class="stat-chip-value">Emotional</div></div>
+      <div class="stat-chip" onclick="openExplainer('profile')"><div class="stat-chip-label">Profile</div><div class="stat-chip-value">4/6</div></div>
+    </div>
+    %%HD%%
+  </div>
+
+  <!-- NUMBERS -->
+  <div class="page-section" id="page-numbers">
+    <div class="section-heading">✱ Your Numbers + Verses</div>
+    %%NUMBERS%%
+  </div>
+
+  <!-- INDEX -->
+  <div class="page-section" id="page-index">
+    <div class="section-heading">📖 Index</div>
+    <p class="page-intro">Every word you'll run into in this planner, in plain English, plus what it means for you. Tap a card to open it.</p>
+    <input class="idx-search" id="idxSearch" placeholder="Search a word…" oninput="buildIndex()">
+    <div class="jump" id="idxCats"></div>
+    <div id="idxList"></div>
+  </div>
+</main>
+</div>
+
+<div class="pex-overlay" id="pexModal" onclick="if(event.target===this)closePex()">
+  <div class="pex-card">
+    <button class="pex-close" onclick="closePex()">✕</button>
+    <div class="pex-title" id="pex-title">—</div>
+    <div class="pex-coords" id="pex-coords"></div>
+    <div class="pex-body" id="pex-body"></div>
+  </div>
+</div>
+<div class="pex-overlay" id="glossModal" onclick="if(event.target===this)closeGloss()">
+  <div class="pex-card">
+    <button class="pex-close" onclick="closeGloss()">✕</button>
+    <div class="pex-title" id="gl-title">—</div>
+    <div class="pex-coords" id="gl-coords"></div>
+    <div class="pex-body" id="gl-body"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="dayModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-date" id="md-date">—</div>
+    <div class="modal-dow" id="md-dow"></div>
+    <div id="md-kd"></div>
+    <div class="md-recap" id="md-recap"></div>
+    <div class="dd-grid" id="md-dd"></div>
+    <div class="verse no-link" id="md-verse"></div><div class="numline" id="md-num" style="margin-top:10px"></div>
+    <div class="modal-section">
+      <div class="modal-toggle" onclick="toggleModalSection(this)"><span>Where every planet is this day</span><span class="arrow">▸</span></div>
+      <div class="modal-toggle-body" id="md-sky"></div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-toggle" onclick="toggleModalSection(this)"><span>Mood + notes</span><span class="arrow">▸</span></div>
+      <div class="modal-toggle-body">
+        <div class="mood-row" id="md-moods"></div>
+        <textarea class="journal-ta" id="md-notes" placeholder="What's on your mind…"></textarea>
+        <div style="margin-top:8px"><button class="btn" onclick="saveDay()">Save</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const EPHEMERIS = %%EPHEMERIS%%;
+const KEY_DATES = %%KEY_DATES%%;
+const NATAL = %%NATAL%%;
+const HOUSES = %%HOUSES%%;
+const PRACTICE_BY_HOUSE = %%PRACTICE_BY_HOUSE%%;
+const DESIGN_PRACTICES = %%DESIGN_PRACTICES%%;
+const DOW_PRACTICES = %%DOW_PRACTICES%%;
+const JOURNAL_BY_HOUSE = %%JOURNAL_BY_HOUSE%%;
+const NEW_MOON_PROMPT = %%NEW_MOON_PROMPT%%, FULL_MOON_PROMPT = %%FULL_MOON_PROMPT%%;
+const EXPLAINER = %%EXPLAINER%%;
+const CENTER_INFO = %%CENTER_INFO%%;
+const GLOSSARY = %%GLOSSARY%%;
+const MONTHS = %%MONTHS%%;
+const STORY_CHIPS = %%STORY_CHIPS%%;
+const G = %%G%%, ENERGY = %%ENERGY%%, WHY = %%WHY%%, NUM_DAY = %%NUM_DAY%%, VERSES = %%VERSES%%, STRETCH = %%STRETCH%%;
+const WEEK_HOUSE = %%WEEK_HOUSE%%;
+
+const PLANET_LABEL={sun:'Sun',moon:'Moon',mercury:'Mercury',venus:'Venus',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn',rahu:'Rahu',ketu:'Ketu'};
+const PLANET_VIBE={sun:'your confidence and vitality',moon:'your emotions',mercury:'your thinking and words',venus:'love, beauty and money',mars:'your drive',jupiter:'growth and luck',saturn:'responsibility and patience',rahu:'your hunger for what\'s next',ketu:'letting go of old patterns'};
+const MONTH_NAMES=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const PHASES=[{max:1.8,emoji:'🌑',name:'New Moon'},{max:7.4,emoji:'🌒',name:'Waxing Crescent'},{max:10.5,emoji:'🌓',name:'First Quarter'},{max:14.5,emoji:'🌔',name:'Waxing Gibbous'},{max:16.5,emoji:'🌕',name:'Full Moon'},{max:21.8,emoji:'🌖',name:'Waning Gibbous'},{max:25.3,emoji:'🌗',name:'Last Quarter'},{max:29.6,emoji:'🌘',name:'Balsamic Moon'}];
+const PHASE_VIBE={'New Moon':'a fresh-start energy','Waxing Crescent':'a building energy','First Quarter':'a decide-and-push energy','Waxing Gibbous':'a fine-tuning energy','Full Moon':'a big, bright, emotional energy','Waning Gibbous':'a digest-and-share energy','Last Quarter':'a clear-out energy','Balsamic Moon':'a quiet, rest-before-the-reset energy'};
+
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function ordinal(n){return n+(['th','st','nd','rd'][((n%100)-20)%10]||['th','st','nd','rd'][n%100]||'th');}
+function ds(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function getTodayStr(){return ds(new Date());}
+function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ds(d);}
+function fmt(s,o){return new Date(s+'T12:00:00').toLocaleDateString('en-US',o||{month:'short',day:'numeric'});}
+function houseRef(h){return `your ${ordinal(h)} house`;}
+function getState(){try{return JSON.parse(localStorage.getItem('hunter-planner-state-v1'))||{};}catch(e){return {};}}
+function saveState(s){try{localStorage.setItem('hunter-planner-state-v1',JSON.stringify(s));}catch(e){}}
+
+function moonData(s){
+  const day=EPHEMERIS.daily[s]; if(!day) return null;
+  const pd=day.moon_elongation/360*29.53; let ph=PHASES[PHASES.length-1];
+  for(const p of PHASES){ if(pd<=p.max){ph=p;break;} }
+  return {emoji:ph.emoji,phase:ph.name,sign:day.moon.sign,house:day.moon.house,illum:Math.round((1-Math.cos(day.moon_elongation*Math.PI/180))/2*100)};
+}
+function dashaFor(s){
+  for(const m of (EPHEMERIS.dasha||[])) if(m.start.slice(0,10)<=s&&s<=m.end.slice(0,10))
+    for(const a of m.antardashas) if(a.start.slice(0,10)<=s&&s<=a.end.slice(0,10)) return {maha:m.mahadasha,anta:a.antardasha};
+  return null;
+}
+// a transiting planet within 3° of a natal placement (same sign)
+function contacts(day){
+  const P=['sun','moon','mercury','venus','mars','jupiter','saturn','rahu','ketu'], out=[];
+  for(const p of P){ const t=day[p];
+    for(const np of Object.keys(NATAL)){ const n=NATAL[np];
+      if(t.sign===n.sign && Math.abs(t.deg-n.deg)<=3) out.push({t:p,n:np,ret:p===np,gap:Math.abs(t.deg-n.deg)});
+    }
+  }
+  return out;
+}
+function natalName(np){return np==='rising'?'Rising point':PLANET_LABEL[np];}
+
+const PHASE_PLAIN={
+ 'New Moon':'It is a new moon, so it is a natural fresh start.',
+ 'Waxing Crescent':'Energy is building this week, so first steps go well.',
+ 'First Quarter':'It is a good time to push a little on something you already started.',
+ 'Waxing Gibbous':'A full moon is close, so feelings and energy are climbing.',
+ 'Full Moon':'The moon is full, so feelings run high.',
+ 'Waning Gibbous':'The full moon just passed, so things are starting to settle. Say thank you to someone.',
+ 'Last Quarter':'It is a good time to clear out what is not working.',
+ 'Balsamic Moon':'The moon is almost dark, so a slower pace is normal. Wrap things up and save new starts for next week.'};
+const CONTACT_PLAIN={sun:'You may feel extra confident today, and people may notice you more.',moon:'Your feelings may be closer to the surface today.',mercury:'Your mind may be busy today. Good for ideas, writing and real conversations.',venus:'Love, money or beauty may be on your mind today.',mars:'You may have extra drive today, and a shorter fuse. Move your body.',jupiter:'You may feel hopeful and generous about your work today.',saturn:'Work may feel a little heavier today. Slow, careful steps help.',rahu:'You may feel hungry for something new today.',ketu:'You may feel like letting something go today.',rising:'Your presence is turned up today. People feel you when you walk in.'};
+const LEVEL={1:'Quiet energy',2:'Steady energy',3:'High energy'};
+function stretchDay(s){const h=EPHEMERIS.daily[s].moon.house;let i=0,d=addDays(s,-1);while(EPHEMERIS.daily[d]&&EPHEMERIS.daily[d].moon.house===h&&i<2){i++;d=addDays(d,-1);}return i;}
+function red(n){while(n>9)n=String(n).split('').reduce((a,b)=>a+ +b,0);return n;}
+function numsFor(s){const [y,m,d]=s.split('-').map(Number);const py=red(8+8+red(y)),pm=red(py+m),pd=red(pm+red(d));return {py,pm,pd};}
+function verseFor(s){const v=VERSES[numsFor(s).pd];return v[Math.floor(new Date(s+'T12:00:00').getTime()/86400000/9)%v.length];}
+function verseHTML(s){const v=verseFor(s);return `<div class="v">${v[1]}</div><div class="ref">${v[0]}</div><div class="tk">${v[2]}</div>`;}
+function numLine(s){const n=numsFor(s);return `<b>Personal Day ${n.pd}, ${NUM_DAY[n.pd][0]}.</b> ${NUM_DAY[n.pd][1]}`;}
+function ddHTML(r){return `<div class="dd do"><b>Lean into</b>${r.g[2]}</div><div class="dd dont"><b>Go easy on</b>${r.g[3]}</div><div class="dd auth"><b>If you have a decision to make</b>${r.decide}</div>`;}
+function phaseOf(s){const md=moonData(s); if(!md) return null; const e=EPHEMERIS.daily[s].moon_elongation, kd=KEY_DATES[s];
+  if(kd&&kd.type==='new') return 'New Moon'; if(kd&&kd.type==='full') return 'Full Moon';
+  if(md.phase==='New Moon') return e>180?'Balsamic Moon':'Waxing Crescent'; if(md.phase==='Full Moon') return e>180?'Waning Gibbous':'Waxing Gibbous'; return md.phase;}
+function touches(s){const d=EPHEMERIS.daily[s]; return d?contacts(d).filter(x=>['sun','mercury','venus','mars'].includes(x.t)&&x.gap<=1&&!x.ret):[];}
+function dailyReading(s){
+  const day=EPHEMERIS.daily[s]; if(!day) return null;
+  const md=moonData(s), h=day.moon.house, kd=KEY_DATES[s], g=G[h][stretchDay(s)];
+  const phase=phaseOf(s), lun=kd&&(kd.type==='new'||kd.type==='full'), prev=addDays(s,-1);
+  md.phase=phase; md.emoji=(PHASES.find(p=>p.name===phase)||{}).emoji||md.emoji;
+  let level=ENERGY[h]; if(phase==='Balsamic Moon') level=Math.max(1,level-1);
+  let text=''; if(kd&&kd.lead) text+=`<b>${kd.lead}</b> `;
+  text+=g[1]; if(!lun&&phaseOf(prev)!==phase) text+=' '+PHASE_PLAIN[phase];
+  const c=touches(s), old=touches(prev).map(x=>x.t+x.n), fresh=c.filter(x=>!old.includes(x.t+x.n));
+  if(fresh.length&&!lun) text+=' '+CONTACT_PLAIN[fresh[0].n];
+  const decide=phase==='Full Moon'||phase==='Waxing Gibbous'?'Feelings run high around a full moon. Let the answer wait a few days and see if it is still a yes.':(h===12||h===8||h===4)?'Not today. Your feelings are doing some work in the background. Come back to it in two or three days.':'Notice your first gut reaction, then sleep on it. If it is still a yes in a few days, it is a real yes.';
+  const deeper=[{label:"Today's Moon",body:`${WHY[h]} It is ${md.illum}% lit and in the sign of ${day.moon.sign}. The Moon changes areas every two or three days, so this mood will pass.`}];
+  if(c.length) c.forEach(x=>deeper.push({label:`${PLANET_LABEL[x.t]} is touching your ${natalName(x.n)}`,body:`${CONTACT_PLAIN[x.n]} This lasts a few days.`}));
+  STRETCH.filter(x=>x.from<=s&&s<=x.to).forEach(x=>deeper.push({label:x.label,body:x.body}));
+  return {text,deeper,md,g,level,decide};
+}
+function energyHTML(l){return `<div class="energy"><span>${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join(' ')}</span>${LEVEL[l]}</div>`;}
+
+/* ── TODAY ── */
+function practicesFor(s){
+  const day=EPHEMERIS.daily[s]; const d=new Date(s+'T12:00:00');
+  const idx=Math.floor(d.getTime()/86400000);
+  const list=[];
+  if(day) list.push({tag:'For today',t:PRACTICE_BY_HOUSE[day.moon.house]});
+  list.push({tag:'Your design',t:DESIGN_PRACTICES[idx%DESIGN_PRACTICES.length]});
+  list.push({tag:'Day of the week',t:DOW_PRACTICES[d.getDay()]});
+  const kd=KEY_DATES[s];
+  if(kd&&kd.practice) list.unshift({tag:'Special today',t:kd.practice});
+  return list;
+}
+function journalFor(s){
+  const kd=KEY_DATES[s]; if(kd&&kd.type==='new') return NEW_MOON_PROMPT; if(kd&&kd.type==='full') return FULL_MOON_PROMPT;
+  const day=EPHEMERIS.daily[s]; if(!day) return 'What do I want to remember about today?';
+  return JOURNAL_BY_HOUSE[day.moon.house][stretchDay(s)];
+}
+function buildToday(){
+  const s=getTodayStr(), r=dailyReading(s);
+  document.getElementById('tc-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  if(r){
+    document.getElementById('tc-moon').textContent=`${r.md.emoji} ${r.md.phase==='Balsamic Moon'?'Almost new moon':r.md.phase} · Moon in ${r.md.sign}`;
+    document.getElementById('tc-energy').innerHTML=energyHTML(r.level);
+    document.getElementById('tc-head').textContent=r.g[0];
+    document.getElementById('tc-dd').innerHTML=ddHTML(r);
+    document.getElementById('tc-blurb').innerHTML=r.text;
+    document.getElementById('tc-deeper').innerHTML=r.deeper.map(d=>`<div class="deeper-item"><div class="deeper-item-label">${d.label}</div><div class="deeper-item-body">${d.body}</div></div>`).join('');
+  } else {
+    document.getElementById('tc-blurb').textContent='This planner covers September 2026 through December 2027. Tap the months above to explore.';
+  }
+  document.getElementById('tc-verse').innerHTML=verseHTML(s);
+  const nn=numsFor(s); document.getElementById('tc-nums').innerHTML=`<div class="nums"><div class="num"><span>Year</span><b>${nn.py}</b></div><div class="num"><span>Month</span><b>${nn.pm}</b></div><div class="num"><span>Day</span><b>${nn.pd}</b></div></div><div class="numline">${numLine(s)} This year is about: ${NUM_DAY[nn.py][0].toLowerCase()}. This month: ${NUM_DAY[nn.pm][0].toLowerCase()}. <span class="term" onclick="showPage('numbers')">See all your numbers</span></div>`;
+  renderPractices();
+  document.getElementById('tc-journal-q').textContent=journalFor(s);
+  document.getElementById('tc-journal').value=getState()['journal-'+s]||'';
+  renderPastEntries();
+  renderStreak();
+}
+function renderPractices(){
+  const s=getTodayStr(), st=getState(), list=practicesFor(s);
+  let done=0;
+  document.getElementById('tc-practices').innerHTML=list.map((p,i)=>{
+    const k=`prac-${s}-${i}`, on=!!st[k]; if(on) done++;
+    return `<div class="practice ${on?'done':''}" onclick="togglePractice(${i})"><div class="box">${on?'✓':''}</div><div><span class="tag">${p.tag}</span><span class="txt">${p.t}</span></div></div>`;
+  }).join('');
+  document.getElementById('prac-count').textContent=`${done} of ${list.length}`;
+  document.getElementById('prac-bar').style.width=(list.length?done/list.length*100:0)+'%';
+}
+function togglePractice(i){
+  const s=getTodayStr(), st=getState(), k=`prac-${s}-${i}`; st[k]=!st[k]; saveState(st);
+  if(st[k]) touchStreak(); renderPractices(); renderStreak();
+}
+function saveJournal(){
+  const s=getTodayStr(), st=getState(); st['journal-'+s]=document.getElementById('tc-journal').value; st['jq-'+s]=journalFor(s); saveState(st);
+  if(st['journal-'+s].trim()) touchStreak(); renderStreak(); renderPastEntries();
+  const n=document.getElementById('j-saved'); n.classList.add('show'); setTimeout(()=>n.classList.remove('show'),1600);
+}
+function renderPastEntries(){
+  const st=getState(), today=getTodayStr();
+  const keys=Object.keys(st).filter(k=>k.startsWith('journal-')&&k!=='journal-'+today&&(st[k]||'').trim()).sort().reverse().slice(0,7);
+  document.getElementById('past-entries').innerHTML=keys.length?keys.map(k=>{const d=k.slice(8);return `<div class="past-entry"><b>${fmt(d,{weekday:'short',month:'short',day:'numeric'})} · ${st['jq-'+d]||''}</b>${(st[k]||'').replace(/</g,'&lt;').replace(/\n/g,'<br>')}</div>`;}).join(''):'<div class="empty">Your saved entries will show up here.</div>';
+}
+
+/* ── STREAK ── */
+function getStreak(){try{const s=JSON.parse(localStorage.getItem('hunter-streak-v1'))||{last:null,count:0,history:[]}; if(s.last===undefined) s.last=s.lastDate||null; return s;}catch(e){return {last:null,count:0,history:[]};}}
+function touchStreak(){
+  const s=getStreak(), t=getTodayStr(); if(s.last===t) return;
+  s.count=(s.last===addDays(t,-1))?s.count+1:1; s.last=t; s.history=(s.history||[]).filter(d=>d!==t).concat([t]).slice(-30);
+  try{localStorage.setItem('hunter-streak-v1',JSON.stringify(s));}catch(e){}
+}
+function renderStreak(){
+  const s=getStreak(), t=getTodayStr();
+  document.getElementById('streak-badge').textContent=`🔥 ${s.count} day streak`;
+  let h=''; for(let i=13;i>=0;i--){const d=addDays(t,-i); h+=`<div class="streak-day${(s.history||[]).includes(d)?' filled':''}"></div>`;}
+  document.getElementById('streakStrip').innerHTML=h;
+  const b=document.getElementById('streak-done-btn'), done=(s.history||[]).includes(t);
+  b.textContent=done?'Done for today ✓':'Mark today done'; b.classList.toggle('done',done);
+}
+function markTodayDone(){touchStreak();renderStreak();}
+
+/* ── WEEK + MONTH ── */
+function evRow(d,kd,today){
+  return `<div class="ev ${d<today?'past':''}" onclick="openDay('${d}')"><div class="ev-date"><b>${+d.slice(8)}</b><span>${fmt(d,{weekday:'short'})}</span></div><div><div class="ev-title">${kd.title}</div><div class="ev-sub">${kd.short||''}</div></div></div>`;
+}
+function weekStart(s){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()-d.getDay());return ds(d);}
+// group consecutive days that share the same Moon house into one "stretch"
+function weekFlow(start,today){
+  const days=[...Array(7)].map((_,i)=>addDays(start,i)).filter(d=>EPHEMERIS.daily[d]);
+  const groups=[];
+  days.forEach(d=>{const m=EPHEMERIS.daily[d].moon; const g=groups[groups.length-1];
+    if(g&&g.house===m.house) g.days.push(d); else groups.push({house:m.house,sign:m.sign,days:[d]});});
+  return groups.map(g=>{
+    const a=g.days[0], z=g.days[g.days.length-1], isNow=g.days.includes(today);
+    const when=a===z?fmt(a,{weekday:'short'}):`${fmt(a,{weekday:'short'})}–${fmt(z,{weekday:'short'})}`;
+    const [label,tip]=WEEK_HOUSE[g.house];
+    return `<div class="flow ${isNow?'now':''}"><div class="flow-when">${when}${isNow?'<span>Today</span>':''}</div><div><div class="flow-label">${label}</div><div class="flow-tip">${tip}</div><div class="flow-tech">${HOUSES[g.house].name}</div></div></div>`;
+  }).join('');
+}
+function weekEvents(start,today){
+  return [...Array(7)].map((_,i)=>addDays(start,i)).filter(d=>KEY_DATES[d]).map(d=>evRow(d,KEY_DATES[d],today)).join('');
+}
+function buildWeek(){
+  const t=getTodayStr(), ws=weekStart(t), nx=addDays(ws,7);
+  const evs=weekEvents(ws,t), nevs=weekEvents(nx,t);
+  document.getElementById('weekPanel').innerHTML=`
+    <div class="how-to">
+      <div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>How to use this</div>
+      <div class="go-deeper-body"><p>Every 2–3 days the Moon moves into a new part of your chart, and that area of life gets a little louder. Use this to plan your week around your energy.</p><p>"Big moments" are the bigger sky events, like new and full moons. Tap one to read more.</p></div>
+    </div>
+    <div class="flow-head">How your week flows</div>
+    ${weekFlow(ws,t)}
+    <div class="flow-head">Big moments this week</div>
+    ${evs||'<div class="empty">Nothing big this week, so it is a good one for steady progress.</div>'}
+    <div class="go-deeper-toggle" style="margin-top:10px" onclick="toggleDeeper(this)"><span class="arrow">▸</span>Peek at next week (${fmt(nx)} – ${fmt(addDays(nx,6))})</div>
+    <div class="go-deeper-body">${weekFlow(nx,t)}<div class="flow-head">Big moments</div>${nevs||'<div class="empty">Nothing big. A steady week.</div>'}</div>`;
+}
+let calY, calM;
+function buildMonthPanel(){
+  const key=`${calY}-${String(calM).padStart(2,'0')}`, t=getTodayStr();
+  const evs=Object.keys(KEY_DATES).filter(d=>d.startsWith(key)).sort();
+  const big=evs.filter(d=>KEY_DATES[d].big);
+  const sky=EPHEMERIS.daily[`${key}-15`]||EPHEMERIS.daily[evs[0]];
+  let bg='';
+  if(sky){
+    const j=sky.jupiter, sa=sky.saturn, ra=sky.rahu;
+    bg=`<div class="deeper-item"><div class="deeper-item-body"><b>Where life is opening doors (Jupiter):</b> ${HOUSES[j.house].area}.<br><b>Where you are being asked to be patient (Saturn):</b> ${HOUSES[sa.house].area}.<br><b>Where you want more (Rahu):</b> ${HOUSES[ra.house].area}.</div></div>`;
+  }
+  document.getElementById('monthPanel').innerHTML=`
+    <div class="panel-sum"><b style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--text);font-weight:500">${MONTH_NAMES[calM]} ${calY}</b><br>${big.length?big.map(d=>KEY_DATES[d].theme).join(' '):'A steadier month with fewer big events, more room to build.'}</div>
+    <div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>All ${evs.length} key dates this month</div>
+    <div class="go-deeper-body">${evs.map(d=>evRow(d,KEY_DATES[d],t)).join('')||'<div class="empty">None this month.</div>'}</div>
+    <div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>The slower background</div>
+    <div class="go-deeper-body">${bg}</div>`;
+}
+function buildCal(){
+  const st=getState(), first=new Date(calY,calM-1,1).getDay(), dim=new Date(calY,calM,0).getDate(), t=getTodayStr();
+  const idx=MONTHS.findIndex(m=>m[0]===calY&&m[1]===calM);
+  let h=`<div class="cal-nav"><button onclick="navMonth(-1)" ${idx<=0?'disabled':''}>‹</button><span class="cal-title">${MONTH_NAMES[calM]} ${calY}</span><button onclick="navMonth(1)" ${idx>=MONTHS.length-1?'disabled':''}>›</button></div><div class="cal-grid">`;
+  ['S','M','T','W','T','F','S'].forEach(d=>h+=`<div class="cal-dow">${d}</div>`);
+  for(let i=0;i<first;i++) h+=`<div class="cal-day other-month"></div>`;
+  for(let d=1;d<=dim;d++){
+    const s=`${calY}-${String(calM).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    let cls='cal-day'; if(s===t) cls+=' today-cell'; if(KEY_DATES[s]) cls+=' key-date';
+    const md=moonData(s);
+    h+=`<div class="${cls}" onclick="openDay('${s}')"><span class="day-num">${d}</span><span class="day-moon">${md?md.emoji:''}</span>${(st['note-'+s]||st['journal-'+s])?'<span class="edot"></span>':''}</div>`;
+  }
+  h+=`</div><div class="cal-legend"><span><i style="border:1.5px solid var(--sea)"></i>Key date</span><span><i style="background:var(--ember)"></i>Today</span><span><i style="background:var(--ember);border-radius:50%;width:6px;height:6px"></i>You wrote something</span></div>`;
+  document.getElementById('calMount').innerHTML=h;
+  buildMonthPanel();
+}
+function navMonth(dir){let i=MONTHS.findIndex(m=>m[0]===calY&&m[1]===calM);i=Math.max(0,Math.min(MONTHS.length-1,i+dir));calY=MONTHS[i][0];calM=MONTHS[i][1];buildCal();buildMonthNav();}
+function goToMonth(y,m){calY=y;calM=m;buildCal();buildMonthNav();showPage('today');setTimeout(()=>document.getElementById('monthPanel').scrollIntoView({behavior:'smooth',block:'start'}),50);}
+function buildMonthNav(){document.getElementById('topMonthNav').innerHTML=MONTHS.map(([y,m])=>`<button class="${y===calY&&m===calM?'active':''}" onclick="goToMonth(${y},${m})">${MONTH_NAMES[m]} ${y}</button>`).join('');}
+
+/* ── DAY MODAL ── */
+let currentDay='';
+function openDay(s){
+  currentDay=s; const day=EPHEMERIS.daily[s];
+  document.getElementById('md-date').textContent=fmt(s,{month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('md-dow').textContent=fmt(s,{weekday:'long'});
+  const kd=KEY_DATES[s];
+  document.getElementById('md-kd').innerHTML=kd?`<div class="modal-kd"><b>${kd.title}</b><div>${kd.body}</div></div>`:'';
+  const r=dailyReading(s);
+  document.getElementById('md-recap').innerHTML=r?`${energyHTML(r.level)}<div class="tc-head">${r.g[0]}</div><div class="tc-blurb">${r.text}</div>`:'';
+  document.getElementById('md-verse').innerHTML=verseHTML(s); document.getElementById('md-num').innerHTML=numLine(s);
+  if(day){
+    document.getElementById('md-dd').innerHTML=ddHTML(r);
+    document.getElementById('md-sky').innerHTML=['sun','moon','mercury','venus','mars','jupiter','saturn','rahu','ketu'].map(p=>{const t=day[p];return `<div class="sky-row"><b>${PLANET_LABEL[p]}</b><span>${t.sign}${t.retrograde&&!['rahu','ketu'].includes(p)?' (retrograde)':''} · ${houseRef(t.house)} — ${HOUSES[t.house].name.toLowerCase()}</span></div>`;}).join('');
+  } else { document.getElementById('md-dd').innerHTML=''; document.getElementById('md-sky').innerHTML=''; }
+  const st=getState();
+  document.getElementById('md-moods').innerHTML=['😊','😌','😐','😔','😤','😴'].map(m=>`<button class="mood-btn ${st['mood-'+s]===m?'active':''}" onclick="setMood('${m}',this)">${m}</button>`).join('');
+  document.getElementById('md-notes').value=st['note-'+s]||'';
+  document.getElementById('dayModal').classList.add('open');
+}
+function closeModal(){document.getElementById('dayModal').classList.remove('open');}
+function setMood(m,b){document.querySelectorAll('.mood-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');const st=getState();st['mood-'+currentDay]=m;saveState(st);}
+function saveDay(){const st=getState();st['note-'+currentDay]=document.getElementById('md-notes').value;saveState(st);if(currentDay===getTodayStr()){touchStreak();renderStreak();}closeModal();buildCal();}
+function toggleModalSection(el){el.classList.toggle('open');el.nextElementSibling.classList.toggle('open');}
+function toggleDeeper(el){el.classList.toggle('open');const b=el.nextElementSibling;if(b)b.classList.toggle('open');}
+
+/* ── EXPLAINERS + GLOSSARY ── */
+function openExplainer(k){const d=EXPLAINER[k];if(!d)return;document.getElementById('pex-title').textContent=d.t;document.getElementById('pex-coords').textContent=d.c;
+  let h=`<div class="xl">What it is</div><p>${d.what}</p><div class="xl">For you</div><p>${d.you}</p><div class="foryou"><b>How to use it</b>${d.use}</div>`;
+  if(d.nak) h+=`<div class="xl">Your star (nakshatra)</div><p>${d.nak}</p>`;
+  const now=EPHEMERIS.daily[getTodayStr()];
+  if(d.body&&now&&now[d.body]){const t=now[d.body],H=HOUSES[t.house];h+=`<div class="xl">Right now</div><p>${PLANET_LABEL[d.body]} is in ${t.sign}${t.retrograde&&!['rahu','ketu'].includes(d.body)?', moving backward (retrograde), so review instead of rushing':''}. It is in the part of your chart about ${H.area}.</p>`;}
+  document.getElementById('pex-body').innerHTML=h;document.getElementById('pexModal').classList.add('open');}
+function closePex(){document.getElementById('pexModal').classList.remove('open');}
+function openCenter(k){const d=CENTER_INFO[k];if(!d)return;document.getElementById('pex-title').textContent=d[0];document.getElementById('pex-coords').textContent=d[1];document.getElementById('pex-body').innerHTML=`<p>${d[2]}</p>`;document.getElementById('pexModal').classList.add('open');}
+function findGloss(word){
+  const w=word.toLowerCase();
+  return GLOSSARY.find(g=>g[1].toLowerCase()===w)||GLOSSARY.find(g=>new RegExp('^(?:'+g[0]+')$','i').test(word))||GLOSSARY.find(g=>new RegExp('^(?:'+g[0]+')','i').test(word));
+}
+function openGloss(word){
+  const g=findGloss(word); if(!g) return;
+  document.getElementById('gl-title').textContent=g[1];
+  document.getElementById('gl-coords').textContent=g[2];
+  document.getElementById('gl-body').innerHTML=`<p>${g[3]} ${g[4]}</p><div class="foryou"><b>For you</b>${g[5]}</div>`;
+  document.getElementById('glossModal').classList.add('open');
+}
+function openHouse(n){
+  const H=HOUSES[n]; if(!H) return;
+  const now=EPHEMERIS.daily[getTodayStr()];
+  const here=now?Object.keys(PLANET_LABEL).filter(p=>now[p].house===n).map(p=>PLANET_LABEL[p]):[];
+  document.getElementById('gl-title').textContent=`Your ${ordinal(n)} House`;
+  document.getElementById('gl-coords').textContent=H.name;
+  document.getElementById('gl-body').innerHTML=`<p>This part of your chart is about ${H.area}.</p>${H.natal?`<div class="foryou"><b>In your birth chart</b>${H.natal}</div>`:''}<div class="foryou" style="background:var(--sea-bg)"><b style="color:var(--sea)">In the sky today</b>${here.length?here.join(', ')+(here.length>1?' are':' is')+' moving through this house right now.':'No planets are passing through this house today.'}</div>`;
+  document.getElementById('glossModal').classList.add('open');
+}
+function closeGloss(){document.getElementById('glossModal').classList.remove('open');}
+let TERM_RE=null;
+function linkTerms(root){
+  if(!root) return;
+  if(!TERM_RE) TERM_RE=new RegExp('\\b(1[0-2]|[1-9])(st|nd|rd|th) [Hh]ouse\\b|\\b('+GLOSSARY.map(g=>g[0]).join('|')+')(s|es)?\\b','g');
+  const skip='.term,.no-link,button,textarea,input,.pex-title,.pex-coords,.modal-date,.modal-dow,.stat-chip,.sb-chart,.ev-title,.idx-card,.tc-label,.section-heading,.jump,.cal-wrap,.journal-q,#glossModal,.practice,.story-block-label,.flow-label,.flow-head,h4,.pl-table,.bg-legend,.kicker,.ct,.dash,.xl,.scripture-block,.num-card,.tc-head,.energy';
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||p.closest(skip))return NodeFilter.FILTER_REJECT;TERM_RE.lastIndex=0;return TERM_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const t=n.nodeValue,f=document.createDocumentFragment();let last=0,m;TERM_RE.lastIndex=0;
+    while((m=TERM_RE.exec(t))){f.append(t.slice(last,m.index));const sp=document.createElement('span');sp.className='term';sp.textContent=m[0];
+      if(m[1]){const h=+m[1];sp.onclick=e=>{e.stopPropagation();openHouse(h);};}
+      else{const word=m[3];sp.onclick=e=>{e.stopPropagation();openGloss(word);};}
+      f.append(sp);last=m.index+m[0].length;}
+    f.append(t.slice(last));n.replaceWith(f);});
+}
+function watchTerms(){
+  ['page-today','page-story','page-astro','page-hd','page-numbers','dayModal','pexModal'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return; linkTerms(el); let q=false;
+    new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;linkTerms(el);});}).observe(el,{childList:true,subtree:true});
+  });
+}
+
+/* ── INDEX ── */
+let idxCat='All';
+function buildIndex(){
+  const cats=['All',...new Set(GLOSSARY.map(g=>g[2]))];
+  document.getElementById('idxCats').innerHTML=cats.map(c=>`<button class="${c===idxCat?'active':''}" onclick="idxCat='${c}';buildIndex()">${c}</button>`).join('');
+  const q=(document.getElementById('idxSearch').value||'').toLowerCase();
+  document.getElementById('idxList').innerHTML=GLOSSARY.filter(g=>(idxCat==='All'||g[2]===idxCat)&&(!q||(g[1]+' '+g[3]+' '+g[4]).toLowerCase().includes(q))).map(g=>
+    `<div class="idx-card" onclick="this.classList.toggle('open')"><div class="idx-head"><span class="idx-term">${g[1]}</span><span class="idx-cat">${g[2]}</span></div><div class="idx-short">${g[3]}</div><div class="idx-body">${g[4]}<div class="foryou"><b>For you</b>${g[5]}</div></div></div>`).join('')||'<div class="empty">No matches.</div>';
+}
+
+/* ── NAV ── */
+function showPage(p){
+  document.querySelectorAll('.page-section').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.sb-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  if(window.innerWidth<=760) toggleSidebar(false);
+  window.scrollTo(0,0);
+}
+function toggleSidebar(force){const sb=document.getElementById('sidebar');if(force===false){sb.classList.remove('mobile-open');return;}sb.classList.toggle('mobile-open');}
+function clampToRange(){
+  const n=new Date(); let y=n.getFullYear(), m=n.getMonth()+1;
+  const first=MONTHS[0], last=MONTHS[MONTHS.length-1];
+  if(y*12+m<first[0]*12+first[1]){y=first[0];m=first[1];}
+  if(y*12+m>last[0]*12+last[1]){y=last[0];m=last[1];}
+  calY=y; calM=m;
+}
+function goToday(){clampToRange();buildCal();buildMonthNav();showPage('today');}
+
+/* ── REFLECT CHIPS ── */
+function buildChips(id,key,opts){
+  const el=document.getElementById(id); if(!el) return; const st=getState();
+  el.innerHTML=opts.map((o,i)=>`<button class="reflect-chip ${st[key]===o?'active':''}" data-i="${i}">${o}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=getState();s[key]=b.textContent;saveState(s);buildChips(id,key,opts);});
+}
+function jumpTo(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeGloss();closePex();closeModal();}});
+window.addEventListener('DOMContentLoaded',()=>{
+  clampToRange();
+  buildToday(); buildWeek(); buildCal(); buildMonthNav(); buildIndex();
+  document.getElementById('storyJump').innerHTML=STORY_CHIPS.map(([id,l])=>`<button onclick="jumpTo('${id}')">${l}</button>`).join('');
+  buildChips('storyChips','story-reflect',STORY_CHIPS.map(x=>x[1]));
+  buildChips('hdChips','hd-reflect',['I followed a real yes','I slept on a decision','I told people my plans changed','I felt frustrated']);
+  const mb=document.querySelector('.month-nav-bar .active'); if(mb) mb.parentElement.scrollLeft=mb.offsetLeft-20;
+  watchTerms();
+});
+</script>
+</body>
+</html>
