@@ -273,6 +273,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .n-label{font-size:0.64rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);} .n-val{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--sea);} .n-body{font-size:0.78rem;color:var(--text-dim);line-height:1.65;}
 .scripture-block{background:var(--sea-bg);border-left:3px solid var(--sea);border-radius:0 10px 10px 0;padding:14px 17px;margin:12px 0;} .scripture-block .ref{font-size:0.66rem;letter-spacing:0.06em;color:var(--sea);font-weight:600;margin-bottom:5px;} .scripture-block .verse{all:unset;display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.08rem;line-height:1.55;}
 .enoch-flag{font-size:0.76rem;color:var(--text-dim);line-height:1.6;}
+.step{display:flex;gap:14px;background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:0 1px 8px var(--shadow);}
+.step>b{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--ember-bg);color:var(--ember);font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;display:flex;align-items:center;justify-content:center;}
+.step h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--sea);margin-bottom:4px;} .step p{font-size:0.84rem;color:var(--text-dim);line-height:1.75;}
 </style>
 </head>
 <body>
@@ -295,6 +298,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
     <button onclick="showPage('astro')" data-page="astro">✺ Your Chart</button>
     <button onclick="showPage('hd')" data-page="hd">◈ Human Design</button>
     <button onclick="showPage('numbers')" data-page="numbers">✱ Your Numbers + Verses</button>
+    <button onclick="showPage('guide')" data-page="guide">◎ How It All Clicks</button>
     <button onclick="showPage('index')" data-page="index">📖 Index</button>
   </nav>
   <hr class="sb-divider">
@@ -344,7 +348,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
       <button class="streak-done-btn" id="streak-done-btn" onclick="markTodayDone()">Mark today done</button>
     </div>
 
-    <div class="panel"><div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>New to this? Read this first</div><div class="go-deeper-body"><p class="numline">This planner reads where the planets are each day and compares it to the sky when you were born. You do not need to know any astrology to use it.</p><p class="numline" style="margin-top:8px"><b>Each morning:</b> read the top card, then pick one thing from "Lean into." That is enough.<br><b>Each Sunday:</b> look over This Week below.<br><b>If you get curious:</b> tap any underlined word and it will explain itself.</p><p class="numline" style="margin-top:8px">It is a mirror and not a rulebook. Pray about it, use what helps and leave the rest.</p></div></div>
+    <div class="panel"><div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>New to this? Read this first</div><div class="go-deeper-body"><p class="numline">This planner reads where the planets are each day and compares it to the sky when you were born. You do not need to know any astrology to use it.</p><p class="numline" style="margin-top:8px"><b>Each morning:</b> read the top card, then pick one thing from "Lean into." That is enough.<br><b>Each Sunday:</b> look over This Week below.<br><b>If you get curious:</b> tap any underlined word and it will explain itself.</p><p class="numline" style="margin-top:8px">It is a mirror and not a rulebook. Pray about it, use what helps and leave the rest. <b class="no-link" style="color:var(--sea);cursor:pointer" onclick="showPage('guide')">See how it all clicks →</b></p></div></div>
 
     <div class="section-heading">✦ This Week</div>
     <div class="panel" id="weekPanel"></div>
@@ -386,6 +390,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   <div class="page-section" id="page-numbers">
     <div class="section-heading">✱ Your Numbers + Verses</div>
     %%NUMBERS%%
+  </div>
+
+  <!-- HOW IT ALL CLICKS -->
+  <div class="page-section" id="page-guide">
+    <div class="section-heading">◎ How It All Clicks</div>
+    %%GUIDE%%
   </div>
 
   <!-- INDEX -->
@@ -762,7 +772,7 @@ function linkTerms(root){
     f.append(t.slice(last));n.replaceWith(f);});
 }
 function watchTerms(){
-  ['page-today','page-story','page-astro','page-hd','page-numbers','dayModal','pexModal'].forEach(id=>{
+  ['page-today','page-story','page-astro','page-hd','page-numbers','page-guide','dayModal','pexModal'].forEach(id=>{
     const el=document.getElementById(id); if(!el) return; linkTerms(el); let q=false;
     new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;linkTerms(el);});}).observe(el,{childList:true,subtree:true});
   });

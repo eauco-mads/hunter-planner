@@ -131,7 +131,7 @@ numbers=f'''<p class="page-intro">Your birthday and your name each turn into a f
 MONTHS=[[2026,m] for m in range(9,13)]+[[2027,m] for m in range(1,13)]
 NATAL={k:{'sign':v['sign'],'deg':v['deg'],'house':v['house']} for k,v in N.items()}
 J=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
-raw=dict(SIDE=side,STORY=story,CHART=chart,HD=hd,NUMBERS=numbers)
+raw=dict(GUIDE=open('guide.html').read(),SIDE=side,STORY=story,CHART=chart,HD=hd,NUMBERS=numbers)
 data=dict(EPHEMERIS={'daily':daily,'dasha':E['dasha']},KEY_DATES=dict(sorted(KD.items())),NATAL=NATAL,MONTHS=MONTHS,STORY_CHIPS=CH,STRETCH=STRETCH,**{k:globals()[k] for k in 'HOUSES G ENERGY WHY NUM_DAY VERSES WEEK_HOUSE PRACTICE_BY_HOUSE DESIGN_PRACTICES DOW_PRACTICES JOURNAL_BY_HOUSE NEW_MOON_PROMPT FULL_MOON_PROMPT EXPLAINER CENTER_INFO GLOSSARY'.split()})
 T=open('template.html').read()
 for k,v in {**raw,**{k:J(v) for k,v in data.items()}}.items():

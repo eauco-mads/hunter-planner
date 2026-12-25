@@ -273,6 +273,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .n-label{font-size:0.64rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);} .n-val{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--sea);} .n-body{font-size:0.78rem;color:var(--text-dim);line-height:1.65;}
 .scripture-block{background:var(--sea-bg);border-left:3px solid var(--sea);border-radius:0 10px 10px 0;padding:14px 17px;margin:12px 0;} .scripture-block .ref{font-size:0.66rem;letter-spacing:0.06em;color:var(--sea);font-weight:600;margin-bottom:5px;} .scripture-block .verse{all:unset;display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.08rem;line-height:1.55;}
 .enoch-flag{font-size:0.76rem;color:var(--text-dim);line-height:1.6;}
+.step{display:flex;gap:14px;background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:0 1px 8px var(--shadow);}
+.step>b{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--ember-bg);color:var(--ember);font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;display:flex;align-items:center;justify-content:center;}
+.step h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--sea);margin-bottom:4px;} .step p{font-size:0.84rem;color:var(--text-dim);line-height:1.75;}
 </style>
 </head>
 <body>
@@ -295,6 +298,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
     <button onclick="showPage('astro')" data-page="astro">✺ Your Chart</button>
     <button onclick="showPage('hd')" data-page="hd">◈ Human Design</button>
     <button onclick="showPage('numbers')" data-page="numbers">✱ Your Numbers + Verses</button>
+    <button onclick="showPage('guide')" data-page="guide">◎ How It All Clicks</button>
     <button onclick="showPage('index')" data-page="index">📖 Index</button>
   </nav>
   <hr class="sb-divider">
@@ -344,7 +348,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
       <button class="streak-done-btn" id="streak-done-btn" onclick="markTodayDone()">Mark today done</button>
     </div>
 
-    <div class="panel"><div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>New to this? Read this first</div><div class="go-deeper-body"><p class="numline">This planner reads where the planets are each day and compares it to the sky when you were born. You do not need to know any astrology to use it.</p><p class="numline" style="margin-top:8px"><b>Each morning:</b> read the top card, then pick one thing from "Lean into." That is enough.<br><b>Each Sunday:</b> look over This Week below.<br><b>If you get curious:</b> tap any underlined word and it will explain itself.</p><p class="numline" style="margin-top:8px">It is a mirror and not a rulebook. Pray about it, use what helps and leave the rest.</p></div></div>
+    <div class="panel"><div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>New to this? Read this first</div><div class="go-deeper-body"><p class="numline">This planner reads where the planets are each day and compares it to the sky when you were born. You do not need to know any astrology to use it.</p><p class="numline" style="margin-top:8px"><b>Each morning:</b> read the top card, then pick one thing from "Lean into." That is enough.<br><b>Each Sunday:</b> look over This Week below.<br><b>If you get curious:</b> tap any underlined word and it will explain itself.</p><p class="numline" style="margin-top:8px">It is a mirror and not a rulebook. Pray about it, use what helps and leave the rest. <b class="no-link" style="color:var(--sea);cursor:pointer" onclick="showPage('guide')">See how it all clicks →</b></p></div></div>
 
     <div class="section-heading">✦ This Week</div>
     <div class="panel" id="weekPanel"></div>
@@ -488,6 +492,21 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
       <p><b style="color:var(--text)">1</b> Source, initiation · <b style="color:var(--text)">2</b> Partnership, patience · <b style="color:var(--text)">3</b> Expression, joy · <b style="color:var(--text)">4</b> Structure, foundation · <b style="color:var(--text)">5</b> Freedom, grace · <b style="color:var(--text)">6</b> Responsibility, care · <b style="color:var(--text)">7</b> Reflection, rest · <b style="color:var(--text)">8</b> Renewal, power · <b style="color:var(--text)">9</b> Completion, release</p>
     </div>
   </div></div>
+  </div>
+
+  <!-- HOW IT ALL CLICKS -->
+  <div class="page-section" id="page-guide">
+    <div class="section-heading">◎ How It All Clicks</div>
+        <p class="page-intro">Five minutes, and you do not need to know anything going in. This is how all the pieces fit together.</p>
+    <div class="step"><b>1</b><div><h4>Three systems, one question</h4><p>Astrology, Human Design and numerology are three different ways of asking the same thing: <i>who are you underneath what other people see?</i> Where they agree, pay attention. Where they do not, that is fine too. None of them has to be the whole truth to be useful.</p></div></div>
+    <div class="step"><b>2</b><div><h4>Vedic and Western are the same sky</h4><p>Western astrology measures by the seasons. Vedic measures by the actual stars, which have drifted about 24° from the seasons over the centuries. That is the only reason your Western Sun is Virgo and your Vedic Sun is Leo. Nobody made a mistake. They are two rulers held up to the same sky.</p></div></div>
+    <div class="step"><b>3</b><div><h4>Human Design is about how you decide</h4><p>Astrology tells you who you are. Human Design tells you how to use your energy and make choices. Yours comes down to two steps. Wait for something to give you a real gut yes, then sleep on it until your feelings settle.</p></div></div>
+    <div class="step"><b>4</b><div><h4>Numerology will feel the most like home</h4><p>It starts from the same idea as Oraqel, that your birth date is not random. You have four numbers that never change, plus a year, month and day number that do. Your day number is what picks your daily verse.</p></div></div>
+    <div class="step"><b>5</b><div><h4>Where it all clicks</h4><p>Look for what repeats. Your chart shows a bold Leo presence on the outside and a tender Cancer heart on the inside. Your numbers show a steady 1 that people meet first, and an 8 underneath that wants a fresh start. Your design says you move fast, but your clear answers come slowly and privately. Three systems, one story: <b>there is a strong front, and a quieter engine running it.</b></p></div></div>
+    <div class="info-card"><div class="kicker">A little detail</div><h4>Why your planner is these colors</h4><p><b style="color:var(--ember)">Gold</b> is for Leo. Your Sun, Mercury and Rising are all there, so it is on the buttons and headlines, the parts that stand out. <b style="color:var(--sea)">Deep navy</b> is for Cancer, where your Moon is. It is on your verses, numbers and journal, the quieter parts. Day and night, both yours.</p></div>
+    <div class="highlight">You do not have to hold all of this at once. Read one page a week if that is easier. Nothing here is a test. It is a mirror, and you do not have to memorize a mirror.</div>
+    <div class="jump" style="margin-top:16px"><button onclick="showPage('story')">Read your story</button><button onclick="showPage('astro')">See your chart</button><button onclick="showPage('numbers')">See your numbers</button></div>
+
   </div>
 
   <!-- INDEX -->
@@ -864,7 +883,7 @@ function linkTerms(root){
     f.append(t.slice(last));n.replaceWith(f);});
 }
 function watchTerms(){
-  ['page-today','page-story','page-astro','page-hd','page-numbers','dayModal','pexModal'].forEach(id=>{
+  ['page-today','page-story','page-astro','page-hd','page-numbers','page-guide','dayModal','pexModal'].forEach(id=>{
     const el=document.getElementById(id); if(!el) return; linkTerms(el); let q=false;
     new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;linkTerms(el);});}).observe(el,{childList:true,subtree:true});
   });
