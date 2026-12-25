@@ -276,6 +276,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .step{display:flex;gap:14px;background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:0 1px 8px var(--shadow);}
 .step>b{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--ember-bg);color:var(--ember);font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;display:flex;align-items:center;justify-content:center;}
 .step h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--sea);margin-bottom:4px;} .step p{font-size:0.84rem;color:var(--text-dim);line-height:1.75;}
+.tc-kick{font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sea);margin-bottom:2px;}
+.onebox{background:linear-gradient(135deg,var(--sea-bg),var(--card) 45%,var(--ember-bg));border:1px solid var(--sea-light);border-radius:14px;padding:16px 18px;margin-top:12px;box-shadow:0 2px 10px var(--shadow);}
+.onebox .tc-head{font-size:1.45rem;margin-bottom:6px;} .onebox .go-deeper-toggle{margin-top:8px;}
+.action{border-left:2px solid var(--sea);padding:2px 0 2px 12px;margin:12px 0 10px;font-size:0.86rem;color:var(--sea);line-height:1.65;} .action b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.05rem;}
+.easy{font-size:0.8rem;color:var(--text-dim);line-height:1.6;} .easy b{color:var(--ember);font-weight:600;}
+.moonfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;border-top:1px solid var(--border);margin-top:12px;padding-top:11px;font-size:0.72rem;color:var(--text-light);} #tc-moon{font-family:'Cormorant Garamond',serif;font-size:1.02rem;color:var(--text);}
 </style>
 </head>
 <body>
@@ -312,14 +318,16 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   <!-- TODAY -->
   <div class="page-section active" id="page-today">
     <div class="today-card">
+      <div class="tc-kick">✦ Today</div>
       <div class="tc-date" id="tc-date">—</div>
-      <div class="tc-moon" id="tc-moon"></div>
-      <div id="tc-energy"></div>
-      <div class="tc-head" id="tc-head"></div>
-      <div class="tc-blurb" id="tc-blurb">—</div>
-      <div class="dd-grid" id="tc-dd"></div>
-      <div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>Why today feels this way</div>
-      <div class="go-deeper-body" id="tc-deeper"></div>
+      <div class="onebox">
+        <div class="tc-head" id="tc-head"></div>
+        <div class="tc-blurb" id="tc-blurb">—</div>
+        <div id="tc-dd"></div>
+        <div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>A bit more, if you're curious</div>
+        <div class="go-deeper-body" id="tc-deeper"></div>
+        <div class="moonfoot no-link"><span id="tc-moon"></span><span id="tc-next"></span></div>
+      </div>
 
       <div class="tc-label">Today's verse</div>
       <div class="verse no-link" id="tc-verse"></div>
@@ -348,7 +356,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
       <button class="streak-done-btn" id="streak-done-btn" onclick="markTodayDone()">Mark today done</button>
     </div>
 
-    <div class="panel"><div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>New to this? Read this first</div><div class="go-deeper-body"><p class="numline">This planner reads where the planets are each day and compares it to the sky when you were born. You do not need to know any astrology to use it.</p><p class="numline" style="margin-top:8px"><b>Each morning:</b> read the top card, then pick one thing from "Lean into." That is enough.<br><b>Each Sunday:</b> look over This Week below.<br><b>If you get curious:</b> tap any underlined word and it will explain itself.</p><p class="numline" style="margin-top:8px">It is a mirror and not a rulebook. Pray about it, use what helps and leave the rest. <b class="no-link" style="color:var(--sea);cursor:pointer" onclick="showPage('guide')">See how it all clicks →</b></p></div></div>
+    <div class="panel"><div class="go-deeper-toggle" onclick="toggleDeeper(this)"><span class="arrow">▸</span>New to this? Read this first</div><div class="go-deeper-body"><p class="numline">This planner reads where the planets are each day and compares it to the sky when you were born. You do not need to know any astrology to use it.</p><p class="numline" style="margin-top:8px"><b>Each morning:</b> read the top card, then do the one thing under "Today's Action." That is enough.<br><b>Each Sunday:</b> look over This Week below.<br><b>If you get curious:</b> tap any underlined word and it will explain itself.</p><p class="numline" style="margin-top:8px">It is a mirror and not a rulebook. Pray about it, use what helps and leave the rest. <b class="no-link" style="color:var(--sea);cursor:pointer" onclick="showPage('guide')">See how it all clicks →</b></p></div></div>
 
     <div class="section-heading">✦ This Week</div>
     <div class="panel" id="weekPanel"></div>
@@ -432,7 +440,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
     <div class="modal-dow" id="md-dow"></div>
     <div id="md-kd"></div>
     <div class="md-recap" id="md-recap"></div>
-    <div class="dd-grid" id="md-dd"></div>
+    <div id="md-dd"></div>
     <div class="verse no-link" id="md-verse"></div><div class="numline" id="md-num" style="margin-top:10px"></div>
     <div class="modal-section">
       <div class="modal-toggle" onclick="toggleModalSection(this)"><span>Where every planet is this day</span><span class="arrow">▸</span></div>
@@ -524,7 +532,8 @@ function numsFor(s){const [y,m,d]=s.split('-').map(Number);const py=red(8+8+red(
 function verseFor(s){const v=VERSES[numsFor(s).pd];return v[Math.floor(new Date(s+'T12:00:00').getTime()/86400000/9)%v.length];}
 function verseHTML(s){const v=verseFor(s);return `<div class="v">${v[1]}</div><div class="ref">${v[0]}</div><div class="tk">${v[2]}</div>`;}
 function numLine(s){const n=numsFor(s);return `<b>Personal Day ${n.pd}, ${NUM_DAY[n.pd][0]}.</b> ${NUM_DAY[n.pd][1]}`;}
-function ddHTML(r){return `<div class="dd do"><b>Lean into</b>${r.g[2]}</div><div class="dd dont"><b>Go easy on</b>${r.g[3]}</div><div class="dd auth"><b>If you have a decision to make</b>${r.decide}</div>`;}
+function ddHTML(r){return `<div class="action"><b>Today's Action</b>${r.g[2]}</div><div class="easy"><b>Go easy on:</b> ${r.g[3].charAt(0).toLowerCase()+r.g[3].slice(1)}</div>`;}
+function nextFull(s){const d=Object.keys(KEY_DATES).sort().find(x=>x>s&&KEY_DATES[x].type==='full');return d?'Next full moon: '+fmt(d,{month:'long',day:'numeric'}):'';}
 function phaseOf(s){const md=moonData(s); if(!md) return null; const e=EPHEMERIS.daily[s].moon_elongation, kd=KEY_DATES[s];
   if(kd&&kd.type==='new') return 'New Moon'; if(kd&&kd.type==='full') return 'Full Moon';
   if(md.phase==='New Moon') return e>180?'Balsamic Moon':'Waxing Crescent'; if(md.phase==='Full Moon') return e>180?'Waning Gibbous':'Waxing Gibbous'; return md.phase;}
@@ -536,16 +545,15 @@ function dailyReading(s){
   md.phase=phase; md.emoji=(PHASES.find(p=>p.name===phase)||{}).emoji||md.emoji;
   let level=ENERGY[h]; if(phase==='Balsamic Moon') level=Math.max(1,level-1);
   let text=''; if(kd&&kd.lead) text+=`<b>${kd.lead}</b> `;
-  text+=g[1]; if(!lun&&phaseOf(prev)!==phase) text+=' '+PHASE_PLAIN[phase];
+  text+=`The Moon is in ${day.moon.sign} today, the part of your chart about ${HOUSES[h].topic}. ${g[1]}`; if(!lun&&phaseOf(prev)!==phase) text+=' '+PHASE_PLAIN[phase];
   const c=touches(s), old=touches(prev).map(x=>x.t+x.n), fresh=c.filter(x=>!old.includes(x.t+x.n));
   if(fresh.length&&!lun) text+=' '+CONTACT_PLAIN[fresh[0].n];
   const decide=phase==='Full Moon'||phase==='Waxing Gibbous'?'Feelings run high around a full moon. Let the answer wait a few days and see if it is still a yes.':(h===12||h===8||h===4)?'Not today. Your feelings are doing some work in the background. Come back to it in two or three days.':'Notice your first gut reaction, then sleep on it. If it is still a yes in a few days, it is a real yes.';
-  const deeper=[{label:"Today's Moon",body:`${WHY[h]} It is ${md.illum}% lit and in the sign of ${day.moon.sign}. The Moon changes areas every two or three days, so this mood will pass.`}];
+  const deeper=[{label:'If you have a decision to make',body:decide},{label:'Your energy today',body:`${LEVEL[level]}. ${{1:'Keep the day light and protect your rest.',2:'Enough to get things done if you pace yourself.',3:'Good day to use it on something that matters to you.'}[level]}`},{label:"Today's Moon",body:`${WHY[h]} It is ${md.illum}% lit and in the sign of ${day.moon.sign}. The Moon changes areas every two or three days, so this mood will pass.`}];
   if(c.length) c.forEach(x=>deeper.push({label:`${PLANET_LABEL[x.t]} is touching your ${natalName(x.n)}`,body:`${CONTACT_PLAIN[x.n]} This lasts a few days.`}));
   STRETCH.filter(x=>x.from<=s&&s<=x.to).forEach(x=>deeper.push({label:x.label,body:x.body}));
   return {text,deeper,md,g,level,decide};
 }
-function energyHTML(l){return `<div class="energy"><span>${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join(' ')}</span>${LEVEL[l]}</div>`;}
 
 /* ── TODAY ── */
 function practicesFor(s){
@@ -569,7 +577,7 @@ function buildToday(){
   document.getElementById('tc-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
   if(r){
     document.getElementById('tc-moon').textContent=`${r.md.emoji} ${r.md.phase==='Balsamic Moon'?'Almost new moon':r.md.phase} · Moon in ${r.md.sign}`;
-    document.getElementById('tc-energy').innerHTML=energyHTML(r.level);
+    document.getElementById('tc-next').textContent=nextFull(s);
     document.getElementById('tc-head').textContent=r.g[0];
     document.getElementById('tc-dd').innerHTML=ddHTML(r);
     document.getElementById('tc-blurb').innerHTML=r.text;
@@ -710,7 +718,7 @@ function openDay(s){
   const kd=KEY_DATES[s];
   document.getElementById('md-kd').innerHTML=kd?`<div class="modal-kd"><b>${kd.title}</b><div>${kd.body}</div></div>`:'';
   const r=dailyReading(s);
-  document.getElementById('md-recap').innerHTML=r?`${energyHTML(r.level)}<div class="tc-head">${r.g[0]}</div><div class="tc-blurb">${r.text}</div>`:'';
+  document.getElementById('md-recap').innerHTML=r?`<div class="tc-head">${r.g[0]}</div><div class="tc-blurb">${r.text}</div>`:'';
   document.getElementById('md-verse').innerHTML=verseHTML(s); document.getElementById('md-num').innerHTML=numLine(s);
   if(day){
     document.getElementById('md-dd').innerHTML=ddHTML(r);
